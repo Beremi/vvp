@@ -1,0 +1,40 @@
+# CI pro numkit: při každém push a pull requestu spustí lint, typy a testy.
+# Funguje, když je numkit kořenem repozitáře. Ve vvp-DU je projekt ve složce projekt/
+# a spouští ho job "projekt" ve workflow ze šablony (.github/workflows/tests.yml).
+name: testy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, typy a testy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalace uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.13.6"
+          enable-cache: true
+
+      # Python podle .python-version, knihovny přesně podle uv.lock
+      # (--locked: když uv.lock neodpovídá pyproject.toml, běh selže)
+      - name: Prostředí (uv sync --locked)
+        run: uv sync --locked
+
+      - name: Lint (ruff)
+        run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
+
+      - name: Typy (mypy)
+        run: uv run --no-sync mypy
+
+      - name: Testy (pytest)
+        run: uv run --no-sync pytest -q

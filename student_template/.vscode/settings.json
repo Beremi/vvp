@@ -1,0 +1,25 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  // buňky notebooku formátuješ sám (Format Cell), viz Týden 01
+  "notebook.formatOnSave.enabled": false,
+  "notebook.lineNumbers": "on",
+  "jupyter.askForKernelRestart": false,
+  // doplňování kódu od AI je VYPNUTÉ do týdne 7 (zapínáš ho sám, viz kurz/docs/nastaveni_AI.md)
+  "editor.inlineSuggest.enabled": false,
+  // Copilot čte AGENTS.md (pravidla pro AI v tomto repozitáři)
+  "chat.useAgentsMdFile": true,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  // panel Testing spouští pytest podle [tool.pytest.ini_options] v pyproject.toml
+  "python.testing.pytestEnabled": true,
+  "git.autofetch": true,
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  }
+}

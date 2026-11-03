@@ -1,0 +1,162 @@
+# CI repozitáře kurzu: lint, testy pomocných nástrojů, spustitelnost všech notebooků.
+# Master verze s řešením a skryté testy jsou v soukromém repozitáři vvp-solutions
+# (má vlastní CI); tady se kontroluje jen veřejný obsah.
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Sestavit HTML verzi notebooků s výstupy a nasadit na GitHub Pages"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.6"   # stejná verze jako v .devcontainer/Dockerfile
+  PYTHONDONTWRITEBYTECODE: "1"
+  # jako v Codespaces (2 CPU): BLAS a OpenMP nesmí na velkém runneru přetěžovat stroj
+  OPENBLAS_NUM_THREADS: "2"
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10   # Python podle .python-version
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: ruff check (včetně notebooků)
+        run: uv run --frozen ruff check .
+      - name: ruff format --check
+        run: uv run --frozen ruff format --check src tools tests
+
+  unit:
+    name: Testy nástrojů + sběr testů DU
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: pytest tests (balík vvp, tools/)
+        run: uv run --frozen pytest tests -q
+      - name: Viditelné testy DU se musí dát posbírat
+        # Ve veřejné verzi jsou funkce DU jen kostry (NotImplementedError), takže
+        # testy záměrně selhávají; kontrolujeme jen, že jdou importovat a posbírat.
+        # Spouští se ze složky úkolu (python -m přidá cwd do sys.path → `from du1 import …`).
+        run: |
+          shopt -s nullglob
+          status=0
+          for tests in Week_*/DU*/tests; do
+            du="$(dirname "$tests")"
+            echo "::group::$du"
+            (cd "$du" && uv run --frozen python -m pytest --collect-only -q tests) || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+  notebooks:
+    name: Notebooky Week_${{ matrix.week }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15   # rozpočet ≤ 10 min na týden (§7.5) + instalace
+    strategy:
+      fail-fast: false
+      matrix:
+        week: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
+    env:
+      MPLBACKEND: Agg
+      OMPI_MCA_rmaps_base_oversubscribe: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Systémové balíky (MPI, gfortran, graphviz)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            openmpi-bin libopenmpi-dev gfortran graphviz
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Spustit notebooky odshora dolů a zkontrolovat, že jsou uložené bez výstupů
+        # tools/run_notebooks.py respektuje tagy raises-exception / skip-execution (§7.6)
+        # a nesbírá testy ke kostrám DU (na rozdíl od pytest --nbmake).
+        run: |
+          if [[ ! -d "Week_${{ matrix.week }}" ]]; then
+            echo "Week_${{ matrix.week }} zatím neexistuje – přeskakuji."
+            exit 0
+          fi
+          uv run --frozen python tools/run_notebooks.py "Week_${{ matrix.week }}" \
+            --check-clean --max-seconds 300 -j 2
+
+  # Volitelné (rozhodnutí vyučujícího): HTML verze notebooků s výstupy na GitHub Pages,
+  # aby si je studenti mohli přečíst bez spouštění. Spouští se jen ručně
+  # (Actions → ci → Run workflow → zaškrtnout "pages"); v nastavení repozitáře je třeba
+  # zapnout Pages se zdrojem "GitHub Actions".
+  pages:
+    name: GitHub Pages (volitelné)
+    if: github.event_name == 'workflow_dispatch' && inputs.pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      MPLBACKEND: Agg
+      OMPI_MCA_rmaps_base_oversubscribe: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Systémové balíky
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            openmpi-bin libopenmpi-dev gfortran graphviz
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Spustit přednáškové notebooky a převést do HTML
+        run: |
+          shopt -s nullglob
+          uv run --frozen python tools/run_notebooks.py Week_*/[0-9][0-9][a-z]_*.ipynb \
+            --save-executed executed -j 2
+          mkdir -p site
+          echo "<!doctype html><meta charset=utf-8><title>VVP – notebooky</title><h1>Vědecké výpočty v Pythonu – notebooky s výstupy</h1><ul>" > site/index.html
+          for nb in executed/Week_*/*.ipynb; do
+            week="$(basename "$(dirname "$nb")")"
+            uv run --frozen jupyter nbconvert --to html --output-dir "site/$week" "$nb"
+            html="$week/$(basename "${nb%.ipynb}").html"
+            echo "<li><a href=\"$html\">$html</a></li>" >> site/index.html
+          done
+          echo "</ul>" >> site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

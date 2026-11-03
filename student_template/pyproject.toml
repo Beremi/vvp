@@ -1,0 +1,62 @@
+# Prostředí tvého repozitáře vvp-DU (domácí úkoly a projekt předmětu
+# Vědecké výpočty v Pythonu, LS 2026/27). Spravuje ho uv:
+#
+#   uv sync          # vytvoří/aktualizuje .venv podle uv.lock
+#   uv run pytest    # spustí testy všech zkopírovaných DU
+#
+# Verze knihoven odpovídají prostředí kurzu (repozitář Beremi/vvp).
+# Nové balíky přidávej jen příkazem `uv add …` (zapíše se sem i do uv.lock).
+
+[project]
+name = "vvp-du"
+version = "0.1.0"
+description = "Domácí úkoly a projekt z předmětu Vědecké výpočty v Pythonu (VŠB-TUO)"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "numpy>=2.5.4",
+  "scipy>=1.18.1",
+  "matplotlib>=3.11.2",
+  "pandas>=3.1.0",
+  "sympy>=1.14.0",
+  "numba>=0.68.1",
+  "ipykernel>=7.4.0",
+  "pytest>=9.2.0",
+  "pytest-timeout>=2.4.0",
+  "hypothesis>=6.170",
+  "ruff>=0.17.3",
+  "mypy>=2.4.1",
+]
+
+[dependency-groups]
+# Materiály kurzu naklonované do kurz/ (dělá to .devcontainer/setup.sh).
+# Díky této skupině je balík `vvp` (from vvp.verify import …) a celé prostředí
+# kurzu (Cython, mpi4py, profilery, …) dostupné i ve tvém .venv.
+# CI ji vynechává (uv sync --no-group kurz), protože testy DU vvp nepotřebují.
+kurz = ["vvp"]
+
+[tool.uv]
+package = false            # repozitář není balík; je to sbírka úkolů
+default-groups = "all"     # uv sync instaluje všechny skupiny (i ty, které si přidáš)
+
+[tool.uv.sources]
+vvp = { path = "kurz", editable = true }
+
+[tool.pytest.ini_options]
+# `uv run pytest` z kořene repozitáře spustí testy všech DU, které už máš zkopírované.
+testpaths = ["DU*"]
+# moduly du1.py … du5.py musí jít importovat z testů (from du1 import …)
+pythonpath = ["DU1", "DU2", "DU3", "DU4", "DU5"]
+norecursedirs = [".*", "kurz", "projekt", "cviceni", "tmp", "__pycache__"]
+timeout = 60
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["kurz"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "NPY", "UP", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703"]

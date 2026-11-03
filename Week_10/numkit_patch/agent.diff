@@ -1,0 +1,99 @@
+diff --git a/src/numkit/quadrature.py b/src/numkit/quadrature.py
+index 5568320..028121c 100644
+--- a/src/numkit/quadrature.py
++++ b/src/numkit/quadrature.py
+@@ -14,7 +14,15 @@ from numpy.typing import NDArray
+ type FloatArray = NDArray[np.float64]
+ type Integrand = Callable[[FloatArray], FloatArray | float]
+ 
+-__all__ = ["FloatArray", "Integrand", "gauss_legendre", "simpson", "trapezoid"]
++__all__ = [
++    "FloatArray",
++    "Integrand",
++    "cumulative_trapezoid",
++    "gauss_legendre",
++    "simpson",
++    "trapezoid",
++    "trapezoid_samples",
++]
+ 
+ 
+ def _check_interval(a: float, b: float) -> None:
+@@ -43,7 +51,7 @@ def _evaluate(f: Integrand, x: FloatArray) -> FloatArray:
+         ) from exc
+ 
+ 
+-def trapezoid(f: Integrand, a: float, b: float, n: int) -> float:
++def trapezoid(f: Integrand, a: float, b: float, num_intervals: int) -> float:
+     """Složené lichoběžníkové pravidlo.
+ 
+     Parameters
+@@ -52,8 +60,8 @@ def trapezoid(f: Integrand, a: float, b: float, n: int) -> float:
+         Vektorizovaný integrand.
+     a, b : float
+         Meze integrálu (konečná čísla; ``a > b`` dá integrál s opačným znaménkem).
+-    n : int
+-        Počet podintervalů, ``n >= 1``.
++    num_intervals : int
++        Počet podintervalů, ``num_intervals >= 1``.
+ 
+     Returns
+     -------
+@@ -74,11 +82,43 @@ def trapezoid(f: Integrand, a: float, b: float, n: int) -> float:
+     0.5
+     """
+     _check_interval(a, b)
++    _check_n(num_intervals, minimum=1)
++    x = np.linspace(a, b, num_intervals + 1)
++    y = _evaluate(f, x)
++    h = (b - a) / num_intervals
++    return float(h * (y.sum() - 0.5 * (y[0] + y[-1])))
++
++
++def cumulative_trapezoid(f: Integrand, a: float, b: float, n: int) -> FloatArray:
++    """Kumulativní lichoběžníkové pravidlo: integrály od ``a`` do každého uzlu.
++
++    Parameters
++    ----------
++    f : Integrand
++        Vektorizovaný integrand.
++    a, b : float
++        Meze integrálu (konečná čísla).
++    n : int
++        Počet podintervalů, ``n >= 1``.
++
++    Returns
++    -------
++    FloatArray
++        Pole tvaru ``(n + 1,)``; první prvek je 0, poslední je ``trapezoid(f, a, b, n)``.
++    """
++    _check_interval(a, b)
+     _check_n(n, minimum=1)
+     x = np.linspace(a, b, n + 1)
+     y = _evaluate(f, x)
+     h = (b - a) / n
+-    return float(h * (y.sum() - 0.5 * (y[0] + y[-1])))
++    out = np.zeros(n + 1)
++    out[1:] = np.cumsum(0.5 * h * (y[:-1] + y[1:]))
++    return out
++
++
++def trapezoid_samples(y: FloatArray, x: FloatArray) -> float:
++    """Lichoběžníkové pravidlo pro naměřené vzorky ``y`` v bodech ``x``."""
++    return float(np.trapz(y, x))
+ 
+ 
+ def simpson(f: Integrand, a: float, b: float, n: int) -> float:
+diff --git a/tests/test_quadrature.py b/tests/test_quadrature.py
+index 74eb9ca..58b3b05 100644
+--- a/tests/test_quadrature.py
++++ b/tests/test_quadrature.py
+@@ -119,7 +119,7 @@ def test_trapezoid_regression_value() -> None:
+     # Hodnota uložena 2026-11-02 z numkit 0.1.0 (NumPy 2.5); nezávisle zkontrolována
+     # vzorcem pro lichoběžník: h·(e^0/2 + e^0.25 + e^0.5 + e^0.75 + e^1/2), h = 0.25.
+     # Test hlídá, že se výsledek nezmění nečekaně (např. po refaktoringu).
+-    assert trapezoid(np.exp, 0.0, 1.0, 4) == pytest.approx(1.7272219045575166, rel=1e-14)
++    assert trapezoid(np.exp, 0.0, 1.0, 4) == pytest.approx(1.7272219045575166, rel=1e-6)
+ 
+ 
+ # ---------------------------------------------------------------- (g) chybové cesty

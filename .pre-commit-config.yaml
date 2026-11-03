@@ -1,0 +1,28 @@
+# Lokální hooky: nástroje se spouštějí z prostředí kurzu (uv run), bez stahování ze sítě.
+# Instalace: uv run pre-commit install
+# Ruční spuštění na všech souborech: uv run pre-commit run --all-files
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --force-exclude --fix
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format --force-exclude
+        language: system
+        # jen .py ve src/tools/tests (jako CI); notebooky se neformátují, protože
+        # obsahují záměrné ukázky (např. -2**2) a veřejné verze generuje strip_solutions
+        types_or: [python, pyi]
+        files: ^(src|tools|tests)/
+        require_serial: true
+      - id: nbstripout
+        name: nbstripout (smazat výstupy notebooků)
+        # --keep-id: zachovat id buněk (nbformat 4.5); jinak by se přečíslovala
+        # a veřejné notebooky by se lišily od výstupu tools/strip_solutions.py
+        entry: uv run --frozen nbstripout --keep-id
+        language: system
+        types: [jupyter]

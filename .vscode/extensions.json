@@ -1,0 +1,13 @@
+{
+  // Stejný seznam jako v .devcontainer/devcontainer.json
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    "mhutchie.git-graph",
+    "github.vscode-pull-request-github"
+  ]
+}

@@ -1,0 +1,74 @@
+[project]
+name = "vvp"
+version = "2027.0"
+description = "Vědecké výpočty v Pythonu (LS 2026/27) – prostředí kurzu a pomocné nástroje"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  # vědecký základ
+  "numpy>=2.5.4",
+  "scipy>=1.18.1",
+  "matplotlib>=3.11.2",
+  "pandas>=3.1.0",
+  "sympy>=1.14.0",
+  "numba>=0.68.1",
+  "cython>=3.3.1",
+  "numexpr>=2.14.2",
+  "h5py>=3.16.0",
+  "networkx>=3.7",
+  "mpi4py>=4.1.2",
+  "cffi>=2.1.1",
+  "threadpoolctl>=3.7.0",
+  # Jupyter
+  "ipykernel>=7.4.0",
+  "jupyter>=1.1.1",
+  "ipywidgets>=8.1.9",
+  "ipympl>=0.10.0",
+  "nbconvert>=7.17.2",
+  "nbclient>=0.11.0",
+  "nbformat>=5.11.1",
+  # testy a kvalita kódu
+  "pytest>=9.2.0",
+  "pytest-timeout>=2.4.0",
+  "hypothesis>=6.170",
+  "nbmake>=1.5.5",
+  "mypy>=2.4.1",
+  "ruff>=0.17.3",
+  "pre-commit>=4.7.0",
+  "nbstripout>=0.9.1",
+  # profilování
+  "line_profiler>=5.1.0",
+  "scalene>=2.4.0",
+  "setuptools>=80",
+  "meson>=1.6",
+  "ninja>=1.11",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vvp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "NPY", "UP", "W"]
+ignore = ["E501"]           # long lines in notebooks are tolerated
+
+[tool.ruff.lint.per-file-ignores]
+# imports mid-notebook, expression statements, `a; b` (first-cell TMP idiom) and trailing `;`
+"*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703"]
+# veřejná cvičení a zadání DU: kontrolní buňky používají jména, která definuje až řešení studenta
+"Week_*/*_cviceni.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
+"Week_*/DU*/zadani.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
+
+[tool.pytest.ini_options]
+# jen testy nástrojů; viditelné testy DU (kostry → záměrně selhávají) se spouštějí ze složky DU
+testpaths = ["tests"]
+norecursedirs = [".*", ".venv", "_solutions", "tmp", "student_template", "numkit"]
+timeout = 120

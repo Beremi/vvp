@@ -1,0 +1,33 @@
+# --- materiály kurzu (klonuje je .devcontainer/setup.sh; do tvého repozitáře nepatří) ---
+kurz/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+
+# --- nástroje ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# --- soubory generované notebooky a výpočty ---
+tmp/
+**/tmp/
+*.so
+*.pyd
+*.o
+*.prof
+*.lprof
+profile.html
+*.h5
+*.npz
+!**/data/*.npz
