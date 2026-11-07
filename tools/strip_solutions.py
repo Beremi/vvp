@@ -60,6 +60,8 @@ import nbformat
 START_MARKER = "# --- ŘEŠENÍ ---"
 END_MARKER = "# --- KONEC ŘEŠENÍ ---"
 NB_PLACEHOLDER = "...  # TODO: doplň"
+SHELL_PLACEHOLDER = "# TODO: doplň"
+SHELL_MAGICS = ("%%bash", "%%sh")
 PY_PLACEHOLDER = 'raise NotImplementedError("TODO")'
 
 TAG_SOLUTION_NOTE = "solution-note"
@@ -247,7 +249,11 @@ def strip_notebook(raw: str, rel_path: str) -> str:
         source = _source_text(cell.get("source", ""))
         where = f"{rel_path}, buňka č. {index + 1}"
         if cell_type == "code":
-            source = strip_marked_blocks(source, NB_PLACEHOLDER, where)
+            # v shellových buňkách (%%bash, %%sh) by `...` byl neznámý příkaz → jen komentář
+            placeholder = (
+                SHELL_PLACEHOLDER if source.lstrip().startswith(SHELL_MAGICS) else NB_PLACEHOLDER
+            )
+            source = strip_marked_blocks(source, placeholder, where)
         elif any(_marker(line) for line in source.splitlines()):
             print(
                 f"VAROVÁNÍ: {where} ({cell_type}) obsahuje značku řešení, "

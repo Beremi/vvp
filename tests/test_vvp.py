@@ -244,7 +244,7 @@ def test_check_figure_passes(good_fig, capsys):
         xscale="linear",
         yscale="linear",
     )
-    assert "✅ Graf splňuje kontrolu" in capsys.readouterr().out
+    assert "OK – graf splňuje kontrolu" in capsys.readouterr().out
 
 
 def test_check_figure_label_substrings(good_fig):

@@ -82,7 +82,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        week: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
+        # bloky 01–11; Week_12 a Week_13 (projektové týdny) obsahují jen README.md
+        week: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
     env:
       MPLBACKEND: Agg
       OMPI_MCA_rmaps_base_oversubscribe: "1"
@@ -104,6 +105,11 @@ jobs:
         run: |
           if [[ ! -d "Week_${{ matrix.week }}" ]]; then
             echo "Week_${{ matrix.week }} zatím neexistuje – přeskakuji."
+            exit 0
+          fi
+          if ! find "Week_${{ matrix.week }}" -name '*.ipynb' -not -path '*/tmp/*' \
+               -not -path '*/.ipynb_checkpoints/*' | grep -q .; then
+            echo "Week_${{ matrix.week }} neobsahuje žádný notebook – přeskakuji."
             exit 0
           fi
           uv run --frozen python tools/run_notebooks.py "Week_${{ matrix.week }}" \
@@ -140,10 +146,12 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --frozen
-      - name: Spustit přednáškové notebooky a převést do HTML
+      - name: Spustit hlavní notebooky a doplňky a převést do HTML
         run: |
-          shopt -s nullglob
-          uv run --frozen python tools/run_notebooks.py Week_*/[0-9][0-9][a-z]_*.ipynb \
+          shopt -s nullglob extglob
+          # hlavní notebooky XX_<tema>.ipynb (bez XX_ukoly) a doplňky XXx_doplnek_*.ipynb
+          uv run --frozen python tools/run_notebooks.py \
+            Week_*/[0-9][0-9]_!(ukoly).ipynb Week_*/[0-9][0-9][a-z]_doplnek_*.ipynb \
             --save-executed executed -j 2
           mkdir -p site
           echo "<!doctype html><meta charset=utf-8><title>VVP – notebooky</title><h1>Vědecké výpočty v Pythonu – notebooky s výstupy</h1><ul>" > site/index.html

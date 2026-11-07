@@ -45,9 +45,9 @@ jobs:
             echo "::group::$du"
             # spouštíme ze složky úkolu (jako notebook), aby fungovalo `from duN import …`
             if (cd "$du" && uv run --no-sync python -m pytest -q --timeout=60 tests); then
-              echo "| $du | ✅ prošlo |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| $du | prošlo |" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "| $du | ❌ selhalo |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| $du | selhalo |" >> "$GITHUB_STEP_SUMMARY"
               status=1
             fi
             echo "::endgroup::"
@@ -59,8 +59,8 @@ jobs:
           exit $status
 
   projekt:
-    # Projekt (od týdne 10): samostatný uv projekt ve složce projekt/ s vlastním uv.lock.
-    # Dokud projekt/pyproject.toml neexistuje, kroky se přeskočí. Úpravy přidáš v týdnu 10.
+    # Projekt (od bloku 10): samostatný uv projekt ve složce projekt/ s vlastním uv.lock.
+    # Dokud projekt/pyproject.toml neexistuje, kroky se přeskočí. Úpravy přidáš v bloku 10 (projekt/zadani.md, §4.5).
     name: Testy projektu
     runs-on: ubuntu-latest
     timeout-minutes: 20

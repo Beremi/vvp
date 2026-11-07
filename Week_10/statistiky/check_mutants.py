@@ -87,10 +87,10 @@ def main(argv: list[str] | None = None) -> int:
         passed = count_passed(output)
         if code != 0 or passed == 0:
             print(output[-2000:])
-            print(f"❌ Testy na {args.module.name} neprošly (nebo žádné nejsou).")
+            print(f"CHYBA: testy na {args.module.name} neprošly (nebo žádné nejsou).")
             print("   Nejdřív oprav modul (nebo test, pokud odporuje README.md).")
             return 1
-        print(f"✅ Testy na {args.module.name}: {passed} prošlo.")
+        print(f"Testy na {args.module.name}: {passed} prošlo.")
         if args.baseline_only:
             return 0
 
@@ -101,10 +101,10 @@ def main(argv: list[str] | None = None) -> int:
             code, _ = run_pytest(workdir)
             if code != 0:
                 killed += 1
-                print(f"   {mutant.stem}: zabit ✅")
+                print(f"   {mutant.stem}: zabit")
             else:
                 hint = first_doc_line(mutant, "Nápověda")
-                print(f"   {mutant.stem}: přežil ❌  {hint}")
+                print(f"   {mutant.stem}: PŘEŽIL  {hint}")
         print(f"{killed}/{len(mutants)} mutantů zabito")
         return 0 if killed == len(mutants) else 1
 

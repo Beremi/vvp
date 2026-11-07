@@ -1,7 +1,7 @@
 # Checklist grafu
 
-Použij ho při tvorbě grafu, při review grafu od asistenta (→ 07c) i před odevzdáním DU a projektu.
-Strukturu grafu umí zčásti zkontrolovat i `vvp.figcheck.check_figure` (→ 07a). Správnost dat
+Použij ho při tvorbě grafu, při review grafu od asistenta (→ 07 §3) i před odevzdáním DU a projektu.
+Strukturu grafu umí zčásti zkontrolovat i `vvp.figcheck.check_figure` (→ 07 §1). Správnost dat
 ale za tebe nezkontroluje.
 
 ## Kód

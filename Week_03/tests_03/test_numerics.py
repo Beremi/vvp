@@ -1,4 +1,4 @@
-"""Testy k úloze 6.1 cvičení 3: modul tmp/numerics.py, který si napíšeš v notebooku.
+"""Testy ke společnému cvičení „modul numerics“ (blok 03, §4): modul tmp/numerics.py z notebooku.
 
 Spuštění ze složky Week_03:  python -m pytest -q tests_03
 """
@@ -11,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tmp"))
 numerics = pytest.importorskip(
-    "numerics", reason="Nejdřív spusť buňku %%writefile v úloze 6.1 (vytvoří tmp/numerics.py)."
+    "numerics", reason="Nejdřív spusť buňku %%writefile ve cvičení „modul numerics“ (vytvoří tmp/numerics.py)."
 )
 
 

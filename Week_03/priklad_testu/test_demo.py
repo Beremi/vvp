@@ -1,4 +1,4 @@
-"""Ukázkové testy k modulu demo.py (týden 03: pytest jako uživatel)."""
+"""Ukázkové testy k modulu demo.py (blok 03: pytest jako uživatel)."""
 
 import math
 

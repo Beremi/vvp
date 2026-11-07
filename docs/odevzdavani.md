@@ -3,19 +3,19 @@
 Domácí úkoly odevzdáváš **pushnutím do svého soukromého repozitáře `vvp-DU`** na GitHubu.
 Nic se nenahrává do LMS. Přesné termíny jsou v LMS.
 
-| DU | Zadání (týden) | Odevzdání (týden) | Režim AI | Body |
-|---|---|---|---|---|
-| DU1 | 03 | 05 | 🧑‍🏫 | 8 + 2 bonus |
-| DU2 | 04 | 06 | 🧑‍🏫 | 8 + 2 bonus |
-| DU3 | 06 | 08 | 🧑‍🏫 | 8 + 2 bonus |
-| DU4 | 08 | 10 | 🤝 + `AI_LOG.md` | 8 + 2 bonus |
-| DU5 | 09 | 11 | 🤝 + `AI_LOG.md` | 8 + 2 bonus |
-| projekt | 10 | zkouškové období | 🤖 (obhajoba 🚫) | 40 |
+| DU | Zadání (blok) | Odevzdání (neděle týdne) | Složka | Režim AI | Body |
+|---|---|---|---|---|---|
+| DU1 | 03 | 5 | `Week_03/DU1` | 🧑‍🏫 | 8 + 2 bonus |
+| DU2 | 04 | 6 | `Week_04/DU2` | 🧑‍🏫 | 8 + 2 bonus |
+| DU3 | 06 | 8 | `Week_06/DU3` | 🧑‍🏫 | 8 + 2 bonus |
+| DU4 | 08 | 10 | `Week_08/DU4` | 🤝 + `AI_LOG.md` | 8 + 2 bonus |
+| DU5 | 09 | 12 (projektový týden) | `Week_09/DU5` | 🤝 + `AI_LOG.md` | 8 + 2 bonus |
+| projekt | 10 | zkouškové období | [`projekt/`](../projekt/zadani.md) | 🤖 (obhajoba 🚫) | 40 |
 
 **Termín odevzdání DU je neděle 23:59 v týdnu odevzdání.** Konkrétní datum najdeš v LMS.
 Bonusové body jen doplňují ztracené body; za DU dohromady získáš nejvýš 40 bodů.
 
-## 1. Jednorázové nastavení (týden 1, nejpozději do týdne 3)
+## 1. Jednorázové nastavení (blok 01, nejpozději do bloku 03)
 
 1. Otevři šablonu <https://github.com/Beremi/vvp-DU-template> → **Use this template → Create a new repository**.
 2. Owner: tvůj účet, jméno **`vvp-DU`**, viditelnost **Private** → *Create repository*.
@@ -27,7 +27,7 @@ Bonusové body jen doplňují ztracené body; za DU dohromady získáš nejvýš
 6. V `README.md` svého repozitáře nahraď `<tvuj-login>` svým loginem, ať funguje odznak testů.
    Commitni a pushni. V záložce *Actions* uvidíš první běh testů.
 
-Podrobnosti o účtech a AI nástrojích: [nastavení AI](nastaveni_AI.md).
+Podrobnosti o účtu, Copilotu a Codespaces: [nastavení AI](nastaveni_AI.md).
 
 ## 2. Práce na DU
 
@@ -37,7 +37,7 @@ Podrobnosti o účtech a AI nástrojích: [nastavení AI](nastaveni_AI.md).
    cp -r kurz/Week_03/DU1 DU1
    git add DU1 && git commit -m "DU1: zadání" && git push
    ```
-   Složky DU jsou v týdnech 03 (DU1), 04 (DU2), 06 (DU3), 08 (DU4) a 09 (DU5).
+   Složky DU jsou ve složkách bloků 03 (DU1), 04 (DU2), 06 (DU3), 08 (DU4) a 09 (DU5).
 2. **Obsah složky:**
    - `zadani.ipynb` – zadání, experimenty, grafy a tvoje **písemné odpovědi** (markdown);
    - `duN.py` – kostra funkcí s `raise NotImplementedError("TODO")`, sem píšeš řešení;
@@ -88,9 +88,9 @@ bodů je v tabulce *Hodnocení* v zadání každého DU. AI se k hodnocení nepo
 
 ## 5. Ústní kontrola a obhajoba DU
 
-- Každý obhajuje během semestru **aspoň jeden DU** (5 minut ve cvičení, bez AI). Koho se to týká,
-  oznámí vyučující týden předem (náhodný výběr).
-- Ve cvičeních vyučující namátkově zkouší 1–2 studenty (3 minuty).
+- Každý obhajuje během semestru **aspoň jeden DU** (5 minut během samostatné práce v blocích 05–11,
+  bez AI; tři obhajoby na blok). Koho se to týká, oznámí vyučující týden předem (náhodný výběr).
+- V každém bloku vyučující namátkově zkouší 2 studenty (3 minuty).
 - U obhajoby vysvětlíš vybranou funkci, provedeš malou úpravu a předpovíš její účinek.
   Když svůj kód nevysvětlíš, může být hodnocení DU sníženo bez ohledu na výsledky testů.
 
@@ -102,7 +102,7 @@ bodů je v tabulce *Hodnocení* v zadání každého DU. AI se k hodnocení nepo
 | `git -C kurz pull` hlásí konflikt | Upravil/a jsi soubor v `kurz/`. Zkopíruj si své změny jinam, pak `git -C kurz restore .` a znovu `pull`. V `kurz/` nic neupravuj. |
 | `ModuleNotFoundError: du1` při testech | Spouštěj z kořene repozitáře (`uv run pytest DU1`) nebo ze složky DU (`cd DU1 && uv run python -m pytest`). Neměň název modulu. |
 | `git push` odmítnut (rejected) | `git pull --rebase`, vyřeš případný konflikt a pushni znovu. |
-| Došla kvóta Codespaces | Lokální VS Code + Docker + Dev Containers, viz [nastavení AI](nastaveni_AI.md), krok 9. |
+| Došla kvóta Codespaces | Lokální VS Code + Docker + Dev Containers, viz [nastavení AI](nastaveni_AI.md), §7. |
 | Zapomněl/a jsem přidat vyučujícího | Přidej ho hned. Bez přístupu nelze DU ohodnotit. |
 
 ---
@@ -111,9 +111,10 @@ bodů je v tabulce *Hodnocení* v zadání každého DU. AI se k hodnocení nepo
 
 Sekce **„Instrukce k odevzdávání“** v každém `zadani.ipynb` (doplň číslo DU, týdny a modul).
 Pod ní následuje `### Hodnocení (8 b + 2 b)` jako tabulka *Část | Body* (součet 8 b, bonus +2 b).
-Struktura zadání: hlavička (`**Týden XX · domácí úkol · 8 b + 2 b bonus · odevzdání v neděli N. týdne · odhad práce A–B h**`),
-Instrukce k odevzdávání, Motivace, číslované části, Ověření (od DU4), Bonus (+2 b), Příprava na obhajobu,
-Použití AI (DU1–DU3) / AI log (DU4–DU5).
+Struktura zadání: nadpis `# DUn · <Název>` a jeden řádek
+`**<emoji> Režim: …** · 8 b + 2 b bonus · odevzdání v neděli N. týdne · odhad práce A–B h`
+(emoji: DU1–DU3 🧑‍🏫, DU4–DU5 🤝), Instrukce k odevzdávání, Motivace, číslované části, Ověření (od DU4),
+Bonus (+2 b), Příprava na obhajobu, Použití AI (DU1–DU3) / AI log (DU4–DU5).
 
 ```markdown
 ## Instrukce k odevzdávání
@@ -124,8 +125,8 @@ Použití AI (DU1–DU3) / AI log (DU4–DU5).
 - Řešení piš do **`dun.py`** (doplň místa s `raise NotImplementedError("TODO")`); experimenty a odpovědi patří do tohoto notebooku. Neměň názvy souborů, jména a signatury funkcí, testy ani text zadání.
 - Průběžně spouštěj viditelné testy: ve složce `DUn` příkazem `python -m pytest -q`, nebo z kořene repozitáře `uv run pytest DUn`. Po každém pushi běží i na GitHubu. Po termínu vyučující spustí ještě **skryté testy** (…) a tvůj notebook.
 - Před odevzdáním: *Restart & Run All* – notebook musí doběhnout bez chyby a do 2 minut. Výstupy z posledního běhu v něm klidně nech (vyučující ho stejně spustí znovu).
-- DU1–DU3: Použití AI krátce popiš v poslední buňce notebooku „Použití AI“ (režim 🧑‍🏫, viz `docs/pravidla_AI.md`). Tutor nastav promptem z `docs/tutor_prompt.md`.
+- DU1–DU3: Použití AI krátce popiš v poslední buňce notebooku „Použití AI“ (režim AI jako tutor, viz `docs/pravidla_AI.md`). Jako tutora použij agenta `tutor` v Copilot Chatu, nebo prompt z `docs/tutor_prompt.md`.
   DU4–DU5: Vyplň `AI_LOG.md` ve složce úkolu (povinné; když AI nepoužiješ, napiš tam „Nepoužil/a jsem AI.“). Testy **neupravuj** a nenech je upravit ani asistenta.
-- Každý student během semestru **ústně obhajuje** alespoň jeden DU (5 minut na cvičení, bez AI). Kdo nedokáže vysvětlit nebo upravit vlastní kód, může přijít o body.
+- Každý student během semestru **ústně obhajuje** alespoň jeden DU (5 minut v bloku, bez AI). Kdo nedokáže vysvětlit nebo upravit vlastní kód, může přijít o body.
 - Bonusové body jen nahrazují body ztracené v DU (za všechny DU dohromady nejvýš 40 b).
 ```

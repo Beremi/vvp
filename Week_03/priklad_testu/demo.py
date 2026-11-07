@@ -1,6 +1,7 @@
-"""Malý modul pro ukázku spouštění testů (týden 03, přednáška 03b).
+"""Malý modul pro ukázku spouštění testů (blok 03, §4 hlavního notebooku).
 
-Funkce jsou stejné jako v notebooku ``03b_vyjimky_a_overovani.ipynb``.
+Funkce odpovídají ``d_central`` a ``newton_sqrt`` z notebooku
+``03_iterace_vyjimky_overovani.ipynb``.
 """
 
 import math

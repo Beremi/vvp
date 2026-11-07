@@ -5,7 +5,6 @@
     "ms-python.vscode-pylance",
     "ms-toolsai.jupyter",
     "charliermarsh.ruff",
-    "GitHub.copilot",
     "GitHub.copilot-chat",
     "mhutchie.git-graph",
     "github.vscode-pull-request-github"

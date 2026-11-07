@@ -1,4 +1,4 @@
-"""Testy k úloze 3.3 cvičení 1: funkce z modulu tmp/prvni.py."""
+"""Testy k úloze 4 v 01_ukoly.ipynb: funkce z modulu tmp/prvni.py."""
 
 import math
 import sys
@@ -10,7 +10,7 @@ import pytest
 # Testy spouštíme z notebooku, takže pracovní adresář je složka notebooku: přidáme
 # její podsložku tmp/ do cest, kde Python hledá moduly.
 sys.path.insert(0, str(Path.cwd() / "tmp"))
-prvni = pytest.importorskip("prvni", reason="Nejdřív vytvoř tmp/prvni.py (úloha 3.3 cvičení 1).")
+prvni = pytest.importorskip("prvni", reason="Nejdřív vytvoř tmp/prvni.py (úloha 4 v 01_ukoly.ipynb).")
 
 
 def test_greet():

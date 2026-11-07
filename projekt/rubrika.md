@@ -10,7 +10,7 @@ Zadání: [zadani.md](zadani.md) · témata: [temata.md](temata.md). Hodnotí se
 | **Důkazy správnosti** | 10 | `report.ipynb`: grafy konvergence s pozorovaným řádem, invarianty, srovnání se SciPy, poctivá diskuse mezí |
 | **Důkazy výkonu** | 5 | profil před a po, jedna změřená optimalizace, graf škálování, ověření, že rychlá verze = správná |
 | **Kvalita kódu a reprodukovatelnost** | 5 | `pyproject.toml` + `uv.lock`, src layout, čistý ruff/mypy, zelená CI, `AGENTS.md`, `AI_LOG.md`, „Restart & Run All“ funguje |
-| **Ústní obhajoba** (10 min, 🚫) | 10 | vysvětlení náhodné funkce, živá úprava (např. přidat metodu, změnit okrajovou podmínku), předpověď efektu před spuštěním; **obhajoba může celkové hodnocení snížit** |
+| **Ústní obhajoba** (8 min, bez AI) | 10 | orákula, vysvětlení náhodné funkce, živá úprava (např. přidat metodu, změnit okrajovou podmínku) s předpovědí efektu před spuštěním, otázka k AI logu; **obhajoba může celkové hodnocení snížit** |
 | **Celkem** | **40** | |
 
 ## Podrobně
@@ -48,16 +48,17 @@ Zadání: [zadani.md](zadani.md) · témata: [temata.md](temata.md). Hodnotí se
 | Balík | 1 | `pyproject.toml` + commitnutý aktuální `uv.lock` (`uv sync --locked` projde), src layout, typy a docstringy u veřejných funkcí |
 | Statická kontrola | 1 | `ruff check`, `ruff format --check` a `mypy` bez chyb |
 | CI | 1 | poslední běh job(ů) projektu před termínem je zelený |
-| `AGENTS.md` a `AI_LOG.md` | 1 | sekce *My project* v `AGENTS.md`; AI log ukazuje **žádosti o plán**, **aspoň jeden odmítnutý nebo opravený výstup agenta** a u podstatných kroků **jak ověřeno** (+ 3 řádky „co jsem se naučil/a“) |
+| `AGENTS.md` a `AI_LOG.md` | 1 | sekce *My project* v `AGENTS.md`; AI log ukazuje **žádosti o plán**, **aspoň jeden odmítnutý nebo opravený výstup agenta** a u podstatných kroků **jak ověřeno**, u agentních relací model a cenu (+ 3 řádky „co jsem se naučil/a“) |
 | Report běží | 1 | `report.ipynb` proběhne Restart & Run All bez chyby (≈ do 5 min) |
 
-### Ústní obhajoba (10 b, bez AI)
+### Ústní obhajoba (10 b, 8 min, bez AI)
 
 | Položka | Body | Plný počet |
 |---|---|---|
-| Vysvětlení náhodné funkce | 4 | co funkce dělá, proč je napsaná takhle, řád/složitost, který test ji ověřuje |
-| Živá úprava | 4 | zadanou změnu (např. přidat metodu, změnit okrajovou podmínku) napíše sám/sama, správně a v čase |
+| Orákula a vysvětlení náhodné funkce | 4 | ukáže graf konvergence nebo kontrolu invariantu a pojmenuje orákula; náhodně vybranou funkci vysvětlí řádek po řádku a odpoví na „proč“ k numerice (tolerance, volba metody, stabilita) |
+| Živá úprava | 3 | zadanou změnu (např. přidat metodu, změnit okrajovou podmínku) napíše sám/sama, správně a v čase |
 | Předpověď | 2 | před spuštěním správně odhadne efekt změny (testy, řád, graf) a výsledek vysvětlí |
+| Otázka k AI logu | 1 | řekne, co z výstupu AI odmítl/a nebo opravil/a a proč a jak to ověřil/a |
 
 **Pravidlo snížení.** Pokud student u obhajoby nedokáže vysvětlit nebo upravit vlastní kód, vyučující úměrně sníží body i v ostatních kritériích (až na 0) – za kód, kterému autor nerozumí, body nejsou. Projekt, který student neobhájí, znamená nesplnění předmětu.
 
@@ -66,4 +67,5 @@ Zadání: [zadani.md](zadani.md) · témata: [temata.md](temata.md). Hodnotí se
 - **Chybějící AI log** = 0 b za položku `AGENTS.md` a `AI_LOG.md`; nepřiznané použití AI je porušení pravidel (čl. 4 odst. 2 pravidel VŠB-TUO) a řeší se zvlášť.
 - **Testy upravené agentem** (povolená tolerance, `skip`, `xfail`, smazané aserce), které nejsou v logu přiznané a zdůvodněné: 0 b za položku „Tolerance a autorství“ a vyučující může krácení rozšířit na celé kritérium.
 - **Pozdní odevzdání:** hodnotí se poslední commit před termínem; pozdější commity se nehodnotí.
-- **Vlastní téma (F)** se hodnotí stejnou rubrikou; bez schválení do konce týdne 11 se nepřijímá.
+- **Milníky M1 a M2** ([zadani.md](zadani.md) §5) se samy nebodují. Chybějící M1 (neděle 11. týdne) stojí 2 body z kritéria *Kvalita kódu a reprodukovatelnost*, chybějící M2 (blok 12) 2 body z kritéria *Specifikace a testy*.
+- **Vlastní téma (F)** se hodnotí stejnou rubrikou; bez schválení nejpozději s milníkem M1 (neděle 11. týdne) se nepřijímá.

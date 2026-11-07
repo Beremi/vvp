@@ -5,7 +5,7 @@ i na AI**: pokud test vznikl z výstupu testovaného kódu, potvrdí i jeho chyb
 různé kontroly z bodů 1–6. Od DU4 je vypiš v sekci **„Ověření“** a ke každé napiš, proč je nezávislá.
 
 Nástroje z kurzu: `from vvp.verify import observed_order, convergence_table, assert_order, assert_close`
-(→ 08a). Testy DU balík `vvp` nepoužívají, tam piš kontroly přímo přes `numpy.testing`.
+(→ 08 §1). Testy DU balík `vvp` nepoužívají, tam piš kontroly přímo přes `numpy.testing`.
 
 ## 1. Analytické řešení
 
@@ -18,7 +18,7 @@ Nástroje z kurzu: `from vvp.verify import observed_order, convergence_table, as
 
 - [ ] Spočítej chybu pro řadu kroků h (n = 8, 16, 32, …) a pozorovaný řád
   `p = observed_order(h, err)`; porovnej s teorií (lichoběžník 2, Simpson 4, RK4 4, Euler 1).
-- [ ] Vykresli chybu v log-log grafu s referenčními přímkami `C·h^p` (→ 07a).
+- [ ] Vykresli chybu v log-log grafu s referenčními přímkami `C·h^p` (→ 07 §1).
 - [ ] Nižší řád než očekávaný = chyba v kódu, nehladká úloha, nebo už vládne zaokrouhlovací chyba
   (příliš malé h). Zjisti, která možnost to je.
 - [ ] V notebooku: `assert_order(h, err, expected=4, tol=0.25)`. V testech DU (bez balíku `vvp`)

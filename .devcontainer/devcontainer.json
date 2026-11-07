@@ -26,12 +26,12 @@
   "customizations": {
     "codespaces": { "openFiles": ["README.md"] },
     "vscode": {
+      // GitHub.copilot-chat obsahuje i doplňování kódu (samostatné rozšíření GitHub.copilot je zastaralé)
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
         "ms-toolsai.jupyter",
         "charliermarsh.ruff",
-        "GitHub.copilot",
         "GitHub.copilot-chat",
         "mhutchie.git-graph",
         "github.vscode-pull-request-github"
@@ -49,6 +49,8 @@
         "notebook.lineNumbers": "on",
         "jupyter.askForKernelRestart": false,
         "editor.inlineSuggest.enabled": false,
+        "chat.agent.enabled": true,
+        "chat.agent.maxRequests": 15,
         "chat.useAgentsMdFile": true,
         "github.copilot.chat.codeGeneration.useInstructionFiles": true,
         "git.autofetch": true

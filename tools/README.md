@@ -11,22 +11,25 @@ notebooků. Všechny příkazy se spouštějí **z kořene repozitáře** v pros
 
 ## Master a veřejná verze
 
-Cvičení a domácí úkoly mají **jediný zdroj**: master verzi s řešením.
+Hlavní notebook bloku, notebook s úlohami a domácí úkoly mají **jediný zdroj**: master verzi s řešením.
 
 ```
-_solutions/Week_03/03_cviceni.ipynb      ← master (s řešením; gitignorováno, patří do vvp-solutions)
+_solutions/Week_03/03_iterace_vyjimky_overovani.ipynb  ← master hlavního notebooku (řešení cvičení ✏️, poznámky vyučujícího)
+_solutions/Week_03/03_ukoly.ipynb        ← master úloh (s řešením; gitignorováno, patří do vvp-solutions)
 _solutions/Week_03/DU1/du1.py            ← master modul s řešením
 _solutions/Week_03/DU1/hidden_tests/     ← skryté testy (do veřejné verze se nekopírují)
             │
             │  uv run python tools/strip_solutions.py _solutions/Week_03 --out Week_03
             ▼
-Week_03/03_cviceni.ipynb                 ← veřejná verze (commituje se)
+Week_03/03_iterace_vyjimky_overovani.ipynb, Week_03/03_ukoly.ipynb  ← veřejné verze (commitují se)
 Week_03/DU1/du1.py                       ← kostra s raise NotImplementedError("TODO")
 ```
 
-Přednáškové notebooky (`XXa_…`, `XXb_…`) řešení neobsahují a píšou se přímo do
-`Week_XX/`; master verzi nemají. Soubory ve `Week_XX/`, které nemají předlohu
-v `_solutions/`, skript nemaže ani nemění.
+Master verzi má i **hlavní notebook** bloku (`XX_<tema>.ipynb`): řešení společných
+cvičení ✏️ jsou mezi značkami, poznámky pro vyučujícího v buňkách `solution-note`.
+Jen nepovinné doplňky (`XXx_doplnek_…`) řešení neobsahují a píšou se přímo do
+`Week_XX/`. Soubory ve `Week_XX/`, které nemají předlohu v `_solutions/`, skript
+nemaže ani nemění.
 
 ### Značky řešení
 
@@ -90,7 +93,7 @@ od toho, co by se vygenerovalo (např. někdo upravil veřejnou verzi ručně).
 ```bash
 uv run python tools/run_notebooks.py Week_03                      # všechny notebooky týdne
 uv run python tools/run_notebooks.py _solutions/Week_03 Week_03   # master i veřejná verze
-uv run python tools/run_notebooks.py Week_03/03b_*.ipynb --save-executed tmp/executed
+uv run python tools/run_notebooks.py Week_03/03_*.ipynb --save-executed tmp/executed
 uv run python tools/run_notebooks.py Week_03 --check-clean --max-seconds 90
 ```
 

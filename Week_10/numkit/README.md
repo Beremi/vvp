@@ -1,6 +1,6 @@
 # numkit
 
-Malý numerický balík pro kurz *Vědecké výpočty v Pythonu* (týden 10). Slouží jako
+Malý numerický balík pro kurz *Vědecké výpočty v Pythonu* (blok 10). Slouží jako
 **běžící příklad** pro testy, typy, `pyproject.toml` a `uv` a zároveň jako
 **vzor pro projekt** „Numerický mini-balík“ (`projekt/zadani.md`).
 
@@ -46,5 +46,5 @@ numkit/
 └── tests/                # testy (pytest + hypothesis)
 ```
 
-Testy pro `simpson` záměrně chybí – doplníš je ve cvičení 10 (úkol 2.1).
-Funkci `cumulative_trapezoid` přidáš s agentem v úkolu 6.1.
+Testy pro `simpson` záměrně chybí – doplníš je ve společném cvičení hlavního notebooku bloku 10.
+Funkci `cumulative_trapezoid` přidáš s agentem v úloze 1 (`10_ukoly.ipynb`).

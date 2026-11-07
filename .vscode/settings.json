@@ -6,12 +6,17 @@
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true
   },
-  // buňky notebooku formátuješ sám (Format Cell), viz Týden 01
+  // buňky notebooku formátuješ sám (Format Cell), viz blok 01
   "notebook.formatOnSave.enabled": false,
   "notebook.lineNumbers": "on",
   "jupyter.askForKernelRestart": false,
-  // doplňování kódu od AI je VYPNUTÉ do týdne 7 (zapínáš ho sám, viz docs/nastaveni_AI.md)
+  // doplňování kódu od AI je ve výchozím stavu VYPNUTÉ; zapínáš ho (ikona Copilotu ve stavovém
+  // řádku) jen u úloh 🤝/🤖 a pak zase vypneš, viz docs/nastaveni_AI.md
   "editor.inlineSuggest.enabled": false,
+  // Copilot Chat: agentní režim (Ask/Agent/Plan, vlastní agent tutor v .github/agents/)
+  "chat.agent.enabled": true,
+  // jedna relace agenta = nejvýš 15 kroků (rozpočet Copilot Free); pak se agent zeptá, zda pokračovat
+  "chat.agent.maxRequests": 15,
   // Copilot čte AGENTS.md a .github/copilot-instructions.md
   "chat.useAgentsMdFile": true,
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,

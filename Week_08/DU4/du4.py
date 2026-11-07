@@ -11,7 +11,7 @@ matematického kyvadla délky ``L`` v tíhovém poli ``g``::
 
     theta'' = -(g / L) * sin(theta) - gamma * theta'
 
-⚠️ ``gamma`` v ``pendulum_rhs``/``simulate`` je koeficient tlumení v rovnici
+Pozor: ``gamma`` v ``pendulum_rhs``/``simulate`` je koeficient tlumení v rovnici
 [1/s]; parametr ``gamma`` funkce ``model`` je *rychlost útlumu amplitudy*
 (pro malé výchylky vyjde poloviční, viz zadání, část 4).
 """
@@ -144,7 +144,7 @@ def period_exact(theta0: float, *, g: float = 9.81, L: float = 1.0) -> float:
     """Přesná perioda netlumeného kyvadla s amplitudou ``theta0``.
 
     ``T = 4 * sqrt(L / g) * K(m)``, kde ``K`` je úplný eliptický integrál
-    prvního druhu a ``m = sin(theta0 / 2)**2`` (⚠️ ``scipy.special.ellipk``
+    prvního druhu a ``m = sin(theta0 / 2)**2`` (pozor: ``scipy.special.ellipk``
     bere parametr ``m = k**2``, ne modul ``k``).
 
     Parameters

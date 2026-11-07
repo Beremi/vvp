@@ -1,4 +1,4 @@
-# Lokální konfigurace ruff pro úkol 3.2 cvičení 10.
+# Lokální konfigurace ruff pro úlohu 7 v 10_ukoly.ipynb.
 # messy.py ZÁMĚRNĚ porušuje pravidla, proto ho kontrola celého repozitáře
 # (ruff check .) přeskakuje. Když ho zadáš explicitně (ruff check messy.py),
 # ruff ho zkontroluje. Pravidla jsou stejná jako v kořenovém pyproject.toml.

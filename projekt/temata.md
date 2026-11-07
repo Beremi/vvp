@@ -8,13 +8,13 @@ Vyber si **jedno** téma (zadání a pravidla: [zadani.md](zadani.md), hodnocen�
 - **pasti** – kde se typicky chybuje (i agent),
 - **rozšíření** – nepovinné, pro ty, kdo chtějí víc.
 
-Témata navazují na látku kurzu (odkazy v závorkách). Obtížnost je srovnatelná; náročnější varianty jsou v rozšířeních.
+Témata navazují na látku kurzu (odkazy v závorkách: blok a sekce hlavního notebooku). Obtížnost je srovnatelná; náročnější varianty jsou v rozšířeních.
 
 ---
 
 ## A. Vedení tepla 1D (a 2D)
 
-Rovnice vedení tepla $u_t = \kappa\,u_{xx}$ na $(0, 1)$ s okrajovými podmínkami a počáteční podmínkou $u(x, 0) = u_0(x)$, diskretizace metodou přímek na rovnoměrné síti (→ Týden 09, DU5).
+Rovnice vedení tepla $u_t = \kappa\,u_{xx}$ na $(0, 1)$ s okrajovými podmínkami a počáteční podmínkou $u(x, 0) = u_0(x)$, diskretizace metodou přímek na rovnoměrné síti (→ 09 §2, DU5).
 
 **Minimální rozsah**
 - `laplacian_1d(n, h, bc)` – řídká matice (`scipy.sparse.diags_array`) pro Dirichletovy a Neumannovy (nulový tok) podmínky,
@@ -33,13 +33,13 @@ Rovnice vedení tepla $u_t = \kappa\,u_{xx}$ na $(0, 1)$ s okrajovými podmínka
 
 **Pasti:** `csr_matrix` a `*` místo `csr_array` a `@`; podmínka stability ignorovaná při zjemňování $h$; chyba měřená v jiném čase, než kde je analytické řešení; okrajové uzly v matici omylem jako neznámé.
 
-**Rozšíření:** 2D na čtverci (`kron` Laplaceova operátoru, → 09a), nehomogenní okrajové podmínky, srovnání `splu` vs. `cg`.
+**Rozšíření:** 2D na čtverci (`kron` Laplaceova operátoru, → 09 §2), nehomogenní okrajové podmínky, srovnání `splu` vs. `cg`.
 
 ---
 
 ## B. Rodina řešičů ODR
 
-Jednokrokové metody pro soustavy $y' = f(t, y)$, $y(t_0) = y_0$ (→ 08b, `numkit.odesolve`).
+Jednokrokové metody pro soustavy $y' = f(t, y)$, $y(t_0) = y_0$ (→ 08 §2–3, `numkit.odesolve`).
 
 **Minimální rozsah**
 - `euler_step`, `rk4_step` a `integrate_fixed` můžeš převzít z `numkit.odesolve` nebo z DU4 (uveď to v `README.md`); body jsou za to, co je navíc: `heun_step` (RK2) a **implicitní Euler s Newtonovou metodou** pro tuhé úlohy (`implicit_euler(f, jac, t_span, y0, n_steps)`),
@@ -63,7 +63,7 @@ Jednokrokové metody pro soustavy $y' = f(t, y)$, $y(t_0) = y_0$ (→ 08b, `numk
 
 ## C. Kvadratura
 
-Numerický výpočet $\int_a^b f(x)\,dx$ (→ 08a, `numkit.quadrature`).
+Numerický výpočet $\int_a^b f(x)\,dx$ (→ 08 §1, `numkit.quadrature`).
 
 **Minimální rozsah**
 - složená pravidla a `gauss_legendre` můžeš převzít z `numkit.quadrature` (uveď to v `README.md`); body jsou za to, co je navíc: uzly a váhy **Golubovým–Welschovým algoritmem** (vlastní čísla tridiagonální matice, `eigh`) a **Rombergova metoda** (Richardsonova extrapolace),
@@ -87,7 +87,7 @@ Numerický výpočet $\int_a^b f(x)\,dx$ (→ 08a, `numkit.quadrature`).
 
 ## D. Interakce N částic
 
-Gravitační nebo Lennardova–Jonesova interakce $N$ částic a časová integrace (→ 06a broadcasting, 12e případová studie).
+Gravitační nebo Lennardova–Jonesova interakce $N$ částic a časová integrace (→ 06 §1 broadcasting, 11 §3 případová studie).
 
 **Minimální rozsah**
 - `pairwise_forces(x, m)` – síly pro polohy tvaru `(N, 3)` (verze se smyčkami a verze s broadcastingem; změkčení $\varepsilon$ pro blízké páry),
@@ -101,7 +101,7 @@ Gravitační nebo Lennardova–Jonesova interakce $N$ částic a časová integr
 - *vlastnosti:* 3. Newtonův zákon $F_{ij} = -F_{ji}$, součet sil nulový, invariance vůči posunutí a rotaci (`hypothesis`),
 - *reference:* síly z verze se smyčkami vs. broadcasting vs. `scipy.spatial.distance.cdist` pro vzdálenosti.
 
-**Výkonová část:** smyčky vs. broadcasting (paměť $O(N^2)$!) vs. Numba vs. Numba s `prange`; škálování v $N$ (exponent 2), mez paměti v Codespaces (8 GB) odhadnutá předem.
+**Výkonová část:** smyčky vs. broadcasting (paměť $O(N^2)$!) vs. Numba vs. Numba s `prange` (u paralelního zrychlení uveď počet fyzických jader, → 11 §4); škálování v $N$ (exponent 2), mez paměti v Codespaces (8 GB) odhadnutá předem.
 
 **Pasti:** síla částice na sebe samu (dělení nulou na diagonále), broadcasting `(N, 1, 3) - (1, N, 3)` se špatnou osou; měření energie v nesouhlasných časech (polohy a rychlosti posunuté o půl kroku); explicitní Euler místo Verleta (energie roste).
 
@@ -111,7 +111,7 @@ Gravitační nebo Lennardova–Jonesova interakce $N$ částic a časová integr
 
 ## E. Spektrální Poissonův řešič
 
-Rovnice $-\Delta u = f$ na periodické oblasti $[0, 2\pi)^2$ řešená FFT (→ 09b).
+Rovnice $-\Delta u = f$ na periodické oblasti $[0, 2\pi)^2$ řešená FFT (→ 09 §4).
 
 **Minimální rozsah**
 - `solve_poisson_fft(f)` – pro pole `f` tvaru `(n, n)` vrátí `u` tvaru `(n, n)` se střední hodnotou 0 (přes `scipy.fft.rfft2`/`irfft2`, $\hat u = \hat f / |k|^2$, nulový mód 0),
@@ -142,4 +142,4 @@ Můžeš navrhnout vlastní téma. Podmínky:
 - má **měřitelnou výkonovou složku** (velikost úlohy, kterou jde škálovat),
 - rozsahem odpovídá tématům A–E.
 
-Návrh (půl stránky: úloha, API, tři orákula, výkonová část) pošli vyučujícímu a **nech si ho schválit do konce týdne 11**. Příklady: iterační řešiče (Jacobi, Gauss–Seidel, CG) na Poissonově matici; Čebyševova aproximace funkcí; Newtonova metoda pro soustavy s pokračováním v parametru; vlastní kubický spline s porovnáním s `CubicSpline`.
+Návrh (půl stránky: úloha, API, tři orákula, výkonová část) pošli vyučujícímu a **nech si ho schválit nejpozději s milníkem M1 (neděle 11. týdne)**; návrh pošli do konce bloku 10. Příklady: iterační řešiče (Jacobi, Gauss–Seidel, CG) na Poissonově matici; Čebyševova aproximace funkcí; Newtonova metoda pro soustavy s pokračováním v parametru; vlastní kubický spline s porovnáním s `CubicSpline`.

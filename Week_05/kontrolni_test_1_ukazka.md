@@ -1,9 +1,9 @@
 # Kontrolní test 1 · ukázka s řešením
 
-> 🚫 **Režim AI: bez AI.** Test se píše na papíře (nebo na zamčeném počítači) bez poznámek, bez počítače a bez AI.
+> 🚫 **Režim AI: bez AI.** Test se píše na papíře bez poznámek, bez počítače a bez AI.
 
-**Kdy:** prvních 20 minut cvičení v týdnu 5 · **Rozsah:** 8 úloh, 10 bodů · **Podmínka zápočtu:** aspoň 5 bodů (jeden opravný termín v týdnu 6).
-**Látka:** jména a odkazy, měnitelné a neměnné objekty, `+=`, obory platnosti, výchozí argumenty, floaty, jejich porovnávání a katastrofické krácení, výjimky, generátory (týdny 2–4).
+**Kdy:** začátek bloku 5, 15 minut · **Rozsah:** 8 úloh, 10 bodů · **Podmínka zápočtu:** aspoň 5 bodů (jeden opravný termín v bloku 6).
+**Látka:** jména a odkazy, měnitelné a neměnné objekty, `+=`, obory platnosti, výchozí argumenty, floaty, jejich porovnávání a katastrofické krácení, výjimky, generátory (bloky 2–4).
 
 **Jak odpovídat:** u „Co vypíše?“ napiš přesný výstup každého `print` (řádek po řádku); pokud kód skončí výjimkou, napiš, co se vypsalo předtím, a **typ výjimky**. Kde se ptáme „proč“, stačí jedna věta. Tahle ukázka má stejnou strukturu jako ostrý test; úlohy v testu jsou jiné.
 
@@ -19,7 +19,7 @@ a = a + [5]
 print(a, b)
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 ```
 [1, 2, 3, 4, 5] [1, 2, 3, 4]
@@ -32,9 +32,9 @@ print(a, b)
 
 Který z výrazů je pro $x = 10^{-9}$ přesnější a proč: `(1 - math.cos(x)) / x**2`, nebo `2 * math.sin(x / 2)**2 / x**2`? (Přesná hodnota je téměř přesně $1/2$.)
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
-Druhý (vrátí `0.5`). `math.cos(1e-9)` = $1 - 5\cdot 10^{-19}$ se ve dvojité přesnosti zaokrouhlí přesně na `1.0` (strojové epsilon je ≈ $2{,}2\cdot 10^{-16}$), takže čitatel prvního výrazu je `0.0` a výsledek `0.0` – katastrofické krácení (→ 02b §6). Identita $1 - \cos x = 2\sin^2(x/2)$ odečítání odstraní.
+Druhý (vrátí `0.5`). `math.cos(1e-9)` = $1 - 5\cdot 10^{-19}$ se ve dvojité přesnosti zaokrouhlí přesně na `1.0` (strojové epsilon je ≈ $2{,}2\cdot 10^{-16}$), takže čitatel prvního výrazu je `0.0` a výsledek `0.0` – katastrofické krácení (→ 02 §2). Identita $1 - \cos x = 2\sin^2(x/2)$ odečítání odstraní.
 
 </details>
 
@@ -48,7 +48,7 @@ t[0] += [7]
 print(t)
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 ```
 ([1, 2, 9], 3)
@@ -74,7 +74,7 @@ def increment():
 print(increment())
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 Nic, skončí výjimkou **`UnboundLocalError`**. Protože se ve funkci do `count` přiřazuje (`+=` je přiřazení), je `count` pro celou funkci **lokální** jméno. Při `count += 1` se čte lokální `count`, které ještě nemá hodnotu. (Oprava: předat hodnotu parametrem a vrátit výsledek; `global` jen výjimečně.)
 
@@ -91,7 +91,7 @@ def add_item(item, bucket=[]):
 print(add_item(1), add_item(2))
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 ```
 [1, 2] [1, 2]
@@ -112,9 +112,9 @@ Které z výrazů mají hodnotu `True`? U výrazu (d) vysvětli, proč dopadne t
 
 (a) `x == 0.3`  (b) `math.isclose(x, 0.3)`  (c) `abs(x - 0.3) < 1e-20`  (d) `math.isclose(x - 0.3, 0.0)`
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
-Jen **(b)** (1 b). `0.1`, `0.2` ani `0.3` nejsou v binární soustavě přesně zobrazitelné a `x = 0.30000000000000004`, rozdíl `x − 0.3 ≈ 5.6e-17` – tedy (a) a (c) jsou `False` (tolerance `1e-20` je menší než vzdálenost sousedních floatů u 0.3).
+Jen **(b)** (1 b). `0.1`, `0.2` ani `0.3` nejsou v binární soustavě přesně zobrazitelné a `x = 0.30000000000000004`, rozdíl `x − 0.3 ≈ 5.6e-17` – tedy (a) a (c) jsou `False` (tolerance `1e-20` je menší než vzdálenost sousedních floatů u `0.3`).
 
 (d) je `False`, protože `math.isclose` má výchozí `abs_tol=0.0` a relativní tolerance vůči nule je nula – „blízko nuly“ tak splní jen přesná nula. Oprava: `math.isclose(x - 0.3, 0.0, abs_tol=1e-12)` (absolutní tolerance zvolená podle velikosti dat) (1 b).
 
@@ -140,7 +140,7 @@ def f(x):
 print(f(0))
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 ```
 A
@@ -160,7 +160,7 @@ print(sum(squares))
 print(list(squares))
 ```
 
-<details><summary>💡 Řešení</summary>
+<details><summary>Řešení</summary>
 
 ```
 14

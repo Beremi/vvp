@@ -15,7 +15,7 @@ Examples
 >>> _ = ax.plot([0, 1], [0, 1], label="data")
 >>> _ = ax.set(xlabel="x [m]", ylabel="y [m]")
 >>> check_figure(fig, n_axes=1, n_lines=1)
-✅ Graf splňuje kontrolu
+OK – graf splňuje kontrolu
 >>> plt.close(fig)
 """
 
@@ -167,7 +167,7 @@ def check_figure(
     Returns
     -------
     None
-        Při úspěchu vypíše ``✅ Graf splňuje kontrolu``.
+        Při úspěchu vypíše ``OK – graf splňuje kontrolu``.
 
     Raises
     ------
@@ -306,4 +306,4 @@ def check_figure(
             'Graf nemá legendu. Pojmenuj křivky (ax.plot(..., label="...")) a zavolej ax.legend().'
         )
 
-    print("✅ Graf splňuje kontrolu")
+    print("OK – graf splňuje kontrolu")

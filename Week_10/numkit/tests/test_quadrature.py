@@ -1,6 +1,6 @@
 """Testy kvadratury v numkit: ukázka všech typů numerických testů.
 
-Testy pro ``simpson`` tu záměrně chybí – doplníš je ve cvičení 10 (úkol 2.1).
+Testy pro ``simpson`` tu záměrně chybí – doplníš je ve společném cvičení bloku 10.
 """
 
 import math

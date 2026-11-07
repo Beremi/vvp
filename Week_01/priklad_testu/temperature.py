@@ -1,4 +1,4 @@
-"""Převody teplot (ukázkový modul k 01c)."""
+"""Převody teplot (ukázkový modul k bloku 01, §6)."""
 
 
 def celsius_to_fahrenheit(c):

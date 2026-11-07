@@ -6,9 +6,9 @@
 #   uv:     https://github.com/astral-sh/uv/releases
 FROM python:3.14.9-slim-trixie
 
-# build-essential, gfortran, pkg-config: Cython, cffi, f2py, překlad C v týdnu 13
-# libopenmpi-dev, openmpi-bin: mpi4py a mpirun (týden 13)
-# graphviz: kreslení grafů volání z profilerů (týden 12)
+# build-essential, gfortran, pkg-config: Cython, cffi, f2py, překlad C (doplněk 11x)
+# libopenmpi-dev, openmpi-bin: mpi4py a mpirun (doplněk 11y)
+# graphviz: kreslení grafů volání z profilerů (blok 11)
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
         ca-certificates \

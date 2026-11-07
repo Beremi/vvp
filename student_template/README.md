@@ -5,10 +5,10 @@
 <!-- Po vytvoření repozitáře nahraď v odznaku výše <tvuj-login> svým GitHub loginem (2×). -->
 
 Tvůj soukromý repozitář pro předmět **Vědecké výpočty v Pythonu** (VŠB-TUO, LS 2026/27).
-Pracuješ v něm celý semestr: domácí úkoly DU1–DU5, cvičení, která si chceš uložit, a závěrečný projekt.
+Pracuješ v něm celý semestr: domácí úkoly DU1–DU5, úlohy z bloků, které si chceš uložit, a závěrečný projekt.
 Materiály kurzu jsou v repozitáři <https://github.com/Beremi/vvp> a v Codespace je máš ve složce `kurz/`.
 
-## 1. Jak začít (jednou, v týdnu 1)
+## 1. Jak začít (jednou, v bloku 01)
 
 1. Na stránce šablony `Beremi/vvp-DU-template` klikni **Use this template → Create a new repository**.
    Owner: tvůj účet, jméno **`vvp-DU`**, viditelnost **Private**.
@@ -16,9 +16,9 @@ Materiály kurzu jsou v repozitáři <https://github.com/Beremi/vvp> a v Codespa
 3. Svůj GitHub login a adresu repozitáře zapiš do formuláře v LMS.
 4. *Code → Codespaces → Create codespace*. První spuštění trvá několik minut: naklonuje se kurz do
    `kurz/`, vytvoří se prostředí `.venv` a zaregistruje se jádro **Python (vvp .venv)**.
-5. V tomto souboru nahraď `<tvuj-login>` v odznaku, commitni a pushni. V záložce *Actions* uvidíš testy.
-
-Nastavení GitHub Education, Copilotu a chatovacího tutora: `kurz/docs/nastaveni_AI.md`.
+5. Přihlas se do **GitHub Copilot Free** (ikona Copilotu ve stavovém řádku), vypni trénink na svých
+   datech a udělej kontrolu za 5 minut: `kurz/docs/nastaveni_AI.md`.
+6. V tomto souboru nahraď `<tvuj-login>` v odznaku, commitni a pushni. V záložce *Actions* uvidíš testy.
 
 ## 2. Co je kde
 
@@ -26,27 +26,32 @@ Nastavení GitHub Education, Copilotu a chatovacího tutora: `kurz/docs/nastaven
 vvp-DU/
 ├── kurz/            materiály kurzu (git clone Beremi/vvp; NEcommituje se, NEupravuj)
 ├── DU1/ … DU5/      domácí úkoly zkopírované z kurz/Week_XX/DUn
-├── cviceni/         kopie složek týdnů z kurz/ (Week_XX), ve kterých děláš cvičení
-├── projekt/         závěrečný projekt (od týdne 10; vlastní pyproject.toml a uv.lock)
-├── AI_LOG.md        AI log ke cvičením od týdne 7
-├── AGENTS.md        pravidla pro AI asistenty v tomto repozitáři (v týdnu 10 je rozšíříš)
+├── cviceni/         kopie složek bloků z kurz/ (Week_XX), ve kterých děláš úlohy
+├── projekt/         závěrečný projekt (od bloku 10; vlastní pyproject.toml a uv.lock)
+├── AGENTS.md        pravidla pro AI asistenty v tomto repozitáři (v bloku 10 je rozšíříš)
+├── .github/agents/  vlastní agent tutor pro úlohy 🧑‍🏫
 ├── pyproject.toml   prostředí (uv) – stejné knihovny jako kurz
 └── uv.lock          přesné verze knihoven
 ```
 
-## 3. Materiály kurzu v `kurz/`
+## 3. Bloky a materiály kurzu v `kurz/`
 
-- Při každém startu Codespace se stáhnou novinky (`git -C kurz pull --ff-only`). Ručně:
-  `git -C kurz pull`.
-- **V `kurz/` nic neupravuj.** Změny by kolidovaly s aktualizací. Cvičení si zkopíruj i se složkou týdne
-  (čte soubory vedle sebe: `data/`, `tests_XX/` …): `cp -r kurz/Week_02 cviceni/` a otevři
-  `cviceni/Week_02/02_cviceni.ipynb`. Přednáškové notebooky v `kurz/` spouštěj, ale neukládej.
-- Když `pull` hlásí konflikt: zkopíruj si své změny jinam, pak `git -C kurz restore .` a znovu `pull`.
+- Každý týden je jeden blok: hlavní notebook `XX_<tema>.ipynb` (projdete ho společně), úlohy
+  `XX_ukoly.ipynb` (pracuješ samostatně) a případně nepovinný doplněk `XXx_doplnek_<tema>.ipynb`.
+  Přehled bloků je v `kurz/README.md`.
+- **V `kurz/` nic neupravuj.** Změny by kolidovaly s aktualizací. Na začátku bloku si zkopíruj celou
+  složku bloku (notebooky čtou soubory vedle sebe: `data/`, `tests_XX/` …) a pracuj v kopii:
+  ```bash
+  cp -r kurz/Week_02 cviceni/
+  ```
+  Pak otevři `cviceni/Week_02/02_jadro_pythonu.ipynb` a `cviceni/Week_02/02_ukoly.ipynb`.
+- Při každém startu Codespace se stáhnou novinky (`git -C kurz pull --ff-only`). Ručně: `git -C kurz pull`.
+  Když `pull` hlásí konflikt: zkopíruj si své změny jinam, pak `git -C kurz restore .` a znovu `pull`.
 
 ## 4. Domácí úkol
 
 ```bash
-cp -r kurz/Week_03/DU1 DU1          # když je DU zadaný (DU1 T3, DU2 T4, DU3 T6, DU4 T8, DU5 T9)
+cp -r kurz/Week_03/DU1 DU1          # když je DU zadaný (DU1 B03, DU2 B04, DU3 B06, DU4 B08, DU5 B09)
 git add DU1 && git commit -m "DU1: zadání" && git push
 ```
 
@@ -68,14 +73,20 @@ Po termínu vyučující přidá **skryté testy**, takže zelený odznak ješt�
 
 ## 6. AI
 
-Každý úkol má režim AI: 🚫 bez AI, 🧑‍🏫 AI jako tutor, 🤝 AI s ověřením, 🤖 agentní práce.
+Ve výkladu a ve společných cvičeních se AI smíš kdykoli ptát na vysvětlení. Každá úloha a každý DU
+má režim AI: 🚫 bez AI, 🧑‍🏫 AI jako tutor, 🤝 AI s ověřením, 🤖 agentní práce.
 DU1–DU3 jsou 🧑‍🏫, DU4–DU5 🤝, projekt 🤖. Pravidla: `kurz/docs/pravidla_AI.md`.
 
-- DU1–DU3: poslední buňka „Použití AI“ v `zadani.ipynb`.
-- DU4, DU5, projekt: `AI_LOG.md` ve složce úkolu (šablona `kurz/docs/AI_LOG_sablona.md`).
-- Cvičení od týdne 7: `AI_LOG.md` v kořeni.
-- Doplňování kódu je do týdne 7 vypnuté (`.vscode/settings.json`, `"editor.inlineSuggest.enabled": false`).
-  Od týdne 7 ho tam přepni na `true`.
+- **Copilot Free stačí** na všechny úlohy, pokud dodržíš rozpočet ≈ 15 kreditů týdně
+  (v agentních týdnech jedna krátká relace agenta, ≈ 15–30 kreditů; `kurz/docs/nastaveni_AI.md`). Copilot Student dává víc rezervy.
+- U úloh 🧑‍🏫 vyber v Chatu agenta **`tutor`** (vysvětluje a napovídá, řešení nepíše).
+- **Doplňování kódu je ve výchozím stavu vypnuté** (`.vscode/settings.json`,
+  `"editor.inlineSuggest.enabled": false`). Zapni ho ikonou Copilotu ve stavovém řádku jen u úloh 🤝/🤖
+  a pak ho zase vypni.
+- Záznam o použití AI: u úloh 🤝/🤖 řádek `Použití AI: …` v buňce úlohy (u 🤖 navíc `AI_LOG.md`
+  ve složce úlohy); DU1–DU3 poslední buňka
+  „Použití AI“ v `zadani.ipynb`; DU4, DU5 a projekt `AI_LOG.md` ve složce úkolu
+  (šablona `kurz/docs/AI_LOG_sablona.md`).
 
 ## 7. Prostředí (uv)
 

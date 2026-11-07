@@ -6,7 +6,7 @@
   "build": { "dockerfile": "Dockerfile" },
   "hostRequirements": { "cpus": 2 },
   "features": {
-    // Node.js pro GitHub Copilot CLI (od týdne 10)
+    // Node.js pro GitHub Copilot CLI (od bloku 10)
     "ghcr.io/devcontainers/features/node:1": { "version": "22" }
   },
   "containerEnv": {
@@ -29,7 +29,6 @@
         "ms-python.vscode-pylance",
         "ms-toolsai.jupyter",
         "charliermarsh.ruff",
-        "GitHub.copilot",
         "GitHub.copilot-chat",
         "mhutchie.git-graph",
         "github.vscode-pull-request-github"
@@ -46,6 +45,8 @@
         "notebook.lineNumbers": "on",
         "jupyter.askForKernelRestart": false,
         "editor.inlineSuggest.enabled": false,
+        "chat.agent.enabled": true,
+        "chat.agent.maxRequests": 15,
         "chat.useAgentsMdFile": true,
         "github.copilot.chat.codeGeneration.useInstructionFiles": true,
         "python.testing.pytestEnabled": true,

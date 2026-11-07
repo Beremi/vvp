@@ -18,7 +18,7 @@ MODE="${1:-}"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
-warn() { echo "⚠️  $*" >&2; }
+warn() { echo "VAROVÁNÍ: $*" >&2; }
 
 # --- 1. materiály kurzu v kurz/ -------------------------------------------------
 if [[ -d kurz/.git ]]; then
@@ -52,10 +52,13 @@ if [[ $status -ne 0 ]]; then
     [[ "$MODE" == "--start" ]] || exit "$status"
 fi
 if [[ "$(sha256sum uv.lock 2>/dev/null || true)" != "$lock_before" ]]; then
-    echo "ℹ️  uv.lock se aktualizoval podle nové verze kurzu – commitni ho (git add uv.lock)."
+    echo "Pozn.: uv.lock se aktualizoval podle nové verze kurzu – commitni ho (git add uv.lock)."
 fi
 
 [[ "$MODE" == "--start" ]] && exit 0
+
+# složka pro kopie bloků (cp -r kurz/Week_XX cviceni/ musí vytvořit cviceni/Week_XX)
+mkdir -p cviceni
 
 # --- 3. Jupyter jádro + volitelné nástroje (jen při vytvoření) ------------------
 echo "==> Registrace Jupyter jádra 'Python (vvp .venv)'"
@@ -63,17 +66,17 @@ echo "==> Registrace Jupyter jádra 'Python (vvp .venv)'"
     || warn "Jádro se nepodařilo zaregistrovat; v notebooku vyber interpret .venv/bin/python."
 
 if command -v npm >/dev/null 2>&1; then
-    echo "==> Instalace GitHub Copilot CLI (volitelné, od týdne 10)"
+    echo "==> Instalace GitHub Copilot CLI (volitelné, od bloku 10)"
     npm install -g @github/copilot >/dev/null 2>&1 \
         || warn "Copilot CLI se nepodařilo nainstalovat; k ničemu povinnému ho nepotřebuješ."
 fi
 
 cat <<'EOF'
 
-✅ Hotovo.
+Hotovo.
    • Materiály kurzu: složka kurz/ (needituj je tam – kopíruj si je ven)
    • Nový DU:         cp -r kurz/Week_03/DU1 DU1
    • Testy:           uv run pytest
    • Jádro notebooků: Python (vvp .venv)
-   • Copilot CLI:     spusť `copilot` a přihlas se příkazem /login (od týdne 10)
+   • Copilot CLI:     spusť `copilot` a přihlas se příkazem /login (od bloku 10)
 EOF

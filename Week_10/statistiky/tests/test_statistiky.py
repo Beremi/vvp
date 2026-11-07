@@ -1,6 +1,6 @@
 """Testy modulu statistiky – piš je podle README.md, ne podle kódu.
 
-Jeden vzorový test je hotový; doplň alespoň 8 dalších (pytest.approx,
+Jeden vzorový test je hotový; doplň alespoň 5 dalších (pytest.approx,
 pytest.raises(match=...), @pytest.mark.parametrize). Spuštění ze složky statistiky/:
 
     python -m pytest -q

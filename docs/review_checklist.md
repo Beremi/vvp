@@ -1,7 +1,7 @@
 # Checklist pro review: čtení kódu, který jsi nenapsal/a
 
 Kód od asistenta, agenta, spolužáka nebo z internetu čti tak, jako bys ho měl/a podepsat.
-Za odevzdaný kód odpovídáš ty ([pravidla AI](pravidla_AI.md), bod 4).
+Za odevzdaný kód odpovídáš ty ([pravidla AI](pravidla_AI.md), §7).
 
 **Postup.** (1) `git diff --stat` a `git diff`: co všechno se změnilo. (2) Přečti každý řádek a u
 nejasného si nech vysvětlit *proč*, ne *co*. (3) Před spuštěním si **odhadni** výsledek na malém
@@ -83,9 +83,9 @@ a zapiš to do AI logu.
 - [ ] Logika je v modulu `.py`, notebook jen volá, kreslí a vysvětluje.
 - [ ] Notebook projde **Restart & Run All**.
 
-## 11. Hranice Python ↔ nativní kód (týden 13: ctypes, cffi, Cython, f2py)
+## 11. Hranice Python ↔ nativní kód (doplněk `11x_doplnek_cython_nativni.ipynb`: ctypes, cffi, Cython)
 
-Nech agenta napsat „lepidlo“ (glue code), ale **hranici zkontroluj sám/sama** (→ 13d §6):
+Nech agenta napsat „lepidlo“ (glue code), ale **hranici zkontroluj sám/sama**:
 
 - [ ] **dtype a velikost prvku** sedí s typem v C: `double` ↔ `float64`, `float` ↔ `float32`,
   `int32_t` ↔ `int32`, `size_t` ↔ `c_size_t` (ne `c_int`, ne `long` naslepo). Nikde tichý převod.

@@ -11,7 +11,7 @@ uv sync --frozen
 echo "==> Registrace Jupyter jádra 'Python (vvp .venv)'"
 uv run --frozen python -m ipykernel install --user --name vvp --display-name "Python (vvp .venv)"
 
-# GitHub Copilot CLI (volitelné, od týdne 10). Selhání instalace nevadí.
+# GitHub Copilot CLI (volitelné, od bloku 10). Selhání instalace nevadí.
 if command -v npm >/dev/null 2>&1; then
     echo "==> Instalace GitHub Copilot CLI (best effort)"
     npm install -g @github/copilot >/dev/null 2>&1 \

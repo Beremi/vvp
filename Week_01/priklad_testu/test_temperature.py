@@ -1,4 +1,4 @@
-"""Ukázkové testy k 01c: dva testy funkce celsius_to_fahrenheit."""
+"""Ukázkové testy k bloku 01 (§6): dva testy funkce celsius_to_fahrenheit."""
 
 import math
 

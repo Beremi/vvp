@@ -63,8 +63,8 @@ ignore = ["E501"]           # long lines in notebooks are tolerated
 [tool.ruff.lint.per-file-ignores]
 # imports mid-notebook, expression statements, `a; b` (first-cell TMP idiom) and trailing `;`
 "*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703"]
-# veřejná cvičení a zadání DU: kontrolní buňky používají jména, která definuje až řešení studenta
-"Week_*/*_cviceni.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
+# veřejné notebooky bloků a zadání DU: kontrolní buňky používají jména, která definuje až řešení studenta
+"Week_*/*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
 "Week_*/DU*/zadani.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
 
 [tool.pytest.ini_options]

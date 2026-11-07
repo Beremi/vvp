@@ -72,7 +72,7 @@ def _master_notebook() -> nbformat.NotebookNode:
     note = nbformat.v4.new_markdown_cell("Poznámka pro vyučujícího: řešení je triviální.")
     note.metadata = {"tags": ["solution-note"]}
     check = nbformat.v4.new_code_cell(
-        "# --- Kontrola ---\nassert abs(heron_sqrt(2.0, 20) - 2**0.5) < 1e-12\nprint('✅ V pořádku')"
+        "# --- Kontrola ---\nassert abs(heron_sqrt(2.0, 20) - 2**0.5) < 1e-12\nprint('OK')"
     )
     check.id = "check"
     check.metadata = {"tags": ["needs-solution"]}

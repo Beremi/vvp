@@ -1,10 +1,32 @@
 # Tahák: jak zadávat úlohy AI a jak ji kontrolovat
 
-Platí pro režimy 🤝 a 🤖 (od týdne 7). V režimu 🧑‍🏫 používej [tutorský prompt](tutor_prompt.md).
+Platí pro úlohy v režimech 🤝 a 🤖 (od bloku 07) a pro každý dotaz ve výkladu. V úlohách 🧑‍🏫 používej
+agenta `tutor` nebo [tutorský prompt](tutor_prompt.md).
 Pravidla jsou v [pravidlech AI](pravidla_AI.md), kontrola výsledků v [ověřovacím checklistu](overovaci_checklist.md)
 a v [checklistu pro review](review_checklist.md).
 
 Hlavní myšlenka: **kvalitu výsledku víc zvedne přesné zadání a nezávislé ověření než výběr modelu.**
+Na Copilot Free model stejně nevybíráš (*Auto*), takže zadání a ověření jsou to jediné, co řídíš.
+
+## 0. Rozpočet a návyky
+
+Na kurz počítej s **≈ 15 kredity týdně**: v běžném bloku ≤ 6 dotazů v *Ask* nebo inline chatu,
+v agentním bloku (10, 11, projektové týdny) jedna krátká relace agenta (≤ 15 kroků, nejdřív plán), která stojí ≈ 15–30 kreditů podle délky – drž ji krátkou, a ≤ 2 dotazy.
+Kolik stála odpověď, uvidíš po najetí myší na ni; souhrn v přehledu stavu pod ikonou Copilotu
+ve stavovém řádku. Fakta o Copilot Free a záložní možnosti: [nastavení AI](nastaveni_AI.md).
+
+1. **Ask před Agent, Plan před Agent.** Agent platí za každý krok smyčky (model → nástroj → výsledek → model).
+   Plán si nech navrhnout v *Plan* nebo *Ask*, agentovi pak dej jeden dobře zadaný krok.
+2. **Jeden dobře zadaný prompt** podle šablony v §1, s podmínkou, kdy je hotovo:
+   „Hotovo je, když projde `uv run pytest tests/test_x.py -q`. Testy neměň.“
+3. **Malý kontext.** Přilož jeden soubor nebo výběr (`#file:…`), nikdy `#codebase`. Vymaž výstupy notebooku,
+   zavři nepotřebné karty. Data a výstupy patří do `tmp/` (git je ignoruje).
+4. **Nová konverzace pro každý úkol.** Celá historie se posílá s každým dotazem; dlouhé vlákno je dražší a horší.
+5. **Ověřuj lokálně, ne dalšími prompty.** `uv run pytest -q`, Restart & Run All, graf konvergence,
+   `python -W error::DeprecationWarning`. Do chatu vkládej jen podstatné řádky chyby.
+6. **Inline chat na lokální úpravy** (`Ctrl+I` v buňce nebo ve výběru): levnější než konverzace v Chatu.
+7. **Sleduj cenu.** Najeď na odpověď (model a kredity), jednou týdně zkontroluj přehled stavu.
+8. **`AGENTS.md` drž krátký.** Posílá se s každým dotazem; `AGENTS.md` kurzu má ≤ 3 KB.
 
 ## 1. Šablona zadání: Kontext · Úkol · Omezení · Ověření
 
@@ -31,7 +53,7 @@ OVĚŘENÍ: Ověřím ∫_0^π sin x dx = 2 a pozorovaný řád konvergence ≈ 
       pro n = 8, 16, …, 256. Testy nepiš, napíšu je sám.
 ```
 
-### Šablona zadání grafu (týden 7)
+### Šablona zadání grafu (blok 07)
 
 *Data* (názvy, tvary, dtype, jednotky) · *Typ grafu* · *Osy* (popisky s jednotkami, meze, měřítka) ·
 *Série* (styly, legenda) · *Velikost / uložení* (`figsize`, `tmp/…`) · *Omezení* (objektové API
@@ -39,6 +61,10 @@ OVĚŘENÍ: Ověřím ∫_0^π sin x dx = 2 a pozorovaný řád konvergence ≈ 
 *Ověření* (co zkontroluju: [checklist grafu](checklist_grafu.md), `vvp.figcheck.check_figure`).
 
 ## 2. Pracovní smyčka: plán → malý krok → test → diff → commit
+
+Ve VS Code: Chat → *New Chat* → Agent *Plan* (nebo *Ask*) na plán, pak *Agent* na krok; Session Target
+*Local*, pokud agent pracuje s notebookem; Permissions *Manual*, takže se tě agent před každým příkazem v terminálu zeptá.
+Změny agenta u každého souboru přijmeš (*Keep*) nebo zahodíš (*Undo*).
 
 ```text
 0. git status              ← čistý stav; jinak nejdřív commit
@@ -65,7 +91,7 @@ Když změna zasahuje do souborů, o kterých v zadání nebyla řeč: `git rest
 **Vysvětlení diffu.**
 `Vysvětli řádek po řádku, co tato změna dělá a proč. Které předpoklady o vstupech (tvar, dtype, znaménko, prázdné pole) kód dělá?`
 
-**Adversariální review (v nové konverzaci, ideálně jiným modelem).**
+**Adversariální review (v nové konverzaci, bez historie původní práce).**
 - `Najdi 3 způsoby, jak může být tento kód numericky špatně (zaokrouhlení, krácení, přetečení, dtype, podmíněnost). U každého navrhni test, který by chybu odhalil.`
 - `Které funkce nebo parametry v tomto kódu jsou v NumPy 2.5, SciPy 1.18 nebo Matplotlib 3.11 zastaralé nebo odstraněné?`
 - `Najdi vstupy, pro které tato funkce vrátí špatný výsledek nebo spadne (okrajové případy).`
@@ -83,21 +109,24 @@ odvození. Proto:
 - **Neprozrazuj, co čekáš.** Místo „Myslím, že řád je 2, souhlasíš?“ napiš „Jaký řád konvergence má
   tato metoda a proč?“ a porovnej s vlastním odvozením.
 - **Nech si to odvodit nezávisle** a porovnej. Nesouhlas je informace, ne problém.
-- **Recenzi dělej v nové konverzaci**, nejlépe jiným modelem; v původní relaci model hájí, co napsal.
+- **Recenzi dělej v nové konverzaci**; v původní relaci model hájí, co napsal. (Na Copilot Free
+  model nevybíráš; když máš přístup k jinému asistentovi, druhý názor od něj je ještě lepší.)
 - **Rozhoduje výpočet, ne model:** SymPy, konečné diference, test, srovnání se SciPy.
 - Když model po tvé námitce okamžitě „uzná chybu“, nevěř ani tomu a ověř to.
 
 ## 5. Kontext: co asistentovi dát
 
 - **`AGENTS.md`** v kořeni repozitáře: verze, konvence, jak spouštět testy, co je zakázáno
-  (v T10 si ho rozšíříš pro projekt). Copilot, Codex i Claude Code ho čtou automaticky.
-- V chatu odkazuj na konkrétní soubory (`#du4.py`), ne na celý repozitář.
+  (v bloku 10 si ho rozšíříš pro projekt). Copilot, Codex i Claude Code ho čtou automaticky.
+- V chatu odkazuj na konkrétní soubory (`#file:du4.py`) nebo výběr, ne na celý repozitář (`#codebase`).
 - Při chybě vlož **traceback + příslušnou funkci**, ne celý notebook.
 - Uveď tvary a dtype vstupů a jeden malý příklad s očekávaným výsledkem.
 - Nevkládej celé zadání DU doslova; rozlož si ho na malé úkoly sám.
-- Krátké relace: na každý úkol novou konverzaci (dlouhý kontext zhoršuje kvalitu a spotřebuje kvótu).
-- Nástroj podle velikosti úkolu: doplňování na rutinní řádky, chat na otázky a malé funkce,
-  agent na změny ve více souborech.
+- Krátké relace: na každý úkol novou konverzaci (dlouhý kontext zhoršuje kvalitu a spotřebuje kredity).
+- Nástroj podle velikosti úkolu: doplňování na rutinní řádky (jen v 🤝/🤖), inline chat na úpravu jedné
+  buňky nebo funkce, *Ask* na otázky a malé funkce, *Agent* na změny ve více souborech.
+- Agent pracuje nejlépe s moduly `.py`. Úpravy notebooků agentem bývají nespolehlivé a drahé
+  (výstupy buněk se posílají jako kontext); po každé úpravě notebooku dej Restart & Run All.
 
 ## 6. Katalog selhání AI: jak je poznáš a co s nimi
 
@@ -114,7 +143,12 @@ odvození. Proto:
 | **Skrytý stav v notebooku** | agent upravil buňky, ale notebook nikdo nespustil odshora | Restart & Run All selže | Logika do `.py` modulu, notebook jen volá. |
 | **Sebejisté chybné vysvětlení** | plynulé zdůvodnění, které nesedí s výpočtem | vlastní malý pokus v interpretu | Věř výpočtu, ne textu. |
 
-## 7. AI log
+## 7. Záznam o použití AI
 
-Po každém podstatném použití AI přidej řádek do `AI_LOG.md` ([šablona](AI_LOG_sablona.md)).
-Nejdůležitější sloupec je **Jak ověřeno**. „Vypadalo to dobře“ není ověření.
+- **Úloha 🤝/🤖 na cvičení:** jeden řádek v buňce úlohy:
+  `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`.
+  U úloh 🤖 navíc `AI_LOG.md` ve složce úlohy (bloky 10 a 11).
+- **DU4, DU5, projekt:** po každém podstatném použití AI řádek do `AI_LOG.md` ([šablona](AI_LOG_sablona.md)).
+- Model opiš z odpovědi (najeď na ni myší); *Auto* ho vybírá pokaždé jinak.
+
+Nejdůležitější je **jak ověřeno**. „Vypadalo to dobře“ není ověření.

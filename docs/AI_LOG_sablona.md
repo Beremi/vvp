@@ -5,7 +5,10 @@ AI log je záznam o tom, jak jsi při práci použil/a AI. Splňuje povinnost p�
 **jak jsi výsledky ověřoval/a**.
 
 - **DU4, DU5 a projekt:** zkopíruj šablonu níže do `AI_LOG.md` ve složce úkolu (`DU4/AI_LOG.md`, `projekt/AI_LOG.md`).
-- **Cvičení od týdne 7:** jeden společný `AI_LOG.md` v kořeni tvého repozitáře.
+- **Úlohy 🤖 na cvičení (bloky 10 a 11):** `AI_LOG.md` ve složce úlohy (např. `cviceni/Week_10/numkit_agent/AI_LOG.md`)
+  a k tomu řádek „Použití AI“ v buňce úlohy.
+- **Úlohy 🤝 na cvičení:** soubor nevedeš; stačí jeden řádek v buňce úlohy
+  `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`.
 - **DU1–DU3 (režim 🧑‍🏫):** místo souboru stačí poslední buňka v `zadani.ipynb` (viz konec stránky).
 - Zapisuj průběžně, ne až před odevzdáním. Jeden řádek = jedno podstatné použití
   (ne každá drobná otázka).
@@ -13,13 +16,13 @@ AI log je záznam o tom, jak jsi při práci použil/a AI. Splňuje povinnost p�
 ---
 
 ```markdown
-# AI log – <DU4 / DU5 / projekt / cvičení>
+# AI log – <DU4 / DU5 / projekt>
 
-**Jméno:** …  **Režim:** 🤝 / 🤖  **Hlavní nástroje:** např. GitHub Copilot (Student, auto model), Microsoft 365 Copilot Chat
+**Jméno:** …  **Režim:** 🤝 / 🤖  **Hlavní nástroje:** např. GitHub Copilot Free (Auto), Microsoft 365 Copilot Chat
 
 | Datum | Nástroj / model | K čemu | Klíčový prompt (zkráceně) | Výsledek | Jak ověřeno |
 |---|---|---|---|---|---|
-| 2027-04-02 | Copilot Chat (Ask) | spec | „Navrhni plán pro … zatím nic needituj“ | upraveno: vyřadil/a jsem krok 3 (zbytečná třída) | plán jsem porovnal/a se zadáním |
+| 2027-04-02 | Copilot Chat (Plan) · model z odpovědi | spec | „Navrhni plán pro … zatím nic needituj“ | upraveno: vyřadil/a jsem krok 3 (zbytečná třída) | plán jsem porovnal/a se zadáním |
 | 2027-04-02 | Copilot (Agent) | kód | „Implementuj `simpson(f, a, b, n)`, testy neměň“ | převzato | vlastní testy: ∫₀^π sin = 2, pozorovaný řád 3,98 |
 | 2027-04-03 | Copilot (Agent) | test | agent navrhl `rtol=1e-3` | **odmítnuto** | chyba byla v kódu (n lichý), opraveno ručně, test s `rtol=1e-10` prošel |
 
@@ -36,7 +39,7 @@ AI log je záznam o tom, jak jsi při práci použil/a AI. Splňuje povinnost p�
 
 | Sloupec | Co tam patří |
 |---|---|
-| **Nástroj / model** | Nástroj a režim (Copilot Chat Ask/Agent, Copilot CLI, ChatGPT Study Mode, …). Model, pokud ho znáš (u Copilot Student se volí automaticky, pak napiš „auto“). |
+| **Nástroj / model** | Nástroj a režim (Copilot Chat Ask/Agent, Copilot CLI, ChatGPT Study Mode, …). Model, který Copilot ukáže po najetí myší na odpověď (*Auto* ho vybírá sám a pokaždé jinak). |
 | **K čemu** | Jedno z: *spec* (zadání, plán), *kód*, *vysvětlení*, *test*, *review*, *ladění*, *text* (jazyková úprava). |
 | **Klíčový prompt** | Jedna věta nebo zkrácená citace. Celý přepis konverzace nepiš. |
 | **Výsledek** | *převzato* / *upraveno* (co a proč) / *odmítnuto* (proč). |
