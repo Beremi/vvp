@@ -3,7 +3,7 @@
 Sem si na začátku každého bloku zkopíruješ složku bloku z materiálů kurzu a pracuješ v kopii:
 
 ```bash
-cp -r kurz/Week_02 cviceni/      # vznikne cviceni/Week_02/
+test -e cviceni/Week_02 || cp -r kurz/Week_02 cviceni/
 ```
 
-V `kurz/` nic neupravuj (aktualizace by se zasekla). Co chceš uložit, commitni a pushni odsud.
+Příkaz spouštěj z kořene `vvp-DU`. Pokud už kopii máš, zůstane beze změny. V `kurz/` nic neupravuj. Před zásahem agenta ulož svou výchozí verzi commitem. Po vlastní kontrole projdi změny a ulož přijatou verzi. Odeslání ověř na GitHubu.

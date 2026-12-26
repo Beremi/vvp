@@ -1,142 +1,123 @@
 # Vědecké výpočty v Pythonu (LS 2026/27)
 
-<!-- Odznak Codespaces vede na šablonu studentského repozitáře Beremi/vvp-DU-template
-     (vyučující ji vytvoří ze složky student_template/ a označí jako Template repository).
-     Studenti si z ní založí soukromý repozitář vvp-DU a Codespace otevírají v něm. -->
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/new?template_name=vvp-DU-template&template_owner=Beremi)
 [![ci](https://github.com/Beremi/vvp/actions/workflows/ci.yml/badge.svg)](https://github.com/Beremi/vvp/actions/workflows/ci.yml)
 
-Materiály k předmětu **Vědecké výpočty v Pythonu** (VŠB-TUO, bakalářské studium aplikované
-matematiky): 11 výukových bloků, domácí úkoly a závěrečný projekt. Termíny a organizační informace jsou v [LMS](https://lms.vsb.cz).
+Materiály pro první ročník aplikované matematiky na VŠB-TUO: **12 výukových bloků a týden obhajob**.
+Termíny a organizační informace najdeš v [LMS](https://lms.vsb.cz).
+**Dokážeš převzít výpočet, i když celý kód napsal agent?** V první hodině dostaneš program, který zamění rychlost za dráhu a přesto projde svou kontrolou. Na konci semestru obhájíš vlastní numerickou studii. V projektu může agent napsat všechny řádky.
 
-Kurz tě naučí **ručit za vědecký kód v Pythonu**, ať ho napsal kdokoli: zadat úlohu, číst kód,
-ověřit výsledek nezávisle na kódu i na AI, změřit a zrychlit výpočet a udělat ho reprodukovatelným.
-S AI pracuješ postupně: tutor (bloky 01–06), práce s ověřením (07–09), práce s agentem (10–11 a projekt).
+## Co zvládneš samostatně
 
-## Jak blok probíhá
-
-Každý týden je jeden blok 180 minut (výklad a cvičení dohromady):
-
-1. **Hlavní notebook, část A** (≈ 50 min): výklad, společná cvičení ✏️, občas živá ukázka s Copilotem 💬.
-2. **Přestávka** 10 min, pak **hlavní notebook, část B** (≈ 45 min) se shrnutím.
-3. **Samostatné úlohy** v `XX_ukoly.ipynb` (≈ 60 min; jádro ≈ 50 min, zbytek doma); vyučující obchází, namátkové ústní kontroly a obhajoby DU.
-4. **Závěr** (10 min): kontrola úloh na projektoru, co příště. Bloky 05 a 07 začínají kontrolním testem (15 min).
-
-## Jak kurz funguje
-
-- **Jeden Codespace na tvém soukromém repozitáři `vvp-DU`** (ze šablony). Materiály kurzu se do něj
-  automaticky naklonují do složky `kurz/` (jen ke čtení) a při každém startu se aktualizují.
-- **Úlohy na cvičení** děláš v kopii složky bloku: `cp -r kurz/Week_XX cviceni/`. Kontrolní buňky ti
-  hned řeknou, jestli úloha sedí. Nehodnotí se, ale vyučující se namátkově ptá.
-- **Domácí úkoly (DU)** jsou složky s modulem `duN.py`, notebookem a testy. Testy běží po každém push
-  na GitHubu; po termínu se přidají skryté testy.
+- Přeložíš otázku zadavatele do vstupů, jednotek, výstupu, požadované přesnosti a mezí platnosti.
+- Projdeš krátkou funkci na konkrétním vstupu. Vysvětlíš podmínku, cyklus, tvar pole, typ a případnou změnu původních dat.
+- Předem odvodíš očekávání a najdeš druhý případ, který odhalí věrohodnou chybu. Poznáš, kdy shoda s knihovnou nestačí.
+- Přečteš změnu v Gitu, upravíš několik řádků, zopakuješ běh v čistém jádře a obhájíš závěr i jeho omezení. Dokumentaci smíš použít.
 
 ## Rychlý start
 
-1. Založ si účet GitHub se **zapnutým 2FA**, přihlas se do **Copilot Free** a vypni trénink na svých datech.
-   Návod: [docs/nastaveni_AI.md](docs/nastaveni_AI.md). O GitHub Education (Copilot Student) můžeš požádat, není nutný.
-2. Ze šablony `Beremi/vvp-DU-template` vytvoř **soukromý** repozitář `vvp-DU`
-   (*Use this template → Create a new repository*) a přidej vyučujícího `Beremi` jako collaborator.
-3. Ve svém `vvp-DU` otevři *Code → Codespaces → Create codespace* a počkej, až doběhne příprava.
-4. Zkopíruj si složku bloku (`cp -r kurz/Week_01 cviceni/`), otevři `cviceni/Week_01/01_git_ai_python.ipynb`
-   a vyber jádro **Python (vvp .venv)**.
-5. Přečti si [pravidla AI](docs/pravidla_AI.md) a [odevzdávání DU](docs/odevzdavani.md).
+1. Podle [průvodce prostředím](docs/nastaveni_AI.md) vytvoř ze [šablony](https://github.com/Beremi/vvp-DU-template) soukromý repozitář `vvp-DU` a přidej vyučujícího `Beremi`.
+2. Spusť Codespace nebo ve VS Code otevři repozitář přes *Reopen in Container*. Příprava stáhne materiály do `kurz/`. V originálu nic neupravuj.
+3. V terminálu z kořene svého repozitáře spusť `test -e cviceni/Week_01 || cp -r kurz/Week_01 cviceni/`. V kopii otevři [první notebook](Week_01/01_git_ai_python.ipynb) a vyber jádro **Python (vvp)**.
+4. Pokračuj do [úloh](Week_01/01_ukoly.ipynb) a [první dílny](Week_01/01_agent.ipynb). Když není k dispozici živý agent, použij připravený návrh. Placený účet nepotřebuješ.
 
-Bez Codespaces: VS Code + Docker + rozšíření *Dev Containers* → *Reopen in Container* (stejné prostředí).
+Python 3.12 v obrazu `dolfinx/lab:v0.10.0` s gmsh a FEniCSx používáme celý semestr. Verze knihoven určuje [requirements.txt](requirements.txt).
+
+## Jak blok probíhá
+
+Na 180 minut připadá úvod (5), první část (50), přestávka (10), druhá část (45), úlohy (60) a závěr (10). V prvním bloku je rozpis přímo v notebooku. ✏️ značí společné cvičení, 💬 ukázku vyučujícího. U 🔮 nejdřív odhadni výsledek bez AI. Doplňky jsou nepovinné.
+
+V každém bloku zkusíš jednu změnu s agentem nebo recenzi připraveného návrhu. Nejdřív si vyber vlastní kontrolní vstup. Ve dvojici se vystřídejte v zadávání a ověřování. Nakonec bez chatu ukažte jeden důvod, proč výpočet přijímáte nebo vracíte.
 
 ## Pravidla AI
 
-**Ve výkladu a ve společných cvičeních se AI smíš kdykoli ptát na vysvětlení.** Každá úloha, DU,
-kontrolní test a obhajoba má režim AI, vyznačený jedním emoji v nadpisu:
-
-| Režim | Co smíš |
+| Značka | Co je dovoleno |
 |---|---|
-| 🚫 **bez AI** | Nic. Úlohy „Odhadni, pak spusť“, kontrolní testy, obhajoby. |
-| 🧑‍🏫 **AI jako tutor** | Vysvětlení pojmů, chyb a zadaného kódu, nápovědy (agent `tutor`). **Žádné generování řešení.** |
-| 🤝 **AI s ověřením** | AI píše kód; ty ho zadáš, nezávisle ověříš, zapíšeš „Použití AI“ a umíš vysvětlit každý řádek. |
-| 🤖 **agentní práce** | Agent edituje a spouští; plán napřed, malé kroky, commit po každém kroku, testy needituje, `AI_LOG.md`. |
+| 🚫 bez AI | Odhad, samostatná kontrola nebo obhajoba se zavřeným chatem a vypnutým doplňováním. |
+| 🧑‍🏫 tutor | Vysvětlení pojmu, chyby nebo zadaného kódu. Řešení píšeš sám/sama. |
+| 🤝 s ověřením | Po zadání smíš převzít návrh kódu. Ty ho vložíš, ověříš a popíšeš použití. |
+| 🤖 agentní práce | Povolíš jednu změnu po schválení plánu. Spustíš kontroly, přečteš diff, rozhodneš o přijetí a uložíš změnu i záznam v notebooku. |
 
-**Každá úloha s AI se vejde do GitHub Copilot Free; Copilot Student dává víc rezervy.** Doplňování kódu
-je ve výchozím stavu vypnuté a zapínáš ho jen u úloh 🤝/🤖. Použití AI přiznáváš; přiznané použití
-v povoleném režimu je v pořádku, nepřiznané je porušení akademické integrity.
-Celý text: **[docs/pravidla_AI.md](docs/pravidla_AI.md)**.
+Rozhoduje značka konkrétní úlohy. Bez značky platí 🧑‍🏫. Ve výkladu může AI vysvětlovat. Doplňování zapínej jen během 🤝 a 🤖. Nikdo nesmí měnit zadané kontroly ani tolerance. Na školním serveru začínáš s Haiku, pokud ho vyučující pro cvičení otevřel. [Jak začít s agentem](docs/nastaveni_AI.md) · [Pravidla](docs/pravidla_AI.md) · [Odevzdání](docs/odevzdavani.md)
 
 ## Hodnocení
 
-| Složka | Body | Kdy | Režim AI | Poznámka |
-|---|---|---|---|---|
-| Kontrolní test 1 (objektový model Pythonu, floaty, výjimky) | 10 | začátek bloku 05, 15 min, papír | 🚫 | nutné ≥ 5 b (oprava v bloku 06) |
-| Kontrolní test 2 (paměťový model NumPy, broadcasting, podmíněnost) | 10 | začátek bloku 07, 15 min, papír | 🚫 | nutné ≥ 5 b (oprava v bloku 08) |
-| DU1–DU5 | 5 × 8 = 40 (+2 bonus u každého, strop 40) | DU1 B03→T5, DU2 B04→T6, DU3 B06→T8, DU4 B08→T10, DU5 B09→**T12** | DU1–3 🧑‍🏫, DU4–5 🤝 | viditelné testy v CI, skryté po termínu (deterministické, bez hodnocení pomocí AI); písemné části čte vyučující; každý obhajuje ≥ 1 DU |
-| Projekt + obhajoba | 40 | zadání B10; M1 neděle T11 (téma, `AGENTS.md`, specifikace API, kostra + zelená CI); M2 v bloku T12 (první testy s orákuly, první graf konvergence); odevzdání ve zkouškovém; obhajoba T13 nebo ve zkouškovém | 🤖 (obhajoba 🚫) | [projekt/rubrika.md](projekt/rubrika.md): 10 specifikace a testy, 10 správnost, 5 výkon, 5 kvalita, 10 obhajoba |
+| Složka | Body | Termíny | Režim |
+|---|---|---|---|
+| DU1–DU5 | 5 × 10 = **50**, bonusy jen doplňují ztráty do 50 | neděle týdnů 5, 6, 8, 10, 12 | DU1–3 🧑‍🏫, DU4–5 🤝 |
+| Projekt s obhajobou | **50** | zadání B10, M1 neděle T11, M2 neděle T12, obhajoba T13 nebo zkouškové | 🤖, obhajoba 🚫 |
 
-**Podmínky absolvování:** aspoň 51 bodů, splněné minimum obou kontrolních testů a obhájený projekt.
-B = blok, T = týden semestru (blok N je v N. týdnu); DU se odevzdává v neděli 23:59.
+**K absolvování potřebuješ aspoň 51 bodů a obhájený projekt.** Každý obhajuje i aspoň jeden DU (5 min, bez AI).
+DU je jeden `duN.ipynb`: zadání, výpočet, kontroly, odpovědi a Použití AI. Rubrika za 10 b:
+**správnost výsledků 5 · ověření a komentáře 4 · přehlednost notebooku a Použití AI 1** (+2 b bonus).
+Vyučující ověří i další případy. [Projekt](projekt/zadani.md) je `projekt/projekt.ipynb` (≈ 10 h):
+**zadání a model 10 · ověření výsledků 15 · odpověď zadavateli a vizualizace 10 · přehlednost a reprodukovatelnost notebooku 5 · obhajoba 10**.
+Před odevzdáním dej Restart & Run All, vymaž uložené výstupy, ulož, commitni a pushni.
 
 ## Bloky
 
-Hlavní notebook `Week_XX/XX_<tema>.ipynb` projdeme společně; úlohy `XX_ukoly.ipynb` děláš samostatně;
-doplněk `XXx_doplnek_<tema>.ipynb` je nepovinný (neprobírá se, nezkouší se).
+| Týden | Výklad | Úlohy a otázka pro převzetí | Termíny |
+|---|---|---|---|
+| 01 | [VS Code, Git, agent a první Python](Week_01/01_git_ai_python.ipynb) | [Úlohy](Week_01/01_ukoly.ipynb) · [Dráha za pět sekund](Week_01/01_agent.ipynb) · změna, návrat, push | Připrav si repozitář |
+| 02 | [Objekty, čísla, funkce, ladění](Week_02/02_jadro_pythonu.ipynb) | [Úlohy](Week_02/02_ukoly.ipynb) · Kdy se rekurze zastaví? Ukaž stav v debuggeru. | — |
+| 03 | [Iterace, výjimky, kontroly a moduly](Week_03/03_iterace_vyjimky_overovani.ipynb) | [Úlohy](Week_03/03_ukoly.ipynb) · Odhalí zkouška chybný návrh? Zachytíš varování? | [DU1](Week_03/DU1/du1.ipynb) zadán |
+| 04 | [Funkce, uzávěry, třídy a SymPy](Week_04/04_funkce_a_tridy.ipynb) | [Úlohy](Week_04/04_ukoly.ipynb) · Rotace zachovává délku. Sedí i směr? | [DU2](Week_04/DU2/du2.ipynb) zadán |
+| 05 | [NumPy I · paměť, indexování, pohledy a kopie](Week_05/05_numpy_pole.ipynb) | [Úlohy](Week_05/05_ukoly.ipynb) · Změnila normalizace původní měření? | Odevzdej DU1 |
+| 06 | [NumPy II · broadcasting, redukce a lineární algebra](Week_06/06_numpy_broadcasting_linalg.ipynb) | [Úlohy](Week_06/06_ukoly.ipynb) · Rozliš osy na obdélníkové tabulce. Prověř reziduum. | [DU3](Week_06/DU3/du3.ipynb) zadán, odevzdej DU2 |
+| 07 | [Matplotlib a vizuální argument](Week_07/07_grafy.ipynb) | [Úlohy](Week_07/07_ukoly.ipynb) · Ověř polohu nul nezávisle na hustotě čáry. | — |
+| 08 | [SciPy I · integrace, ODR, interpolace a fit](Week_08/08_scipy_integrace_ode_fit.ipynb) | [Úlohy](Week_08/08_ukoly.ipynb) · Odliš událost od vzorku, otestuj jinou délku kyvadla. | [DU4](Week_08/DU4/du4.ipynb) zadán, odevzdej DU3 |
+| 09 | [SciPy II · řídké matice a FFT](Week_09/09_ridke_matice_fft.ipynb) | [Úlohy](Week_09/09_ukoly.ipynb) · Rozliš řetězec od prstence a ověř jednotky frekvence. | [DU5](Week_09/DU5/du5.ipynb) zadán |
+| 10 | [Spolehlivý kód, Git a převzetí projektu](Week_10/10_testy_balicky_agent.ipynb) | [Úlohy](Week_10/10_ukoly.ipynb) · [Průběžný integrál](Week_10/agent_task.ipynb) · zkontroluj cizí změny. | [Projekt](projekt/zadani.md) zadán, odevzdej DU4 |
+| 11 | [Měření výkonu, Numba a JAX](Week_11/11_vykon_numba_jax.ipynb) | [Úlohy](Week_11/11_ukoly.ipynb) · Rozhodni o optimalizaci podle času, paměti i chyby. | Projekt M1 |
+| 12 | [Metoda konečných prvků · gmsh a FEniCSx](Week_12/12_mkp_gmsh_fenicsx.ipynb) | [Úlohy](Week_12/12_ukoly.ipynb) · Prověř geometrii, oteplení a meze závěru ze sítě. | Odevzdej DU5 a M2 |
+| 13 | [Obhajoby a konzultace](Week_13/README.md) | Vysvětli předpověď, proveď změnu a posuď výsledek bez AI. | Také ve zkouškovém |
 
-| T | Blok | Hlavní notebook | Úlohy | Doplněk | DU / projekt | Režimy úloh | Kredity Copilotu |
-|---|---|---|---|---|---|---|---|
-| 01 | **Start: Git, AI a první Python** | `01_git_ai_python` | `01_ukoly` | – | nastavení (účty, repozitář) | 🚫, 🧑‍🏫 | ≈ 3 |
-| 02 | **Jádro Pythonu: objekty, čísla, funkce, chyby** | `02_jadro_pythonu` | `02_ukoly` | `02x_doplnek_cisla` (Fraction/Decimal/complex, pdb) | – | 🚫, 🧑‍🏫 | ≈ 3 |
-| 03 | **Iterace, výjimky, ověřování, moduly** | `03_iterace_vyjimky_overovani` | `03_ukoly` | `03x_doplnek_soubory` (pathlib, csv, json, formátování) | **DU1 zadání** (odevzdání T5) | 🚫, 🧑‍🏫 | ≈ 3 |
-| 04 | **Funkce, uzávěry, třídy; SymPy jako orákulum** | `04_funkce_a_tridy` | `04_ukoly` | `04x_doplnek_tridy_sympy` (dataclass, dědičnost, SymPy) | **DU2 zadání** (odevzdání T6) | 🚫, 🧑‍🏫 | ≈ 5 |
-| 05 | **NumPy I: pole v paměti, indexování, view/copy** (+ kontrolní test 1) | `05_numpy_pole` | `05_ukoly` | `05x_doplnek_dtype` (strukturované dtype, datum, řetězce) | DU1 odevzdání | 🚫, 🧑‍🏫 | ≈ 3 |
-| 06 | **NumPy II: broadcasting, ufunc, lineární algebra** | `06_numpy_broadcasting_linalg` | `06_ukoly` | `06x_doplnek_linalg` (einsum, dávkové operace, scipy.linalg) | **DU3 zadání** (odevzdání T8); DU2 odevzdání | 🚫, 🧑‍🏫 | ≈ 3 |
-| 07 | **Grafy a první párová práce s AI** (+ kontrolní test 2) | `07_grafy` | `07_ukoly` | `07x_doplnek_grafy` (3D, animace, polární grafy, výřezy) | – | 🚫, 🤝 | ≈ 8 |
-| 08 | **SciPy I: ověřování, integrace, ODR, fitování** | `08_scipy_integrace_ode_fit` | `08_ukoly` | `08x_doplnek_optimalizace` (minimize, root, interpolace, speciální funkce) | **DU4 zadání** (odevzdání T10); DU3 odevzdání | 🚫, 🤝 | ≈ 8 |
-| 09 | **SciPy II: řídké matice a FFT** | `09_ridke_matice_fft` | `09_ukoly` | `09x_doplnek_pandas_a_soubory` (pandas 3, soubory s poli, csgraph, filtry) | **DU5 zadání** (odevzdání T12) | 🚫, 🤝 | ≈ 8 |
-| 10 | **Inženýrství kódu: testy, balíčky, práce s agentem** | `10_testy_balicky_agent` | `10_ukoly` | `10x_doplnek_typy_kvalita` (typy, ruff, hypothesis) | **projekt zadání** (odevzdání ve zkouškovém); DU4 odevzdání | 🚫, 🤝, 🤖 | ≈ 20–35 (1 relace agenta) |
-| 11 | **Výkon a paralelismus: měření, model nákladů, Numba** | `11_vykon_a_paralelismus` | `11_ukoly` | `11x_doplnek_cython_nativni`, `11y_doplnek_mpi` | projekt M1 (neděle T11) | 🚫, 🤝, 🤖 | ≈ 20–35 (1 relace agenta) |
-| 12 | **Projektový týden 1: práce + konzultace** ([Week_12](Week_12/README.md)) | – | – | – | DU5 odevzdání; projekt M2 | 🤖 (projekt) | ≈ 20–35 |
-| 13 | **Projektový týden 2: obhajoby + konzultace** ([Week_13](Week_13/README.md)) | – | – | – | projekt odevzdání ve zkouškovém | 🚫 u obhajoby | ≈ 20–35 |
+<details><summary>Nepovinné doplňky podle témat</summary>
 
-Za semestr ≈ 125–185 kreditů na studenta (relace agenta ≈ 15–30 kreditů podle délky; kalibrace v lednu). Složka bloku `Week_XX/` obsahuje notebooky, data v `data/`
-a DU ve `DUn/` (bloky 03, 04, 06, 08, 09). Soubory, které notebooky vytvářejí, jdou do `Week_XX/tmp/` (git je ignoruje).
+- [02x · Doplněk: přesná aritmetika, komplexní čísla, pdb](Week_02/02x_doplnek_cisla.ipynb)
+- [03x · Doplněk: řetězce, soubory, formátování](Week_03/03x_doplnek_soubory.ipynb)
+- [04x · Doplněk: další třídy a SymPy](Week_04/04x_doplnek_tridy_sympy.ipynb)
+- [05x · Doplněk: strukturované dtype, řetězce, datum a čas, hledání hodnot](Week_05/05x_doplnek_dtype.ipynb)
+- [06x · Doplněk: einsum, dávkové operace, komplexní pole, `scipy.linalg`](Week_06/06x_doplnek_linalg.ipynb)
+- [07x · Doplněk: další grafy, 3-D a animace](Week_07/07x_doplnek_grafy.ipynb)
+- [08x · Doplněk: optimalizace, interpolace podrobně, speciální funkce](Week_08/08x_doplnek_optimalizace.ipynb)
+- [09x · Doplněk: pandas, soubory s poli a signál](Week_09/09x_doplnek_pandas_a_soubory.ipynb)
+- [10x · Doplněk: anotace, docstringy a výjimky](Week_10/10x_doplnek_typy_kvalita.ipynb)
+- [11x · Doplněk: Cython a hranice s nativním kódem](Week_11/11x_doplnek_cython_nativni.ipynb)
+- [11y · Doplněk: MPI s mpi4py](Week_11/11y_doplnek_mpi.ipynb)
+- [11z · Doplněk: paralelismus na jednom stroji](Week_11/11z_doplnek_paralelismus.ipynb)
+- [12x · Doplněk: stejná úloha ve Firedrake](Week_12/12x_doplnek_firedrake.ipynb)
 
-## Dokumentace (`docs/`)
+</details>
 
-| Soubor | Obsah |
-|---|---|
-| [pravidla_AI.md](docs/pravidla_AI.md) | pravidla používání AI v předmětu |
-| [nastaveni_AI.md](docs/nastaveni_AI.md) | účet GitHub, Copilot Free, soukromí, kontrola za 5 minut, rozpočet, Codespaces |
-| [tutor_prompt.md](docs/tutor_prompt.md) | agent `tutor` a prompt pro režim 🧑‍🏫 |
-| [ai_tahak.md](docs/ai_tahak.md) | rozpočet a návyky, jak zadávat úlohy AI, pracovní smyčka, katalog selhání |
-| [overovaci_checklist.md](docs/overovaci_checklist.md) | jak ověřit numerický výsledek |
-| [review_checklist.md](docs/review_checklist.md) | jak číst kód, který jsi nenapsal/a |
-| [checklist_grafu.md](docs/checklist_grafu.md) | náležitosti vědeckého grafu |
-| [AI_LOG_sablona.md](docs/AI_LOG_sablona.md) | šablona AI logu (DU4, DU5, projekt) |
-| [odevzdavani.md](docs/odevzdavani.md) | odevzdávání a hodnocení DU |
+## Dokumentace a projekt
 
-Projekt: [projekt/zadani.md](projekt/zadani.md), [projekt/temata.md](projekt/temata.md), [projekt/rubrika.md](projekt/rubrika.md).
+- [Pravidla AI](docs/pravidla_AI.md), [nastavení](docs/nastaveni_AI.md), [tutor](docs/tutor_prompt.md), [tahák](docs/ai_tahak.md).
+- [Ověření výsledku](docs/overovaci_checklist.md), [čtení diffu](docs/review_checklist.md), [grafy](docs/checklist_grafu.md).
+- [Odevzdávání DU](docs/odevzdavani.md), [Použití AI – šablona](docs/AI_LOG_sablona.md).
+- Projekt: [zadání](projekt/zadani.md), [rubrika](projekt/rubrika.md), [20 témat](projekt/temata_navrh_1rocnik.md),
+  [vlastní téma](projekt/temata.md), [kostra notebooku](projekt/projekt.ipynb).
+- Pravidla pro asistenty: [AGENTS.md](AGENTS.md). Pomůcky: `from vvp.verify import observed_order`.
 
-## Nástroje
+## Pro vyučující a autory materiálů
 
-| Nástroj | K čemu | Příklad |
-|---|---|---|
-| **uv** | Python 3.14 a knihovny přesně podle `uv.lock` | `uv sync`, `uv run python skript.py` |
-| **pytest** | testy (DU, projekt, balík `vvp`) | `uv run pytest DU1 -q` |
-| **ruff** | kontrola a formátování kódu | `uv run ruff check .`, `uv run ruff format soubor.py` |
-| **GitHub Copilot Free** | chat (*Ask*, *Plan*, *Agent*, `tutor`), inline chat, doplňování, Copilot CLI | podle režimu AI, viz [nastavení](docs/nastaveni_AI.md) |
-| **`vvp`** (tento repozitář, `src/vvp`) | pomůcky kurzu | `from vvp.verify import observed_order` |
+[Metodika a závěry rady Astra a Fable](docs/metodika.md) shrnují rozsah samostatného programování, režii prvních cvičení a otázky k obhajobě. [Pokyny k agentovi](.devcontainer/README.md) popisují přípravu pracoviště.
 
-Verze: Python 3.14, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, pandas 3.1, SymPy 1.14, Numba 0.68, Cython 3.3
-(přesně v `uv.lock`). Pravidla pro AI asistenty v repozitáři: [AGENTS.md](AGENTS.md).
+Příprava ve společném kontejneru: `bash .devcontainer/setup.sh`. [Podklady k obrazu](.devcontainer/README.md).
+CI používá tentýž obraz pro všechny bloky 01–12, lint a testy pomocných nástrojů.
+Studentská šablona vlastní CI nemá; DU a projekt se ověřují v notebooku.
 
-### Pro vyučující a autory materiálů
+```bash
+python -m pytest tests -q
+python -m ruff check .
+python tools/run_notebooks.py Week_03 --check-clean
+```
 
-- Prostředí kurzu: `uv sync --frozen` (v Codespace automaticky přes `.devcontainer/setup.sh`).
-- Kontroly: `uv run ruff check .`, `uv run pytest tests -q`,
-  `uv run python tools/run_notebooks.py Week_03 --check-clean`. Totéž dělá CI (`.github/workflows/ci.yml`).
-- Hlavní notebooky, úlohy a DU vznikají z master verzí v `_solutions/` (soukromý repozitář `vvp-solutions`)
-  nástrojem `tools/strip_solutions.py`, viz [tools/README.md](tools/README.md). Doplňky master nemají.
-- Šablona studentského repozitáře je ve složce [`student_template/`](student_template/README.md).
+Hlavní notebooky, úlohy a DU vznikají z masterů v `_solutions/` pomocí `tools/strip_solutions.py`;
+dodatečné kontroly DU jsou buňky `solution-note`, které se z veřejné kopie odstraní.
+Doplňky master nemají. Postup: [tools/README.md](tools/README.md), [studentská šablona](student_template/README.md).
 
 ## Poděkování a inspirace
 
-Část materiálů vychází z projektů:
-- [Lectures on scientific computing with Python](http://github.com/jrjohansson/scientific-python-lectures)
+- [Lectures on scientific computing with Python](https://github.com/jrjohansson/scientific-python-lectures)
 - [numerical_python_course](https://gitlab.com/coobas/numerical_python_course)

@@ -1,28 +1,32 @@
-// Dev Container / GitHub Codespaces pro tvůj repozitář vvp-DU.
-// Obraz je stejný jako v repozitáři kurzu; setup.sh navíc naklonuje materiály
-// kurzu (https://github.com/Beremi/vvp) do složky kurz/ a při každém startu je aktualizuje.
 {
-  "name": "VVP – domácí úkoly (Python 3.14, uv)",
-  "build": { "dockerfile": "Dockerfile" },
-  "hostRequirements": { "cpus": 2 },
+  "name": "VVP – tvoje notebooky (Python 3.12 + FEniCSx)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
   "features": {
-    // Node.js pro GitHub Copilot CLI (od bloku 10)
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
   },
   "containerEnv": {
     "OMPI_ALLOW_RUN_AS_ROOT": "1",
     "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM": "1",
     "OMPI_MCA_rmaps_base_oversubscribe": "1",
-    "UV_LINK_MODE": "copy",
-    "PYTHONDONTWRITEBYTECODE": "1"
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
   },
-  // při vytvoření: naklonuje kurz/, vytvoří .venv (uv sync), zaregistruje jádro
   "updateContentCommand": "bash .devcontainer/setup.sh",
   "waitFor": "updateContentCommand",
-  // při každém spuštění Codespace: git pull materiálů kurzu do kurz/ (+ uv sync)
-  "postStartCommand": "bash .devcontainer/setup.sh --start",
   "customizations": {
-    "codespaces": { "openFiles": ["README.md"] },
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
     "vscode": {
       "extensions": [
         "ms-python.python",
@@ -34,8 +38,8 @@
         "github.vscode-pull-request-github"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
-        "python.terminal.activateEnvironment": true,
+        "python.defaultInterpreterPath": "/dolfinx-env/bin/python3",
+        "python.terminal.activateEnvironment": false,
         "python.analysis.typeCheckingMode": "basic",
         "[python]": {
           "editor.defaultFormatter": "charliermarsh.ruff",
@@ -49,9 +53,11 @@
         "chat.agent.maxRequests": 15,
         "chat.useAgentsMdFile": true,
         "github.copilot.chat.codeGeneration.useInstructionFiles": true,
-        "python.testing.pytestEnabled": true,
         "git.autofetch": true
       }
     }
-  }
+  },
+  "overrideCommand": true,
+  "remoteUser": "root",
+  "postStartCommand": "bash .devcontainer/setup.sh --start"
 }

@@ -76,7 +76,7 @@
 "Co dál": DU2 released (expression tree; `evaluate` + central-difference oracle; SymPy as an extra check); DU1 due Sunday of W5; CP1 at the start of B05 (B02–B04).
 
 ## Homework: DU2 „Symbolická derivace stromem výrazů“ (reuse v1 DU2, 40 master tests)
-Unchanged spec/tests (`_rework/04_outlines/week_04.md` §DU2). Adapt: header line `**🧑‍🏫 Režim: AI jako tutor.** · 8 b + 2 b bonus · odevzdání v neděli 6. týdne · odhad práce 6–8 h`; in "Ověření" add one optional sentence: „Jako další nezávislou kontrolu můžeš použít `sympy.diff` (→ 04 §5); povinná je centrální diference.“; references to `04b §7` → `04 §3`.
+Unchanged spec/tests (`_rework/04_outlines/week_04.md` §DU2). Adapt: header line `**🧑‍🏫 Režim: AI jako tutor.** · 10 b + 2 b bonus · odevzdání v neděli 6. týdne · odhad práce 6–8 h`; in "Ověření" add one optional sentence: „Jako další nezávislou kontrolu můžeš použít `sympy.diff` (→ 04 §5); povinná je centrální diference.“; references to `04b §7` → `04 §3`.
 
 ## Doplněk `04x_doplnek_tridy_sympy.ipynb` (WP2; no master; runtime < 3 s)
 §1 `functools.total_ordering`, `match` with class patterns, `asdict`, `slots=True` (04b §10–§11); §2 the elektrikář-free `Kruh` property example (04b §4 old) – skip; §3 SymPy more: assumptions (`positive=True`), simplification family (`expand/factor/cancel/apart/simplify`), `solve`/`solveset` with verification by substitution (11b §4, the trig system), `dsolve` one cell, `Matrix.jacobian` one cell (11b §6), `lambdify(cse=True)` one cell (11c §1). Header `# 04x · Doplněk: další třídy a SymPy` + "Nepovinné; úloha 7 používá §1; projektová témata mohou použít §3."

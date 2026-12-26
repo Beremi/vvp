@@ -6,92 +6,75 @@ verze B, účinnost od 1. 5. 2026). Podle tohoto článku se dokument na student
 stanoví-li tak pravidla předmětu. **Pro tebe jsou tedy závazná pravidla níže.** Pravidla
 akademické integrity a disciplinární řád platí vždy.
 
-> **Stručně:** ve výkladu a ve společných cvičeních se AI smíš kdykoli ptát na vysvětlení.
-> Každá úloha, DU, kontrolní test a obhajoba má režim AI (🚫 / 🧑‍🏫 / 🤝 / 🤖) a ten platí.
-> Kontrolní testy a obhajoby jsou bez AI. Použití AI přiznáváš. Za kód odpovídáš ty a musíš ho
-> umět vysvětlit a upravit bez AI. Vše jde splnit s bezplatným GitHub Copilot Free.
+> **Kdo smí napsat kód?** Už od první hodiny může agent napsat celou část vymezenou v zadání 🤖. V projektu může napsat veškerý kód. V 🤝 můžeš po specifikaci převzít návrh z chatu. Režim 🧑‍🏫 vyhrazuje psaní tobě a 🚫 vylučuje veškerou AI. Při obhajobě předvedeš porozumění bez ní.
 
-## Proč taková pravidla
+## Za co ručíš
 
-Napsat kód je dnes levné, asistent ho napíše rychle a většinou dobře. Chyby, které zůstanou,
-jsou ale tiché: numericky špatný, ale věrohodný výsledek, zastaralé API, testy, které nic netestují,
-sebejistě chybné vysvětlení. Studie ukazují, že když AI **nahrazuje** procvičování, samostatné
-dovednosti klesají; když AI **vysvětluje**, neklesají. Proto kurz rozlišuje dvě vrstvy:
-AI jako vysvětlovač je vítaná vždy, generování kódu jen tam, kde to úloha dovolí a kde výsledek
-umíš nezávisle ověřit.
+Dokážeš vysvětlit, co se počítá a pro jaké vstupy, přečíst každý převzatý řádek a určit jeho účinek. Na malém příkladu předem určíš očekávaný výsledek, drobnou změnu zvládneš s dokumentací a ověříš ji v čistém jádře. U cizí knihovny vysvětlíš použité rozhraní a předpoklady metody. Nepožadujeme reprodukci dlouhých programů zpaměti.
+
+Příklad z první dílny ukazuje, proč procvičujeme i samostatné čtení. Funkce může zanedbat dobu jízdy a přesto projít kontrolou pro jednu sekundu. Člověk vybírá druhý případ a rozhoduje, co bude ochoten převzít.
 
 ## 1. Dvě vrstvy
 
 1. **Výklad a společná cvičení (hlavní notebook bloku, cvičení ✏️): AI je vždy dovolená jako vysvětlovač.**
    Kdykoli se můžeš Copilota (nebo jiného asistenta) zeptat, co dělá buňka, co znamená chyba nebo pojem.
-   Vyučující ve výkladu běžně předvádí živé ukázky s Copilotem (💬). Jediná rada: ptej se na vysvětlení,
-   výsledky si ověř, a raději jeden dobře položený dotaz než deset rychlých.
-2. **Úlohy, DU, kontrolní testy a obhajoby: každá položka má režim.** Je vyznačený jedním emoji
+   U ukázek 💬 může vyučující použít živého asistenta nebo připravenou odpověď. Ptej se na konkrétní místo a výsledek si ověř. Vlastní předpovědi dělej vždy bez AI.
+2. **Úlohy, DU a obhajoby: každá položka má režim.** Je vyznačený jedním emoji
    v nadpisu úlohy nebo v hlavičce DU.
 
 ## 2. Režimy AI u úloh
 
-| Emoji | Režim | Co smíš | Nastavení Copilotu |
-|---|---|---|---|
-| 🚫 | **bez AI** | Žádnou AI. Úlohy „odhadni, pak spusť“, kontrolní testy, obhajoby, jedna základní úloha v každém bloku. | Doplňování vypnuté, chat zavřený. |
-| 🧑‍🏫 | **AI jako tutor** | Ptát se na vysvětlení pojmů, chybových hlášek, tracebacků a **zadaného** kódu; žádat nápovědu a co si přečíst. **Žádné generování kódu pro úlohu** (ani „ukázka, která je vlastně řešením“). | Doplňování vypnuté; v Chatu vlastní agent **`tutor`** (jen čte, vysvětluje, neřeší), nebo libovolný chat s [tutorským promptem](tutor_prompt.md). |
-| 🤝 | **AI s ověřením** | AI smí psát kód. Musíš (a) úlohu zadat (Kontext · Úkol · Omezení · Ověření), (b) výsledek ověřit nezávisle na AI, (c) použití zapsat (§6), (d) umět vysvětlit každý řádek. | Doplňování smíš zapnout; Chat → *Ask* nebo inline chat (`Ctrl+I`); *Agent* jen tehdy, když to úloha říká. |
-| 🤖 | **agentní práce** | Agent (Copilot *Agent*, u notebooků Session Target *Local*, nebo Copilot CLI) edituje soubory a spouští testy. Postup: `AGENTS.md` → plán → jeden malý krok → `uv run pytest -q` → přečíst `git diff` → commit. **Agent nikdy needituje testy ani tolerance.** `AI_LOG.md` je povinný. | Agent; Permissions *Manual*; nová konverzace pro každý úkol. |
+| Režim | Rozsah práce |
+|---|---|
+| 🚫 bez AI | Chat, agent i doplňování vypnuté. Patří sem všechny předpovědi, ústní kontroly a obhajoby. |
+| 🧑‍🏫 tutor | Smíš žádat vysvětlení pojmu, chyby a zadaného kódu. Žádné generování řešení ani jeho částí. Použij `tutor` nebo [tutorský pokyn](tutor_prompt.md). |
+| 🤝 s ověřením | Po specifikaci může asistent navrhovat kód. Vložíš ho ty, samostatně zkontroluješ a zapíšeš použití. |
+| 🤖 agentní práce | Povolíš zásah do vymezené části pracovní kopie. Nejdřív plán, pak jeden krok, ověření, diff, rozhodnutí a commit. V notebooku vedeš záznam. |
+
+Režim platí jen uvnitř označené úlohy. Pokud dvě úlohy v jednom notebooku mají jiný režim, agent nesmí řešit tu druhou. V 🤖 při nejistotě předej pouze příslušnou buňku bez ostatních úloh. Zadání a nezávislé očekávání stanovíš předem. Výsledky vysvětluješ vlastními slovy.
 
 - Každá úloha má svůj režim. Kdyby přesto někde chyběl, platí 🧑‍🏫.
 - Úlohy „Odhadni, pak spusť“ jsou **vždy 🚫**.
-- **Hodnocené práce:** DU1–DU3 🧑‍🏫 · DU4–DU5 🤝 · projekt 🤖 · kontrolní testy a obhajoby 🚫.
+- **Hodnocené práce:** DU1–DU3 🧑‍🏫 · DU4–DU5 🤝 · projekt 🤖 · ústní kontroly a obhajoby 🚫.
 
-**Režimy úloh podle bloků**
+**Hodnocení**
 
-| Blok | Téma | Režimy úloh |
-|---|---|---|
-| 01–06 | Git, AI a první Python; jádro Pythonu; iterace a ověřování; funkce a třídy; NumPy I a II | 🚫, 🧑‍🏫 |
-| 07–09 | grafy; SciPy I; řídké matice a FFT | 🚫, 🤝 |
-| 10–11 | testy, balíčky a agent; výkon a paralelismus | 🚫, 🤝, 🤖 |
-| 12–13 | projektové týdny | 🤖 (projekt), 🚫 (obhajoba) |
+| Složka | Body | Kdy | Režim AI |
+|---|---|---|---|
+| DU1–DU5 | 5 × 10 = **50** (+2 bonus u každého, strop 50) | DU1 B03→T5, DU2 B04→T6, DU3 B06→T8, DU4 B08→T10, DU5 B09→T12 | DU1–3 🧑‍🏫, DU4–5 🤝 |
+| Projekt + obhajoba | **50** | zadání B10; M1 neděle T11; M2 neděle T12; obhajoba T13 nebo ve zkouškovém | 🤖 (obhajoba 🚫) |
 
-## 3. Doplňování kódu (šedý text v editoru)
+**Podmínky absolvování:** aspoň 51 bodů celkem a obhájený projekt. (B = blok, T = týden semestru.)
 
-Doplňování kódu je generování kódu. V obou repozitářích (kurz i tvůj `vvp-DU`) je proto ve výchozím
-stavu **vypnuté** (`"editor.inlineSuggest.enabled": false` v `.vscode/settings.json`).
-Zapínáš ho ikonou Copilotu ve stavovém řádku **jen u úloh 🤝 a 🤖** a po úloze ho zase vypneš.
-Důvody: (1) v úlohách 🚫 a 🧑‍🏫 je generovaný kód zakázaný, (2) Copilot Free má 2 000 doplnění
-měsíčně, společných pro všechny tvoje předměty.
+V blocích 01–06 zkoušíš vždy jeden omezený zásah agenta. Od 07 přibývá samostatné zadání celého výstupu, od 10 také práce na projektu. U konkrétní úlohy rozhoduje její značka, stejný režim platí i doma.
 
-## 4. Copilot Free jako společné prostředí
+## 3. Doplňování kódu
 
-Kurz počítá s **GitHub Copilot Free** pro všechny: model *Auto*, měsíční příděl kreditů, který se
-obnovuje 1. dne v měsíci, a 2 000 doplnění kódu. Každá úloha s AI se do Free vejde, pokud dodržíš
-**rozpočet ≈ 15 kreditů týdně** na práci pro kurz (v agentních týdnech jedna krátká relace agenta,
-≈ 15–30 kreditů podle délky). Copilot Student (GitHub Education) dává víc
-rezervy, ale není nutný. Nastavení, rozpočet, návyky a co dělat, když kredity dojdou:
-[nastavení AI](nastaveni_AI.md).
+Doplňování je generování kódu. Šablona ho má vypnuté. Zapínej ho jen u 🤝 a 🤖, před další úlohou ho zase vypni.
 
-## 5. Kontrolní testy a ústní obhajoby jsou vždy bez AI
+## 4. Výběr nástroje
 
-Kontrolní test 1 (blok 05) a 2 (blok 07), namátkové ústní kontroly, obhajoba DU i obhajoba projektu
-probíhají bez jakékoli AI. Generovat si pomocí AI podklady k testům během zkoušky je nepřípustné
-i podle čl. 5 odst. 2 pravidel VŠB-TUO.
+[Průvodce nastavením](nastaveni_AI.md) popisuje školní OpenCode v době cvičení, agenta ve VS Code i postup bez připojení. Na školním serveru začínáš modelem Haiku. Aktuální limity uvidíš v přehledu serveru. Placený účet ani použití konkrétního modelu se nehodnotí.
 
-## 6. Transparentnost: záznam o použití AI
+## 5. Ústní kontroly a obhajoby jsou vždy bez AI
 
-Podle čl. 4 odst. 2 pravidel VŠB-TUO musíš použití AI přiznat včetně rozsahu.
+**Kontrolou základů bez AI je ústní obhajoba DU.** Každý během semestru obhájí aspoň jeden DU
+(5 minut v bloku, §7): vysvětlíš vlastní kód, provedeš malou úpravu a předpovíš její účinek. Tím
+ukážeš, že základy (objektový model Pythonu, floaty, pole NumPy, pohledy a kopie, broadcasting,
+ověřování) zvládáš sám/sama. Obhajoba DU, namátkové ústní kontroly i obhajoba projektu
+probíhají bez jakékoli AI. Používat AI během ověřování znalostí je nepřípustné i podle
+čl. 5 odst. 2 pravidel VŠB-TUO.
 
-- **Úlohy 🤝 a 🤖 na cvičení:** jeden řádek v markdownové buňce úlohy:
-  `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`, nebo `Použití AI: ne`.
-  U úloh 🤖 navíc `AI_LOG.md` ve složce úlohy (plán, co jsi odmítl/a, jak ověřeno, model a cena).
-- **DU1–DU3:** poslední markdownová buňka v `zadani.ipynb` s nadpisem **„Použití AI“**: 1–3 věty,
-  na co ses tutora ptal/a.
-- **DU4, DU5 a projekt:** soubor `AI_LOG.md` ve složce úkolu podle [šablony](AI_LOG_sablona.md):
-  datum, nástroj/model, k čemu, klíčový prompt, co jsi převzal/a, upravil/a či odmítl/a, **jak jsi to ověřil/a**,
-  a tři řádky „co jsem se naučil/a“.
-- Zapisuj model, který Copilot ukáže po najetí myší na odpověď (*Auto* vybírá model pokaždé jinak).
-- **„Nepoužil/a jsem AI.“** je platný záznam.
+## 6. Záznam o použití AI
 
-**Přiznané a ověřené použití AI v povoleném režimu je v pořádku a není podvodem.**
-Nepřiznané použití je porušením akademické integrity: pravidla VŠB-TUO označují převzetí výstupu AI
-v doslovné nebo jen mírně upravené podobě a jeho vydávání za vlastní dílo za podvod (čl. 4 odst. 2).
+Použití AI přiznáváš v sekci **Použití AI** přímo v notebooku (čl. 4 odst. 2).
+
+- U menší úlohy stačí řádek: `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`.
+- DU1–DU3: napiš, co jsi řešil/a s tutorem; kód píšeš sám/sama.
+- DU4–DU5 a projekt: průběžná tabulka podle [šablony](AI_LOG_sablona.md) a krátká reflexe.
+- Když AI nepoužiješ, napiš „Nepoužil/a jsem AI.“
+
+Pokud rozhraní neukazuje model, uveď nástroj a „model nezobrazen“. Přiznané použití v dovoleném režimu je v pořádku.
 AI nemůže být uvedena jako spoluautor (čl. 4 odst. 3).
 
 ## 7. Odpovědnost a ústní kontroly
@@ -100,7 +83,7 @@ Za odevzdaný kód odpovídáš ty, ne nástroj (čl. 4 odst. 1). Musíš rozum�
 **bez AI** vysvětlit a upravit. Proto:
 
 - v každém bloku vyučující během samostatné práce namátkově zkouší 2 studenty (3 min),
-- každý obhajuje aspoň jeden DU (5 min, bloky 05–11, termín oznámen týden předem),
+- každý obhajuje aspoň jeden DU (5 min, bloky 05–12, termín oznámen týden předem) – to je kontrola základů bez AI (§5),
 - projekt obhajuješ ústně (8 min) v 13. týdnu nebo ve zkouškovém období.
 
 Když kód nevysvětlíš nebo neupravíš, může být hodnocení sníženo bez ohledu na to, zda kód funguje.
@@ -110,8 +93,8 @@ Když kód nevysvětlíš nebo neupravíš, může být hodnocení sníženo bez
 - Numerické výsledky ověřuješ **nezávisle na AI**: analytické řešení, řád konvergence, invarianty
   a zákony zachování, srovnání s referenční knihovnou, vyrobené řešení. Návod: [ověřovací checklist](overovaci_checklist.md).
 - Od DU4 má notebook úkolu sekci **„Ověření“** s výčtem použitých kontrol a zdůvodněním, proč jsou nezávislé.
-- AI **nesmí** upravovat, mazat ani přeskakovat testy ani povolovat tolerance, aby testy „prošly“.
-  Testy k projektu píšeš ty (nebo je po AI přepíšeš a zdůvodníš orákulum).
+- AI **nesmí** upravovat, mazat ani přeskakovat dodané kontroly ani povolovat tolerance, aby kontrola „prošla“.
+  Vlastní kontroly projektu volíš a zdůvodňuješ ty; očekávané výsledky musí být nezávislé na implementaci.
 - Otázka „Je to správně?“ je návodná. Ptej se „Najdi chybu“ nebo „Uveď tři způsoby, jak to může
   být numericky špatně“ a tvrzení si ověř. Víc v [taháku k AI](ai_tahak.md).
 
@@ -119,35 +102,30 @@ Když kód nevysvětlíš nebo neupravíš, může být hodnocení sníženo bez
 
 - Do AI nevkládej osobní údaje (své ani cizí), hesla, tokeny, klíče ani nezveřejněná výzkumná data
   či data třetích stran (čl. 4 odst. 4 pravidel VŠB-TUO). Data z kurzu jsou veřejná, ta vkládat smíš.
-- Copilot Free ve výchozím stavu používá tvoje interakce k tréninku modelů. **Vypni to** (a vypni i
-  zkušební modely), postup je v [nastavení AI](nastaveni_AI.md), krok 2. Totéž udělej u každého
-  dalšího chatu, který používáš (ChatGPT, Claude, Gemini).
+- U externích chatů vypni využití obsahu k trénování. Zkontroluj také automaticky přiložené soubory a výstupy. Pokud to nemůžeš zajistit, použij připravenou variantu bez AI.
 - Hostovanou službu DeepSeek nepoužívej (varování NÚKIB).
 
 ## 10. Rovný přístup
 
-Vše v kurzu lze splnit s **GitHub Copilot Free**; placené nástroje při hodnocení nezvýhodňují.
-Když ti kredity dojdou, máš záložní možnosti ([nastavení AI](nastaveni_AI.md), §„Když dojdou kredity“).
-**Kdo nechce AI používat, nemusí:** každou úlohu s AI jde vyřešit i bez ní, jen pomaleji.
-Kdo nechce používat cloudové služby, může použít lokální model.
+Všechny úlohy lze splnit bez placeného nástroje a také zcela bez AI. Pokud služba nefunguje, použij připravený návrh k recenzi nebo pracuj samostatně. Stejné cíle, ověření a obhajoba platí i v této variantě. U cvičení ve dvojici každý doloží, co převzal a ověřil. Nepředávej jinému člověku přístup ke svému účtu.
 
 ## 11. Vyučující
 
 Vyučující nepoužívají AI k hodnocení tvých prací ani k opravě testů (čl. 5 odst. 4 pravidel VŠB-TUO).
-Automatické testy (pytest) jsou deterministické programy, nejde o AI. Detektory „textu psaného AI“
+Kontrolní buňky jsou deterministické programy, nejde o AI. Detektory „textu psaného AI“
 se nepoužívají (jsou nespolehlivé).
 
 ## 12. Porušení pravidel
 
 Porušením je zejména: použití AI v úloze 🚫, nechat si v režimu 🧑‍🏫 vygenerovat řešení,
-nepřiznané použití AI, nechat agenta měnit testy nebo tolerance, odevzdat kód, který neumíš vysvětlit.
+nepřiznané použití AI, nechat agenta měnit dodané kontroly nebo tolerance, odevzdat kód, který neumíš vysvětlit.
 Důsledkem může být 0 bodů za danou práci, opakování obhajoby a v závažných případech postup podle
 disciplinárního řádu. Když si nejsi jistý/á, zda je něco povolené, **zeptej se předem** a zapiš to.
 
 ## 13. Časté otázky
 
-**Smím se Copilota ptát během výkladu, i když blok má jen úlohy 🚫 a 🧑‍🏫?** Ano. Režim platí pro
-úlohy, ne pro výklad. Ve výkladu a ve cvičeních ✏️ se smíš ptát kdykoli.
+**Smím se při výkladu ptát na probranou látku?** Ano. Režim platí pro
+jednotlivá zadání. Odhady a obhajoby zůstávají vždy bez AI.
 
 **Smím v režimu 🧑‍🏫 vložit do chatu svůj kód s chybou?** Ano: požádej o vysvětlení chyby a nápovědu,
 ne o opravený kód. Opravu napíšeš sám/sama.
@@ -164,8 +142,8 @@ i čl. 5 odst. 1 pravidel VŠB-TUO). Uveď to jednou větou v záznamu o použit
 **Smím se v režimu 🤝 zeptat dvakrát a vybrat lepší výsledek?** Ano. Zapiš obě odpovědi
 (a modely, které Copilot ukázal) a uveď, proč jsi vybral/a jednu z nich.
 
-**Agent navrhl změnit `rtol=1e-10` na `rtol=1e-3`, aby test prošel. Co teď?** Odmítni a zjisti,
-proč test selhává. Do logu zapiš „odmítnuto“ a důvod.
+**Agent navrhl změnit `rtol=1e-10` na `rtol=1e-3`, aby kontrola prošla. Co teď?** Odmítni a zjisti,
+proč kontrola selhává. Do logu zapiš „odmítnuto“ a důvod.
 
 ---
 

@@ -1,32 +1,33 @@
-// Dev Container / GitHub Codespaces pro repozitář kurzu (Beremi/vvp).
-// Studenti pracují ve svém repozitáři vvp-DU (šablona student_template/), kde je
-// stejný obraz a tento repozitář se naklonuje do složky kurz/.
 {
-  "name": "VVP – kurz (Python 3.14, uv)",
-  "build": { "dockerfile": "Dockerfile" },
-  "hostRequirements": { "cpus": 2 },
+  "name": "VVP – Python 3.12 + FEniCSx",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
   "features": {
-    // Node.js pro GitHub Copilot CLI (npm install -g @github/copilot).
-    // Node 22 má podporu do 30. 4. 2027; pro další běh kurzu přepni na "lts".
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
   },
   "containerEnv": {
-    // Codespaces běží pod rootem; Open MPI bez těchto proměnných odmítne mpirun spustit
     "OMPI_ALLOW_RUN_AS_ROOT": "1",
     "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM": "1",
-    // 2 jádra, ale v ukázkách spouštíme i 4 procesy
     "OMPI_MCA_rmaps_base_oversubscribe": "1",
-    // cache uv a .venv leží na různých souborových systémech
-    "UV_LINK_MODE": "copy",
-    "PYTHONDONTWRITEBYTECODE": "1"
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
   },
-  // uv sync --frozen + registrace jádra; běží při vytvoření i při aktualizaci obsahu
   "updateContentCommand": "bash .devcontainer/setup.sh",
   "waitFor": "updateContentCommand",
   "customizations": {
-    "codespaces": { "openFiles": ["README.md"] },
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
     "vscode": {
-      // GitHub.copilot-chat obsahuje i doplňování kódu (samostatné rozšíření GitHub.copilot je zastaralé)
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
@@ -36,10 +37,9 @@
         "mhutchie.git-graph",
         "github.vscode-pull-request-github"
       ],
-      // Stejné jako .vscode/settings.json (platí i tam, kde se složka .vscode nepoužije)
       "settings": {
-        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
-        "python.terminal.activateEnvironment": true,
+        "python.defaultInterpreterPath": "/dolfinx-env/bin/python3",
+        "python.terminal.activateEnvironment": false,
         "python.analysis.typeCheckingMode": "basic",
         "[python]": {
           "editor.defaultFormatter": "charliermarsh.ruff",
@@ -56,5 +56,7 @@
         "git.autofetch": true
       }
     }
-  }
+  },
+  "overrideCommand": true,
+  "remoteUser": "root"
 }

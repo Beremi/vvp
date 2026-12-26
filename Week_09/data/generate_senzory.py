@@ -9,7 +9,7 @@ Tři senzory teploty (T), relativní vlhkosti (RH) a tlaku (p) měří po 5 minu
 
 Spuštění (z libovolného adresáře)::
 
-    uv run python Week_09/data/generate_senzory.py
+    python Week_09/data/generate_senzory.py
 
 Skript je deterministický (seed 2027): opakované spuštění vytvoří bajtově stejný
 soubor. Na konec vypíše skutečný počet odlehlých hodnot; doplněk 09x (§4) ho

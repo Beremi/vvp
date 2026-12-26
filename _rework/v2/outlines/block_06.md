@@ -72,10 +72,10 @@ First cell: `import numpy as np; from numpy.linalg import solve, norm, cond, eig
 | **Výzva** | | | | | | | |
 | 12 | 🚫 | Vandermonde a `Polynomial.fit` | Degree-12 fit on [0, 1000]: raw `lstsq` vs `Polynomial.fit`. | medium | home | residual comparison | v1 5 |
 
-"Co dál": DU3 released today (copy `kurz/Week_06/DU3`); DU2 due Sunday; CP2 at the start of B07 covers B05–B06.
+"Co dál": DU3 released today (copy `kurz/Week_06/DU3`); DU2 due Sunday; B05–B06 fundamentals return in DU3 and the AI-free oral checks.
 
 ## Homework: DU3 „NumPy bez cyklů: spirála a Mandelbrot“ (reuse v1 DU3, 33 master tests)
-Unchanged spec/tests (`_rework/04_outlines/week_06.md` §DU3). Adapt header `**🧑‍🏫 Režim: AI jako tutor.** · … · odevzdání v neděli 8. týdne · odhad práce 5–7 h`; the plotting cells keep the note "po bloku 7" (the `imshow` call is given); references `(→ 05b §5)` → `(→ 05 §2)`.
+Unchanged spec/tests (`_rework/04_outlines/week_06.md` §DU3). Adapt header `**🧑‍🏫 Režim: AI jako tutor.** · 10 b + 2 b bonus · odevzdání v neděli 8. týdne · odhad práce 5–7 h`; the plotting cells keep the note "po bloku 7" (the `imshow` call is given); references `(→ 05b §5)` → `(→ 05 §2)`.
 
 ## Doplněk `06x_doplnek_linalg.ipynb` (WP3; no master)
 06b §8 `einsum`; 06c §6 batched operations (`A.shape == (k, n, n)`, `solve` on stacks); §7 `scipy.linalg` (`lu`, `solve_banded`, `solve_triangular`, `expm`); §8 complex arrays (`conj`, `A.conj().T`); `qr`; `np.lexsort/partition`.

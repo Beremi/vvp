@@ -14,7 +14,7 @@ sys.modules["run_notebooks"] = run_notebooks
 _spec.loader.exec_module(run_notebooks)
 
 METADATA = {
-    "kernelspec": {"name": "python3", "display_name": "Python (vvp .venv)", "language": "python"},
+    "kernelspec": {"name": "python3", "display_name": "Python (vvp)", "language": "python"},
     "language_info": {"name": "python"},
 }
 

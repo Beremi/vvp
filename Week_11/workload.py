@@ -1,6 +1,6 @@
 """Ukázkové úlohy k profilování (blok 11).
 
-Funkce ``run`` je úloha se třemi různými úzkými místy (hlavní notebook, §1).
+Funkce ``run`` je úloha se třemi různými úzkými místy (11_vykon_numba_jax.ipynb, §2).
 
 Modul je napsaný schválně „neoptimálně“, aby každý profiler měl co ukázat:
 
@@ -12,7 +12,7 @@ Modul je napsaný schválně „neoptimálně“, aby každý profiler měl co u
    (čas i paměť stojí kopírování dat).
 
 Funkce ``slow_moments`` je výchozí (pomalá, ale zjevně správná) verze pro úlohu 1
-v ``11_ukoly.ipynb``; slouží zároveň jako reference v testu ``test_moments.py``.
+v ``11_ukoly.ipynb``; slouží jako reference pro jeho kontrolní buňky.
 
 Spuštění z terminálu (profil celého programu)::
 

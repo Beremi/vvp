@@ -1,6 +1,10 @@
-# Curriculum v2 – Vědecké výpočty v Pythonu (VŠB-TUO, LS 2026/27)
+# Curriculum v2.2 – Vědecké výpočty v Pythonu (VŠB-TUO, LS 2026/27)
 
-*Master design for version 2. Written for parallel implementer agents who have not seen v1's design discussion. Everything common to all blocks is here; block-specific detail is in `outlines/block_XX.md`. Where this file and a block outline disagree, the outline wins for content and this file wins for conventions. v1 (`_rework/03_curriculum.md`, `_rework/04_outlines/`, commit `c3583ab`) remains the content source: its notebooks are technically verified (numbers, APIs, DU tests) and are reused by explicit mapping.*
+> **Aktualizace výuky s agenty.** Pro práci s AI, volbu nástrojů a obhajoby platí [aktuální osnova kurzu](../../README.md), [pravidla AI](../../docs/pravidla_AI.md) a [metodika pro vyučující](../../docs/metodika.md). Starší návrhy pořadí a omezení práce s AI níže zachycují vývoj kurzu.
+
+> **v2.2 (2026-11-08, `ZMENA_v2.2.md`, závazné):** jeden společný devcontainer `dolfinx/lab:v0.10.0`, Python 3.12, kurzové piny v `requirements.txt`; výuka, DU i projekt primárně v noteboocích. Studentský postup používá krátké kontroly v buňkách, bez pytest, balíčků a studentské CI. Matematika nejvýš z prvního ročníku; ODR, FFT a MKP prakticky a stručně. Zůstává 12 bloků + týden obhajob, DU 50 + projekt 50, bez checkpointů.
+
+*Společný návrh pro implementaci v2.2. Při rozporu má `ZMENA_v2.2.md` přednost před tímto dokumentem i staršími osnovami. §0 a §0.1 jsou historie v1 → v2 → v2.1, nikoli současné zadání. Konvence §3–§5 níže platí pro v2.2; obsahové balíky jsou v závazné změně. Zdrojem matematické úrovně je `_rework/projekty/00_latka_1_rocnik.md`.*
 
 ---
 
@@ -12,14 +16,33 @@ Teacher's verdict on v1: sloppy to teach with (many emoji, many small notebooks,
 |---|---|---|
 | 13 weeks × (2–6 lecture notebooks + 1 lab notebook) | **11 content blocks + 2 project weeks**; per block **one main notebook** (exposition ↔ guided exercises, walked through in order) + **one task notebook** (independent work) + at most one optional supplement | one 180-min block per week; one flow the teacher can follow; thin topics compressed, core expanded |
 | 8 box types, 3 difficulty marks, badges on every notebook and task | **4 teaching boxes + 2 heading markers** in the main notebook; **4 AI-mode emoji** only on tasks; nothing else | visual noise down; one consistent look |
-| AI modes applied to lectures (🚫 lectures in W2, W5, W6) | **AI is always allowed as an explainer in exposition and guided exercises**; live Copilot demos are a normal teaching tool; modes apply only to tasks, DUs, checkpoints, defences | teacher's request; evidence supports "AI as tutor does not harm skill" |
+| AI modes applied to lectures (🚫 lectures in W2, W5, W6) | **AI is always allowed as an explainer in exposition and guided exercises**; live Copilot demos are a normal teaching tool; modes apply only to tasks, DUs, defences | teacher's request; evidence supports "AI as tutor does not harm skill" |
 | Copilot Student assumed; several chat tools | **Copilot Free is the one environment** (Auto model, credit budget ≈ 15/week, ≤ 4 agent weeks); Student = more headroom; other tools only as fallback | equal, stable, free environment |
 | Week 1 starts with accounts and AI setup | **Week 1 starts with a 20-min git-only exercise** (no AI, no GitHub account needed), then AI + Python intro with live demos | works even if students have no AI yet |
 | SymPy+pandas week, parallel/MPI/native week, Cython | SymPy = 12-min "oracle" section in block 04 (+ sycophancy demo in block 08); pandas, Cython, MPI, native code, 3-D plots = **supplements** (verified v1 content, trimmed, not walked through, not examined) | compress thin topics; keep verified material available |
 | Lab ⭐ budgets ≈ 50–70 min after audit demotions | task-file core ≈ 50 min (same rubric), extras at home | fits the ~60 min of independent work left in the block |
 | Consultations "10 min per student" (infeasible) | project weeks with 3-min stand-ups + written status; defences in W13 (8 min each) and exam period | fits ~20 students per group |
 
-Kept from v1 (verified, strong): numerics thread with independent verification; AI-literacy thread tutor → pair → agent; predict-then-run; "find the bug the AI introduced"; DU1–DU5 with visible + hidden tests; project + oral defence; `src/vvp` helpers; `tools/strip_solutions.py` and `tools/run_notebooks.py`; uv environment; CI; student template; docs suite (updated).
+### 0.1 What changed in v2.1 and why
+
+| v2 | v2.1 | Why |
+|---|---|---|
+| 11 content blocks + 2 project weeks | **12 content blocks + week 13 for project defences** | teacher's request: two new topics (JAX, FEM) instead of in-class project time |
+| two paper checkpoints (B05, B07, 2 × 10 b, gates ≥ 5) | **removed**; B05/B07 get the 15 min back (main notebook part B / tasks); the **oral DU defence** (≥ 1 per student, 5 min, 🚫) is the AI-free check of fundamentals | teacher's request (T1 resolved: DU 50 / project 50) |
+| DU 5 × 8 = 40, project 40 | **DU 5 × 10 = 50, project 50**; pass ≥ 51 b + defended project | 50/50 split |
+| B11 „Výkon a paralelismus“ (`11_vykon_a_paralelismus`) | **B11 „Výkon: měření, model nákladů, Numba a JAX“** (`11_vykon_numba_jax`); parallelism section → `11z_doplnek_paralelismus` | JAX (`jit`, `vmap`, `grad`, float32 default, immutable arrays) is the current numerics/ML tool; autodiff links DU2 and B03 finite differences |
+| W12 project week | **B12 „Metoda konečných prvků prakticky: gmsh + FEniCSx“** (`12_mkp_gmsh_fenicsx`, `12_ukoly`, `12x_doplnek_firedrake`), runs in devcontainer config `fem` (`dolfinx/lab:v0.10.0` (připnuto; `stable` = 0.11), DOLFINx 0.10) | applied-math students meet FEM in later courses; links the FD Laplacian (B09/DU5) and verification (B08); excellent „outdated API“ lesson (legacy `dolfin` vs `dolfinx` 0.10) |
+| project framework ≈ 25–30 h (performance part, mypy strict, ≥ 3 oracle types, mandatory AGENTS.md section and rejected AI output) | **light framework ≈ 10 h** (`_rework/projekty/pass3/joint/council.md` §7): 3 tests ≥ 2 oracle types, report with 3 outputs + 2 decisions (one prediction committed before computing), short AI log; dropped items are optional | the 20 first-year topics (`projekt/temata_navrh_1rocnik.md`) are calibrated to 8–10 h |
+| M2 in the W12 block (stand-up) | **M1 Sunday W11, M2 Sunday W12** (written, `projekt/STATUS.md`); early submission Sunday W12 → defence W13 | no in-class project block any more |
+
+### 0.2 Změny v2.2
+
+- Jeden kontejner pro všechny bloky: Python 3.12 v `/dolfinx-env`, DOLFINx 0.10, gmsh a Jupyter z obrazu; piny kurzových knihoven z `requirements.txt`. MPI/PETSc/h5py/gmsh nepřeinstalovávat.
+- DU: `DUn/duN.ipynb` s výpočtem, kontrolami, odpověďmi a Použití AI. Dodatečné kontroly vyučujícího jsou buňky `solution-note` v masteru. Staré moduly a sady kontrol DU se odstraní.
+- Projekt: `projekt/projekt.ipynb`, případná data a volitelný pomocný `.py`; žádný balík ani studentská CI. Přibližně 10 hodin, rubrika v §6.
+- B10: spolehlivý kód a práce s agentem; funkce/moduly, kontrolní buňky, git a čtení diffu. Žádné psaní pytest sad ani balíčků.
+- ODR prakticky přes `solve_ivp`; FFT nejvýš jedna krátká praktická část; MKP jako postup gmsh → FEniCSx → graf → kontrola. Nad rámec prvního ročníku nejvýš krátká intuice, hlubší teorie do doplňku nebo pryč.
+- Zachovává se ověřování nezávislé na AI, režimy tutor → s ověřením → agent, odhad před spuštěním, hlavní notebook + úlohy + doplňky a workflow master → veřejná kopie.
 
 ---
 
@@ -33,25 +56,28 @@ Each week is one 180-min block (lecture + exercise together). "Main" = `Week_XX/
 | 02 | **B02 Jádro Pythonu: objekty, čísla, funkce, chyby** | `02_jadro_pythonu.ipynb` | `02_ukoly.ipynb` | `02x_doplnek_cisla.ipynb` (Fraction/Decimal/complex, pdb) | – | 🚫, 🧑‍🏫 | ≈ 3 |
 | 03 | **B03 Iterace, výjimky, ověřování, moduly** | `03_iterace_vyjimky_overovani.ipynb` | `03_ukoly.ipynb` | `03x_doplnek_soubory.ipynb` (pathlib, csv, json, f-string specs) | **DU1 released** (due Sun W5) | 🚫, 🧑‍🏫 | ≈ 3 |
 | 04 | **B04 Funkce, uzávěry, třídy; SymPy jako orákulum** | `04_funkce_a_tridy.ipynb` | `04_ukoly.ipynb` | `04x_doplnek_tridy_sympy.ipynb` (dataclass details, inheritance, SymPy more) | **DU2 released** (due Sun W6) | 🚫, 🧑‍🏫 | ≈ 5 |
-| 05 | **B05 NumPy I: pole v paměti, indexování, view/copy** (+ **CP1** 15 min) | `05_numpy_pole.ipynb` | `05_ukoly.ipynb` | `05x_doplnek_dtype.ipynb` (structured dtype, datetime, `'S'`/`'U'`) | DU1 due | 🚫, 🧑‍🏫 | ≈ 3 |
+| 05 | **B05 NumPy I: pole v paměti, indexování, view/copy** | `05_numpy_pole.ipynb` | `05_ukoly.ipynb` | `05x_doplnek_dtype.ipynb` (structured dtype, datetime, `'S'`/`'U'`) | DU1 due | 🚫, 🧑‍🏫 | ≈ 3 |
 | 06 | **B06 NumPy II: broadcasting, ufunc, lineární algebra** | `06_numpy_broadcasting_linalg.ipynb` | `06_ukoly.ipynb` | `06x_doplnek_linalg.ipynb` (einsum, batched ops, complex, scipy.linalg) | **DU3 released** (due Sun W8); DU2 due | 🚫, 🧑‍🏫 | ≈ 3 |
-| 07 | **B07 Grafy a první párová práce s AI** (+ **CP2** 15 min) | `07_grafy.ipynb` | `07_ukoly.ipynb` | `07x_doplnek_grafy.ipynb` (3-D, animation, polar, insets) | – | 🚫, 🤝 | ≈ 8 |
+| 07 | **B07 Grafy a první párová práce s AI** | `07_grafy.ipynb` | `07_ukoly.ipynb` | `07x_doplnek_grafy.ipynb` (3-D, animation, polar, insets) | – | 🚫, 🤝 | ≈ 8 |
 | 08 | **B08 SciPy I: ověřování, integrace, ODR, fitování** | `08_scipy_integrace_ode_fit.ipynb` | `08_ukoly.ipynb` | `08x_doplnek_optimalizace.ipynb` (minimize, root, interpolation details, special functions) | **DU4 released** (due Sun W10); DU3 due | 🚫, 🤝 | ≈ 8 |
 | 09 | **B09 SciPy II: řídké matice a FFT** | `09_ridke_matice_fft.ipynb` | `09_ukoly.ipynb` | `09x_doplnek_pandas_a_soubory.ipynb` (pandas 3, array file I/O, csgraph, filters) | **DU5 released** (due Sun W12) | 🚫, 🤝 | ≈ 8 |
-| 10 | **B10 Inženýrství kódu: testy, balíčky, práce s agentem** | `10_testy_balicky_agent.ipynb` | `10_ukoly.ipynb` | `10x_doplnek_typy_kvalita.ipynb` (typing deep dive, ruff habits, hypothesis) | **Project released** (due exam period); DU4 due | 🚫, 🤝, 🤖 | ≈ 20–35 (1 agent session) |
-| 11 | **B11 Výkon a paralelismus: měření, model nákladů, Numba** | `11_vykon_a_paralelismus.ipynb` | `11_ukoly.ipynb` | `11x_doplnek_cython_nativni.ipynb`, `11y_doplnek_mpi.ipynb` | project M1 due Sun W11 | 🚫, 🤝, 🤖 | ≈ 20–35 (1 agent session) |
-| 12 | **Projektový týden 1: práce + konzultace** (`outlines/project_weeks.md`) | – | – | – | DU5 due; project M2 | 🤖 (project) | ≈ 20–35 |
-| 13 | **Projektový týden 2: obhajoby + konzultace** | – | – | – | project due in exam period | 🚫 at defence | ≈ 20–35 |
+| 10 | **B10 Spolehlivý kód a práce s agentem** | `10_testy_balicky_agent.ipynb` | `10_ukoly.ipynb` | `10x_doplnek_typy_kvalita.ipynb` (typing and readability) | **Project released** (due before the defence); DU4 due | 🚫, 🤝, 🤖 | ≈ 20–35 (1 agent session) |
+| 11 | **B11 Výkon: měření, model nákladů, Numba a JAX** | `11_vykon_numba_jax.ipynb` | `11_ukoly.ipynb` | `11x_doplnek_cython_nativni.ipynb`, `11y_doplnek_mpi.ipynb`, `11z_doplnek_paralelismus.ipynb` | project M1 due Sun W11 | 🚫, 🤝, 🤖 | ≈ 20–35 (1 agent session) |
+| 12 | **B12 Metoda konečných prvků prakticky: gmsh + FEniCSx** | `12_mkp_gmsh_fenicsx.ipynb` | `12_ukoly.ipynb` | `12x_doplnek_firedrake.ipynb` (optional, guarded at runtime) | DU5 due; project M2 due Sun W12 | 🚫, 🤝 | ≈ 8 (+ project ≈ 20–35) |
+| 13 | **Obhajoby projektů** (`Week_13/README.md`) | – | – | – | defences (rest in the exam period) | 🚫 at defence | project ≈ 20–35 (1 agent session) |
 
-Semester total ≈ 125–185 credits per student (one agent session ≈ 15–30 credits depending on length – `06_copilot_free.md` §4.2; calibrate in January; well inside Student's 200/month). Agent-mode exercises: B10, B11, project (W12, W13/exam) = 4 agent weeks.
+B12 nemá osnovu; zdrojem obsahu jsou mastery `_solutions/Week_12/` (`ZMENA_v2.1.md`).
 
-**Teacher decisions on the block count** (flag): the design is 11 + 2. If 3 project weeks are wanted (10 + 3), merge by moving the FFT part of B09 into `09x` and splitting B09's sparse part between B06 (formats, `spsolve`) and B08 (iterative solvers, `eigsh` with DU5) – not recommended, DU5 then has no natural home.
+Semester total ≈ 132–192 credits per student (one agent session ≈ 15–30 credits depending on length – `06_copilot_free.md` §4.2; calibrate in January; well inside Student's 200/month). Agent-mode work: B10, B11, project (W11–W13/exam).
+
+**Block count (decided in v2.1):** 12 + 1 – twelve teaching blocks and week 13 for defences and consultations; the remaining defences take place in the exam period.
 
 ### 1.1 What was compressed, what was expanded (justification)
 
-- **Expanded:** NumPy memory model and broadcasting (still two blocks, now with 20–30 min of guided exercises each – the audit found these the best-protected fundamentals); verification toolkit (B03 oracles → B08 toolkit → B10 tests, each with a guided exercise); agentic practice (B10 has the first agent task *early* in the task file, B11 a second, project weeks a third; a planted-patch review in B10); Copilot-specific quota literacy (B01, B07, B10).
-- **Compressed:** optimisation (B08 keeps `curve_fit` + one `root_scalar` cell; `minimize` family → `08x`); interpolation (B08 keeps `CubicSpline` + Runge in one guided exercise); SymPy (12 min in B04 as oracle; sycophancy demo in B08); pandas (→ `09x`); Cython/MPI/native (→ `11x`, `11y`); 3-D/animation (→ `07x`); typing/ruff deep dive (→ `10x`); parallel concepts (20 min in B11: Amdahl, GIL in 2026, `prange` + race).
-- **Dropped:** `np.einsum` lecture time, `datetime64`, code printers, `@guvectorize`, logging, `12f` graph case study (its lesson "algorithm before JIT" is one slide in B11), the raw C-API notebook (`13x_c_api`), Cython-OpenMP notebook. Nothing verified is deleted without a home: see §6.3.
+- **Expanded:** NumPy memory model and broadcasting (still two blocks, now with 20–30 min of guided exercises each – the audit found these the best-protected fundamentals); verification toolkit (B03 oracles → B08 verification → B10 notebook checks, each with a guided exercise); agentic practice (B10 has the first agent task *early* in the task file, B11 a second, the project a third; a planted-patch review in B10); Copilot-specific quota literacy (B01, B07, B10).
+- **Compressed:** optimisation (B08 keeps `curve_fit` + one `root_scalar` cell; `minimize` family → `08x`); interpolation (B08 keeps `CubicSpline` + Runge in one guided exercise); SymPy (12 min in B04 as oracle; sycophancy demo in B08); pandas (→ `09x`); Cython/MPI/native (→ `11x`, `11y`); 3-D/animation (→ `07x`); typing/ruff deep dive (→ `10x`); parallel concepts (Amdahl, GIL in 2026, `prange` + race → supplement `11z` in v2.1; B11 §4 is JAX).
+- **Added in v2.1:** JAX in B11 (`jax.numpy`, `jit`, `vmap`, `grad`, `jax_enable_x64`, `x.at[i].set`, when JAX vs Numba pays off); B12 FEM (gmsh Python API → DOLFINx 0.10: mesh → library solve → Matplotlib `tripcolor` → known-solution check; weak form only as short intuition; Firedrake in `12x`).
+- **Dropped:** `np.einsum` lecture time, `datetime64`, code printers, `@guvectorize`, logging, `12f` graph case study (its lesson "algorithm before JIT" is one slide in B11), the raw C-API notebook (`13x_c_api`), Cython-OpenMP notebook. Nothing verified is deleted without a home: see §5.3.
 
 ---
 
@@ -66,9 +92,9 @@ Semester total ≈ 125–185 credits per student (one agent session ≈ 15–30 
 | 110–170 | Samostatné úlohy | Students work alone in `XX_ukoly.ipynb` (core ≈ 50 min by the audit rubric; the rest at home). Teacher circulates; oral spot-checks (2 × 3 min) and scheduled DU defences (≤ 3 × 5 min) happen now. |
 | 170–180 | Závěr | Self-check review of 1–2 tasks on the projector; next DU/milestone; "co příště". |
 
-Variants: **checkpoint blocks (B05, B07)**: 5–20 = checkpoint on paper (15 min, 🚫), main notebook part A runs 20–60, break 60–70, part B 70–110 (main notebook is designed 15 min shorter). **B01**: part A starts with the 20-min git-only exercise (see outline). **Project weeks**: `outlines/project_weeks.md`.
+Variants: **B05, B07** follow the standard plan (v2.1: the checkpoint slot is gone; B05 allocates ≈ 92 min to its sections + 3 min reserve, B07 ≈ 90 min + 5 min reserve; the reserve goes to the longest ✏️ / 💬 discussion, or the tasks start earlier – teacher notes at the top of both masters). **B01**: part A starts with the 20-min git-only exercise (see outline). **B12** runs in the same course container as every other block. **Week 13**: defences (`Week_13/README.md`).
 
-Timing rules for implementers (binding): the main notebook must be walkable in **95 min** (80 in checkpoint blocks) including guided exercises – measured by the v1 audit heuristic (`0.5·words/130 + 0.8·code cells + 2·boxes + guided minutes`, where only 🔮 and 🪤 count as boxes; each 💬 demo adds ≈ 2–3 min of live overhead the formula does not see); each ✏️ exercise states its minutes; a code cell ≤ 25 lines; a markdown cell ≤ 15 lines; runtime of the main notebook ≤ 90 s on 2 cores (B11 ≤ 240 s); task file core ≤ 50 min by the rubric (prediction item 1 min; short function 5; function + table/plot/self-check 10; multi-part study 15; prompt exercise 15; trap block 5–7 per snippet; first agent task 25).
+Timing rules for implementers (binding): the main notebook must be walkable in **95 min** including guided exercises – measured by the v1 audit heuristic (`0.5·words/130 + 0.8·code cells + 2·boxes + guided minutes`, where only 🔮 and 🪤 count as boxes; each 💬 demo adds ≈ 2–3 min of live overhead the formula does not see); each ✏️ exercise states its minutes; a code cell ≤ 25 lines; a markdown cell ≤ 15 lines; runtime of the main notebook ≤ 90 s on 2 cores (B11 ≤ 240 s; B12 measured in the common container); task file core ≤ 50 min by the rubric (prediction item 1 min; short function 5; function + table/plot/self-check 10; multi-part study 15; prompt exercise 15; trap block 5–7 per snippet; first agent task 25).
 
 ---
 
@@ -79,20 +105,20 @@ Full Czech text goes to `docs/pravidla_AI.md` (WP0 rewrites v1's file; keep its 
 ### 3.1 Two layers
 
 1. **Výklad a společná cvičení (main notebook): AI je vždy dovolená jako vysvětlovač.** Students may ask Copilot (or any assistant) to explain a cell, an error, a concept, at any time; the teacher uses live Copilot demos as a normal teaching tool. No badge, no restriction. Only hint: "ptej se na vysvětlení, výsledky si ověř" and the quota habit "jeden dobře položený dotaz".
-2. **Úlohy, DU, kontrolní testy, obhajoby: každá položka má režim.** Shown as one emoji in the task heading / DU header.
+2. **Úlohy, DU, obhajoby: každá položka má režim.** Shown as one emoji in the task heading / DU header.
 
 ### 3.2 The four task modes (unchanged set, tightened wording)
 
 | Emoji | Režim | Student may | Copilot settings |
 |---|---|---|---|
-| 🚫 | **bez AI** | nothing AI. Predict-then-run items, checkpoints, defences, the one fundamentals task per block. | completions off, chat closed |
+| 🚫 | **bez AI** | nothing AI. Predict-then-run items, oral checks, defences, the one fundamentals task per block. | completions off, chat closed |
 | 🧑‍🏫 | **AI jako tutor** | ask for explanations of concepts, errors, tracebacks and of *given* code; ask for hints and what to read. **No code generation for the task.** | completions off; Chat → custom agent **`tutor`** (read-only, "explain, don't solve"; `.github/agents/tutor.agent.md`) or any browser chat with `docs/tutor_prompt.md` |
-| 🤝 | **AI s ověřením** | AI may write code. Student must (a) specify (Kontext · Úkol · Omezení · Ověření), (b) verify independently of AI, (c) note it (one line "Použití AI: …" in the task's markdown cell; `AI_LOG.md` in DU4/DU5/project), (d) be able to explain every line. | completions may be on; Chat → Ask (or inline chat `Ctrl+I`); Agent only if the task says so |
-| 🤖 | **agentní práce** | Agent (Copilot Agent, Session Target *Local* for notebooks, or Copilot CLI) edits files and runs tests. Protocol: `AGENTS.md` in place → ask for a plan → one small step → `pytest -q` → read `git diff` → commit. **Agent never edits tests or tolerances.** `AI_LOG.md` mandatory. | Agent mode on; Permissions *Manual*; new chat per task |
+| 🤝 | **AI s ověřením** | AI may write code. Student must (a) specify (Kontext · Úkol · Omezení · Ověření), (b) verify independently of AI, (c) note it (one line "Použití AI: …" in the task's markdown cell; the notebook section Použití AI in DU4/DU5/project), (d) be able to explain every line. | completions may be on; Chat → Ask (or inline chat `Ctrl+I`); Agent only if the task says so |
+| 🤖 | **agentní práce** | Agent (Copilot Agent, Session Target *Local* for notebooks, or Copilot CLI) edits files and executes notebook cells. Protocol: `AGENTS.md` → plan → one small step → notebook checks → read `git diff` → commit → notebook AI log. **Agent never changes supplied checks or tolerances.** | Agent mode on; Permissions *Manual*; new chat per task |
 
 Decision: keep 4 modes (the teacher likes the division). Reduction to 3 was rejected because 🤖 carries a budget warning and a protocol that 🤝 does not.
 
-Rules: a task without an emoji is 🧑‍🏫 (implementers must not rely on this – every task gets one). Prediction items are always 🚫. DU1–DU3 🧑‍🏫, DU4–DU5 🤝, project 🤖, checkpoints and defences 🚫.
+Rules: a task without an emoji is 🧑‍🏫 (implementers must not rely on this – every task gets one). Prediction items are always 🚫. DU1–DU3 🧑‍🏫, DU4–DU5 🤝, project 🤖, oral checks and defences 🚫.
 
 ### 3.3 Inline completions
 
@@ -101,21 +127,21 @@ Repo default `"editor.inlineSuggest.enabled": false` (both repos). Students togg
 ### 3.4 Copilot Free budget rules (from `_rework/06_copilot_free.md`)
 
 - Facts told to students in B01: Auto model only (hover a response to see the model and the credits); unpublished monthly credit allowance, reset on the 1st at 00:00 UTC; no top-up on Free; completions 2,000/month; training on data **opt out** (github.com → Copilot settings → "Allow GitHub to use my data for AI model training" → Disabled; AI controls → Evaluation models → Disabled); Student plan (GitHub Education) = unlimited completions, 200 credits, no training – "more headroom, never required".
-- **Budget: ≤ 15 credits per week on course work** in a normal block, i.e. ≤ 6 Ask/inline-chat turns. In an agent block (B10, B11, W12, W13): 1 short scoped agent session (≤ 15 model calls, Plan first) + ≤ 2 Ask turns; the canonical student-facing wording is „jedna agentní relace ≈ 15–30 kreditů podle délky; drž ji krátkou“ (agent weeks therefore ≈ 20–35 credits). Every AI task states its estimated cost; the sum of a normal block stays ≤ 15. *(Implemented wording in all docs and task headers: „**Rozpočet Copilotu na tento blok:** …“ in the task-notebook header of B07–B11.)*
+- **Budget: ≤ 15 credits per week on course work** in a normal block, i.e. ≤ 6 Ask/inline-chat turns. In an agent week (B10, B11, project work W11–W13): 1 short scoped agent session (≤ 15 model calls, Plan first) + ≤ 2 Ask turns; the canonical student-facing wording is „jedna agentní relace ≈ 15–30 kreditů podle délky; drž ji krátkou“ (agent weeks therefore ≈ 20–35 credits). Every AI task states its estimated cost; the sum of a normal block stays ≤ 15. *(Implemented wording in all docs and task headers: „**Rozpočet Copilotu na tento blok:** …“ in the task-notebook header of B07–B11.)*
 - **Quota habits** (taught in B01, repeated in B07 and B10; go into `docs/ai_tahak.md` §"Rozpočet"): Ask before Agent, Plan before Agent; one well-specified prompt with a stopping condition; small context (attach one file or a selection, never `#codebase`; clear notebook outputs; close tabs); new chat per task; verify locally, not with more prompts; inline chat for local edits; hover to see cost; check the status dashboard weekly; keep `AGENTS.md` short (it is sent with every request – **v2 trims the course `AGENTS.md` to ≤ 3 KB**).
 - **Fallbacks when out of credits**: wait for the 1st; apply for Copilot Student; browser chat (Microsoft 365 Copilot Chat with the VŠB account if CIT confirms, ChatGPT/Claude/Gemini free) for 🧑‍🏫/🤝 explanation and generation with copy-paste; BYOK/Ollama in the Local harness; pair with a classmate (one drives, one verifies); do it without AI (every AI task is solvable without AI).
 - Teacher: calibrate the Free allowance in January (`06_copilot_free.md` §4.4); the teacher may use Copilot Pro (free for verified teachers) for demos, but **every demo and task is tested on Free** (`testing_plan.md`).
 
 ### 3.5 AI log
 
-- In-class 🤝/🤖 tasks: one markdown line in the task cell: `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>` or `Použití AI: ne`. In-class 🤖 tasks additionally keep `AI_LOG.md` in the task folder (stub line „Použití AI: … (podrobně v `AI_LOG.md`)“). 🧑‍🏫 tasks also carry the line `Použití AI: …` (what the tutor was asked).
-- DU1–DU3: last cell "Použití AI" (1–3 sentences). DU4, DU5, project: `AI_LOG.md` (template `docs/AI_LOG_sablona.md`, columns `Datum | Nástroj / model | K čemu | Klíčový prompt (zkráceně) | Výsledek | Jak ověřeno`), plus 3 lines "co jsem se naučil/a". Record the model shown on hover (Auto routing is nondeterministic).
-- "Nepoužil/a jsem AI" is a valid log. Disclosed, verified use in the allowed mode is legitimate; undisclosed use is an integrity violation (Čl. 4.2).
+- In-class tasks: markdown line `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>` or `Použití AI: ne`. Longer agent tasks may use a table in the notebook.
+- DU1–DU3: final section Použití AI, briefly what the tutor explained. DU4–DU5 and project: ongoing table in the same notebook (`docs/AI_LOG_sablona.md`), plus a short reflection. No separate `AI_LOG.md` deliverable.
+- Record the displayed model when available. „Nepoužil/a jsem AI“ is valid. Disclosed and verified use in the allowed mode is legitimate; undisclosed use violates integrity rules.
 
 ### 3.6 Oral checks
 
 - Spot-checks: 2 students × 3 min per block during independent-task time ("explain this line; change it so that …").
-- DU defences: each student defends ≥ 1 DU (5 min) during B05–B11 task time; schedule 3 per block, announced a week ahead.
+- DU defences: each student defends ≥ 1 DU (5 min) during B05–B12 task time; schedule 3 per block, announced a week ahead. **v2.1: the DU defence is the AI-free check of fundamentals** (replaces the checkpoints; stated in `docs/pravidla_AI.md` §5).
 - Project defence (W13 / exam period): 8 min, 🚫 (`outlines/project_weeks.md`).
 
 ---
@@ -129,7 +155,7 @@ Repo default `"editor.inlineSuggest.enabled": false` (both repos). Students togg
 | Main notebook boxes | 🔮 🪤 🧮 ⚠️ | no 💡, 🕰️, 💥, 🧑‍🏫, 🤖, ⭐, ✅ |
 | Main notebook headings | ✏️ (guided exercise), 💬 (live Copilot demo) | |
 | Task notebook headings | 🚫 🧑‍🏫 🤝 🤖 (one per task) | no ⭐ ➕ 🏆 (sections replace them) |
-| DU header, checkpoint sample header | one of 🚫 🧑‍🏫 🤝 🤖 | |
+| DU header | one of 🚫 🧑‍🏫 🤝 🤖 | |
 | Code and `print` output | none | `print("OK")`, not `print("✅ …")` |
 
 ### 4.2 Main notebook structure
@@ -164,7 +190,7 @@ Every box is a blockquote `> <emoji> **<Label>.** text` – one paragraph, ≤ 4
 | Box | Pattern | Rules |
 |---|---|---|
 | Predict-then-run | `> 🔮 **Odhadni, pak spusť.** <one specific question, e.g. "Co vypíše `b.append(3); print(a)`?">` → code cell → `<details><summary>Vysvětlení</summary>\n\n…\n\n</details>` | the long boilerplate ("napiš si na papír…") appears **once**, in B01 §4 and B02 §1; later boxes are one question. ≤ 6 per main notebook; the rest go to the task file as prediction items. |
-| AI trap | `> 🪤 **AI past.** Tento kód napsal asistent na zadání „…“. Běží, vypadá správně. Najdi chybu.` → code cell → `<details><summary>Kde je chyba</summary>…</details>` → (optional) the test that catches it | ≥ 1 per block from B02; from B10 at least one trap is a diff or an AI-log row, not a snippet |
+| AI trap | `> 🪤 **AI past.** Tento kód napsal asistent na zadání „…“. Běží, vypadá správně. Najdi chybu.` → code cell → `<details><summary>Kde je chyba</summary>…</details>` → (optional) a short check that catches it | ≥ 1 per block from B02; from B10 at least one trap is a diff or an AI-log row, not a snippet |
 | Numerics | `> 🧮 **Numerika.** …` | the numerics thread; ≥ 1 per block |
 | Warning | `> ⚠️ **Pozor.** …` for pitfalls; `> ⚠️ **Verze.** V NumPy < 2.0 … ; modely to často nevědí.` for API changes; `> ⚠️ **Záměrná chyba.** Buňka skončí výjimkou – čti traceback odspodu.` immediately before a cell tagged `raises-exception` | |
 
@@ -177,7 +203,7 @@ Every box is a blockquote `> <emoji> **<Label>.** text` – one paragraph, ≤ 4
 **Nastavení:** Chat → *Ask* (nebo *Agent*, Session Target *Local*) · model *Auto* · kontext: `#file:…` / výběr buňky.
 **Prompt:** „<exact Czech prompt>“
 **Co čekáme:** <1–2 lines; both outcomes must teach>
-[code] # --- Nezávislá kontrola ---   ← verifies whatever the assistant produced (analytic value, reference library, test)
+[code] # --- Nezávislá kontrola ---   ← verifies whatever the assistant produced (analytic value, reference library, notebook check)
 <details><summary>Záloha: zachycená odpověď (leden 2027)</summary>
 
 ```python
@@ -202,7 +228,7 @@ Rules: the teacher runs it on the teacher's account (students watch, do not repl
 
 ```
 [md] # XX · Úlohy: <téma>
-     > **Režim AI u každé úlohy:** 🚫 bez AI · 🧑‍🏫 jen vysvětlení (agent `tutor`) · 🤝 AI smí psát kód, ty zadáváš, ověřuješ a zapíšeš „Použití AI“ · 🤖 agent podle protokolu (plán → krok → testy → diff → commit, `AI_LOG.md`). Pravidla: `docs/pravidla_AI.md`.
+     > **Režim AI u každé úlohy:** 🚫 bez AI · 🧑‍🏫 jen vysvětlení (agent `tutor`) · 🤝 AI smí psát kód, ty zadáváš, ověřuješ a zapíšeš „Použití AI“ · 🤖 agent podle protokolu (plán → krok → kontrola → diff → commit → AI log v notebooku). Pravidla: `docs/pravidla_AI.md`.
      Jádro (úlohy 1–N, ≈ 50 min) uděláš na cvičení v kopii `cviceni/Week_XX/`; **Navíc** doma; **Výzva** je dobrovolná.
      Doplňování kódu zapni jen u 🤝/🤖 a pak ho zase vypni.
 [md] ## 1. 🚫 <Název>
@@ -219,13 +245,17 @@ Rules: the teacher runs it on the teacher's account (students watch, do not repl
      DU / next block, one or two lines.
 ```
 
-Implemented header layout (all 11 task notebooks): title · legend blockquote · „Jádro …“ paragraph · completions sentence · optional block notes (B07–B11: „**Rozpočet Copilotu na tento blok:** …“). Boxes in task notebooks and DUs are written **without** emoji (`> **Pozor.** …`, `> **AI past.** …`). Task cross-references: „úloha N v `NN_ukoly`“; supplement references „(→ 04x §1)“.
+Task-notebook header layout: title · legend blockquote · „Jádro …“ paragraph · completions sentence · optional block notes (B07–B11: „**Rozpočet Copilotu na tento blok:** …“). Boxes in task notebooks and DUs are written **without** emoji (`> **Pozor.** …`, `> **AI past.** …`). Task cross-references: „úloha N v `NN_ukoly`“; supplement references „(→ 04x §1)“.
 
 Prediction items use the v1 prediction-dict pattern (student fills `predictions = {...}`, the check cell compares with computed truth and reports which items differ, answers in a second `<details>`). 🤝/🤖 tasks end with the markdown line `Použití AI: …` to be filled.
 
-### 4.7 DU and checkpoint formats
+### 4.7 DU format (v2.2)
 
-Unchanged from v1 (verified): `DUn/{zadani.ipynb, dun.py, tests/test_dun.py, conftest.py, AI_LOG.md (DU4+), data/}`; header `# DUn · <Název>` + one line `**<emoji> Režim: …** · 8 b + 2 b bonus · odevzdání v neděli N. týdne · odhad práce A–B h`; followed by one paragraph saying what the mode allows; sections Instrukce k odevzdávání (standard text from `docs/odevzdavani.md`; mode written in words there, defence „5 minut v bloku, bez AI“), Motivace, numbered parts, Ověření (DU4+), Bonus, Příprava na obhajobu, Použití AI / AI log. Checkpoint samples `Week_05/kontrolni_test_1_ukazka.md`, `Week_07/kontrolni_test_2_ukazka.md` (header line gets 🚫; 8 items, 15 min); banks in `_solutions/kontrolni_testy/` unchanged.
+`DUn/duN.ipynb` is the single deliverable, with `data/` if needed. No `zadani.ipynb` alongside it, no student module, separate AI log or pytest suite. The master has the same path in `_solutions/Week_XX/`.
+
+Header: `# DUn · <Název>` and `**<emoji> Režim: …** · 10 b + 2 b bonus · odevzdání v neděli N. týdne · odhad práce A–B h`. DU1–DU3 🧑‍🏫, DU4–DU5 🤝. Follow with what the mode permits, Instrukce k odevzdávání (`docs/odevzdavani.md`), Motivace, numbered parts with code stubs and short checks, Ověření (DU4+), Bonus, Příprava na obhajobu, Použití AI.
+
+Rubric: správnost výsledků (kontroly + skrytá kontrola vyučujícího) 5 · ověření a komentáře 4 · přehlednost notebooku a Použití AI 1; bonus +2. Public checks: `# --- Kontrola ---`, 1–3 asserts with Czech messages, meaningful float tolerances; call them **kontroly**. Additional teacher checks preserve the mathematical content of old hidden checks in code cells tagged `solution-note`, removed from the public copy. The master executes those cells; later public cells must not depend on them.
 
 ### 4.8 Czech language rules (from v1 §7.2, binding)
 
@@ -233,7 +263,7 @@ Prose Czech with full diacritics, second person singular, informal but precise; 
 
 ### 4.9 Glossary (use consistently)
 
-pole (`ndarray`) · tvar (`shape`) · datový typ (`dtype`) · broadcasting (rozšiřování tvarů) · pohled (view) / kopie (copy) · souvislý v paměti (contiguous) · krok v paměti (stride) · ufunc · redukce podél osy · maska · pokročilé indexování (fancy indexing) · float (číslo s plovoucí řádovou čárkou) · strojové epsilon · zaokrouhlovací chyba · katastrofické krácení · přetečení/podtečení · tolerance (`rtol`, `atol`) · číslo podmíněnosti · reziduum · řád konvergence (pozorovaný) · vyrobené řešení (manufactured solution) · orákulum (nezávislá kontrola) · invariant / zákon zachování · tuhá (stiff) ODR · řídká/hustá matice · odkaz (reference), alias · měnitelný/neměnný (mutable/immutable) · hashovatelný · prostor jmen, obor platnosti · uzávěr (closure) · výjimka, traceback · aserce · test, testovací sada, fixture, parametrizace · mutační test · ladění, debugger, bod přerušení · virtuální prostředí, zámek závislostí (lock file) · balík, modul · profilování, benchmark · vektorizace · JIT překlad · vlákno/proces · asistent (chat), agent (edituje soubory a spouští příkazy) · prompt, kontextový soubor (`AGENTS.md`) · režim AI · AI log · servilnost (sycophancy) · zastaralé API · kredit (Copilot) · kontrolní test · DU · obhajoba.
+pole (`ndarray`) · tvar (`shape`) · datový typ (`dtype`) · broadcasting (rozšiřování tvarů) · pohled (view) / kopie (copy) · souvislý v paměti (contiguous) · krok v paměti (stride) · ufunc · redukce podél osy · maska · pokročilé indexování (fancy indexing) · float (číslo s plovoucí řádovou čárkou) · strojové epsilon · zaokrouhlovací chyba · katastrofické krácení · přetečení/podtečení · tolerance (`rtol`, `atol`) · číslo podmíněnosti · reziduum · řád konvergence (pozorovaný) · vyrobené řešení (manufactured solution) · orákulum (nezávislá kontrola) · invariant / zákon zachování · tuhá (stiff) ODR · řídká/hustá matice · odkaz (reference), alias · měnitelný/neměnný (mutable/immutable) · hashovatelný · prostor jmen, obor platnosti · uzávěr (closure) · výjimka, traceback · aserce · kontrolní buňka · ladění, debugger, bod přerušení · virtuální prostředí · modul · profilování, benchmark · vektorizace · JIT překlad · vlákno/proces · asistent (chat), agent (edituje soubory a spouští příkazy) · prompt, kontextový soubor (`AGENTS.md`) · režim AI · AI log · servilnost (sycophancy) · zastaralé API · kredit (Copilot) · DU · obhajoba · automatické derivování (autodiff) · JIT překlad (`jax.jit`) · metoda konečných prvků (MKP) · síť (mesh) · slabá formulace · bázová funkce · okrajová podmínka (Dirichletova, Neumannova).
 
 ---
 
@@ -249,97 +279,90 @@ Week_XX/
 ├── data/                         # inputs + generate_*.py (seeded)
 ├── tmp/                          # runtime output, gitignored
 ├── DUn/                          # only in Week_03 (DU1), Week_04 (DU2), Week_06 (DU3), Week_08 (DU4), Week_09 (DU5)
-└── <supporting dirs>             # priklad_testu/, tests_XX/, numkit/, statistiky/, messy/, numkit_patch/, c/
+└── <supporting files>            # optional helper .py, native-code supplement sources
 ```
 
-Week_12 and Week_13 contain only `README.md` (what happens in the project weeks, link to `projekt/`). Root: unchanged (`README.md`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `docs/`, `projekt/`, `src/vvp/`, `tests/`, `tools/`, `student_template/`, `_solutions/` gitignored).
+`Week_12/` is a full block in the same container as the other weeks. `Week_13/` contains only defence instructions. Root: docs, project instructions and `projekt.ipynb` template, `src/vvp/`, teacher-only `tests/`, `tools/`, `student_template/`, private `_solutions/`.
 
 ### 5.2 Masters and public copies (single source, unchanged tool)
 
-- Both `XX_<tema>.ipynb` and `XX_ukoly.ipynb` are written as **masters** in `_solutions/Week_XX/` (same names) and generated with `uv run python tools/strip_solutions.py _solutions/Week_XX --out Week_XX`. Markers `# --- ŘEŠENÍ ---` / `# --- KONEC ŘEŠENÍ ---` in code cells; tags `needs-solution` (check cells) → `skip-execution` in public; `solution-note` markdown cells (teacher notes, e.g. "what to say at this point", demo fallback remarks) are removed from the public copy. **New in v2: the main notebook has a master too** (v1 lecture notebooks had none) – `tools/README.md` must say so.
-- Supplements have no master (no stubs) and live only in `Week_XX/`. Header (implemented, all 11): `# NNx · Doplněk: <téma>` + „**Nepovinné, nezkouší se.** Rozšiřuje blok N (→ NN §m) o …; úlohy … ho používají/mohou použít.“; boxes with the §4.1 box emoji; ends with `## Shrnutí`.
+- Both `XX_<tema>.ipynb` and `XX_ukoly.ipynb` are written as **masters** in `_solutions/Week_XX/` (same names) and generated with `python tools/strip_solutions.py _solutions/Week_XX --out Week_XX`. Markers `# --- ŘEŠENÍ ---` / `# --- KONEC ŘEŠENÍ ---` in code cells; tags `needs-solution` (check cells) → `skip-execution` in public; `solution-note` cells (markdown or code) (teacher notes, e.g. "what to say at this point", demo fallback remarks) are removed from the public copy. **Main notebooks and DU have masters too** – `tools/README.md` must say so.
+- Supplements have no master (no stubs) and live only in `Week_XX/`. Header: `# NNx · Doplněk: <téma>` + „**Nepovinné, nezkouší se.** Rozšiřuje blok N (→ NN §m) o …; úlohy … ho používají/mohou použít.“; boxes with the §4.1 box emoji; ends with `## Shrnutí`.
 - Both master and public copies must run top to bottom (`tools/run_notebooks.py _solutions/Week_XX Week_XX --check-clean`); `strip_solutions.py --check` must pass.
 
-### 5.3 What happens to v1 files (WP owning the deletion in brackets)
+### 5.3 Migrace v2.1 → v2.2
 
-| v1 | v2 |
+| Původní stav | v2.2 |
 |---|---|
-| `Week_XX/XXa…XXf_*.ipynb` (all lecture notebooks) | **deleted** after their content is merged into the main notebook / supplement per the block outline [the block's WP] |
-| `Week_XX/XX_cviceni.ipynb` + `_solutions/Week_XX/XX_cviceni.ipynb` | **deleted**; tasks move to `XX_ukoly.ipynb` masters per outline [block WP] |
-| `Week_12/*`, `Week_13/*` notebooks | **deleted**; 12a–12c, 13a–13b → B11 main; 12d, 13d → `11x`; 13c → `11y`; 12e → B11 §3 (condensed); 12f, 13x_* → dropped [WP5, WP7] |
-| `Week_12/workload.py`, `Week_13/c/`, `Week_13/tests_13/` | → `Week_11/workload.py`, `Week_11/c/`, `Week_11/tests_11/` [WP5] |
-| `Week_11/data/{aku.csv, README.md, senzory.csv, generate_senzory.py}` | → `Week_09/data/` (used by `09x`) [WP7] |
-| `Week_11/11*` notebooks | 11a–11c → B04 §6 (SymPy oracle, condensed) + `04x`; 11c §6 sycophancy → B08 💬; 11d → `09x` [WP2, WP4, WP7] |
-| `Week_05/kontrolni_test_1_ukazka.md`, `Week_07/kontrolni_test_2_ukazka.md`, `_solutions/kontrolni_testy/` | keep; header gets `🚫`, "20 min" → "15 min" [WP3, WP4] |
-| DU1–DU5 folders and masters | keep; adapt headers/texts per outlines (mode line, due weeks, references to blocks instead of lecture notebooks) [block WPs] |
-| `Week_10/{numkit, statistiky, messy, numkit_patch}` | keep [WP6] |
-| `Week_03/priklad_testu`, `tests_03`, `Week_01/priklad_testu`, `tests_01` | keep [WP1, WP2] |
-| `docs/*` | rewrite `pravidla_AI.md`, `nastaveni_AI.md`; update `ai_tahak.md` (budget section, Copilot UI names), `odevzdavani.md` (blocks, DU5 due W12), `tutor_prompt.md` (= body of the tutor custom agent); keep `overovaci_checklist.md`, `review_checklist.md`, `checklist_grafu.md`, `AI_LOG_sablona.md` [WP0] |
-| `README.md`, `AGENTS.md`, `student_template/*` | rewrite per §5.4 [WP0] |
+| `.devcontainer/fem/`, šablona totéž | odstranit; jediný společný obraz pro celý kurz |
+| setup a příkazy přes uv, `uv.lock` | `requirements.txt`, příprava přes pip do Pythonu obrazu; studentský postup bez uv |
+| DU: zadání + modul + pytest + externí AI log | jeden master `duN.ipynb`, veřejná kopie; dodatečné kontroly `solution-note` |
+| B01/B03 ukázky a sady pytest | odstranit, zachovat krátké kontroly v notebooku |
+| B10 balíčky, pytest, mutation testing | funkce/moduly, kontrolní buňky a agentní postup; staré podpůrné balíčky odstranit nebo zúžit |
+| B11 pytest sady | kontrolní buňky, JAX zůstává |
+| projekt jako balík s CI a reportem | `projekt/projekt.ipynb` + volitelný pomocný `.py` a data |
+| témata projektu „Testy“ | „Kontroly v notebooku“, zachovat věcná orákula 20 témat |
 
-### 5.4 Infra / docs / template changes (WP0)
+### 5.4 Infra, dokumentace a šablona (P0)
 
-- **`AGENTS.md` (course repo) ≤ 3 KB**: who the students are; the two-layer AI policy (one paragraph); task modes (one table row each); environment versions from `uv.lock`; current-API rules (one line each); numerical rules; tests never modified; honesty; repo map (5 lines). Rationale: sent with every Copilot request. `.github/copilot-instructions.md` = "Follow /AGENTS.md." `CLAUDE.md` = `@AGENTS.md`.
-- **`.github/agents/tutor.agent.md`** (new, both repos): custom agent "tutor", read-only tools, instructions = `docs/tutor_prompt.md` (explain, ask guiding questions, never write solution code, answer in Czech, point to the relevant block). Verified in the testing round; fallback = paste `docs/tutor_prompt.md` into Ask.
-- **`.vscode/settings.json`**: keep v1; `editor.inlineSuggest.enabled: false` stays (default off, toggled per task); add `"chat.agent.enabled": true`; drop obsolete settings only if the testing round shows they are ignored.
-- **`docs/nastaveni_AI.md`**: rewrite from `06_copilot_free.md` §6.1 (setup, 8 steps), §6.2 (5-minute check), §4.3 (budget and habits), §4.5 (fallbacks), §3.3 (Free vs Student table). Tool names as of VS Code ≥ 1.120 (Session Target, Ask/Agent/Plan, Auto).
-- **`docs/pravidla_AI.md`**: §3 of this file in Czech; weeks table → blocks table; remove "doplňování vypnuté do týdne 7" phrasing (now per task).
-- **`docs/ai_tahak.md`**: add §0 "Rozpočet a návyky" (8 habits), update UI names; keep the spec template, protocol, prompts, failure catalogue.
-- **`README.md`**: block table (§1), "Jak blok probíhá" (§2 template in 4 lines), Copilot Free line ("Every AI exercise fits in Copilot Free; Student gives more headroom"), assessment table, docs list; ≤ 150 lines.
-- **`student_template/`**: README (blocks, `cp -r kurz/Week_XX cviceni/`, Copilot Free setup link, completions off by default), `AGENTS.md` ≤ 2 KB, `.github/agents/tutor.agent.md`, `.vscode/settings.json`, workflow unchanged, `AI_LOG.md` template at root removed (in-class log is a line in the task cell; DU4+ have their own).
-- **CI**: matrix weeks `01–11` (`Week_12/13` have no notebooks; the job already skips missing folders – keep 13 entries or trim, either is fine); everything else unchanged. Runtime budget per week ≤ 10 min.
-- **`tools/README.md`**: main notebooks now have masters; workflow unchanged. `tools/strip_solutions.py`, `tools/run_notebooks.py`, `src/vvp/*`, `tests/*`: **unchanged**.
-- **`projekt/*`**: unchanged in substance; harmonogram → `outlines/project_weeks.md` (M1 Sun W11, M2 in W12 block, defence W13/exam), consultation format, defence 8 min.
-- **`pyproject.toml`, `uv.lock`, devcontainer**: unchanged (mpi4py, cython stay for the supplements).
+- Jeden `FROM dolfinx/lab:v0.10.0` v obou repozitářích. Python 3.12 v `/dolfinx-env`, DOLFINx přes zděděný `PYTHONPATH`, gmsh v `/usr/local/lib`; Jupyter v obrazu `lab`. Ověřeno proti upstream zdrojům v0.10.0, odkazy v `.devcontainer/README.md`. Nezaměňovat s místním sestavením obrazu.
+- `requirements.txt` připíná kurzové balíky ověřené v replice Pythonu 3.12. Neobsahuje mpi4py/petsc4py/h5py/gmsh; ty poskytuje obraz. `pip install -r requirements.txt -e .` instaluje piny a pomocný `vvp`. `pyproject.toml`: Python `>=3.12`, ruff cíl `py312`.
+- Node 22 přes Dev Containers feature, volitelná instalace Copilot CLI; rozšíření VS Code jako dosud. Kernel python3 / **Python (vvp)**. Zachovat inline completions default off.
+- `AGENTS.md` ≤ 3 KB, šablona ≤ 2 KB: režimy, aktuální API, numerika, poctivost a kontrola notebooku; žádný studentský pytest. `CLAUDE.md` a `.github/copilot-instructions.md` jen odkazují na AGENTS.
+- `docs/*`, README a projekt popisují notebookové DU a projekt, AI log v notebooku a nové rubriky. Tutor má shodné tělo v dokumentu i obou agentech, jen čte.
+- Šablona klonuje/aktualizuje `kurz/`, instaluje jeho požadavky a `vvp` do stejného Pythonu; studenti kopírují bloky a DU ven. Bez vlastního balíčku, locku a CI. Obsahuje kostru `projekt/projekt.ipynb`.
+- CI kurzu: jedna rodina jobů pro všech 12 bloků v `dolfinx/lab:v0.10.0`, stejná instalace a jádro; i volitelné Pages zahrnují B12. `tests/` zůstávají jen pro `src/vvp` a `tools`, běží na Pythonu 3.12.
+- Master/public workflow zůstává. **Návaznost mimo P0:** konstanty metadat v `tools/strip_solutions.py`, `tools/run_notebooks.py` a testech dosud obsahují `Python (vvp .venv)`; jejich vlastník musí změnu na `Python (vvp)` provést společně. Kořenové `.python-version` a `.vscode/settings.json` také vyžadují sjednocení s Pythonem kontejneru, nejsou v seznamu souborů P0 v závazné změně.
 
 ---
 
-## 6. Assessment v2
+## 6. Assessment v2.2
 
-| Component | Points | When | Mode | Notes |
-|---|---|---|---|---|
-| Kontrolní test 1 (Python object model, floats, exceptions) | 10 | start of B05, 15 min, paper | 🚫 | gate ≥ 5 (retake B06) |
-| Kontrolní test 2 (NumPy memory model, broadcasting, conditioning) | 10 | start of B07, 15 min, paper | 🚫 | gate ≥ 5 (retake B08) |
-| DU1–DU5 | 5 × 8 = 40 (+2 bonus each, cap 40) | DU1 B03→W5, DU2 B04→W6, DU3 B06→W8, DU4 B08→W10, DU5 B09→**W12** | DU1–3 🧑‍🏫, DU4–5 🤝 | visible tests in CI, hidden tests after the deadline (deterministic, no LLM grading), written parts read by the teacher; each student defends ≥ 1 DU |
-| Projekt + obhajoba | 40 | released B10; M1 Sun W11 (topic, `AGENTS.md`, API spec, skeleton + CI green); M2 W12 block (first oracle tests, first convergence plot); submission exam period; defence W13 or exam period | 🤖 (defence 🚫) | rubric `projekt/rubrika.md` unchanged (10 spec+tests, 10 correctness, 5 performance, 5 quality, 10 defence) |
+| Složka | Body | Kdy | Režim AI |
+|---|---|---|---|
+| DU1–DU5 | 5 × 10 = **50** (+2 bonus u každého, strop 50) | DU1 B03→T5, DU2 B04→T6, DU3 B06→T8, DU4 B08→T10, DU5 B09→T12 | DU1–3 🧑‍🏫, DU4–5 🤝 |
+| Projekt + obhajoba | **50** | zadání B10; M1 neděle T11; M2 neděle T12; obhajoba T13 nebo ve zkouškovém | 🤖 (obhajoba 🚫) |
 
-Pass: ≥ 51 points, both gates, project defended. **Teacher decisions (flag):** (T1) keep the two checkpoints or replace by oral checks (then DU 50 / project 50); (T2) DU5 due W12 (project week) vs W11 (collides with M1); (T3) defences in W13 for everyone ready vs all in the exam period; (T4) participation weight for in-class tasks (design: none).
+**Podmínky absolvování:** aspoň 51 bodů celkem a obhájený projekt.
 
----
+- DU (10 b each): správnost výsledků (kontroly + skrytá kontrola vyučujícího) 5 · ověření a komentáře 4 · přehlednost notebooku a Použití AI 1; bonus +2. Each student defends ≥ 1 DU (5 min, 🚫), the AI-free fundamentals check. Teacher grading without AI.
+- Project (50 b, ≈ 10 h, `projekt/rubrika.md`): zadání a model 10 · ověření výsledků 15 · odpověď zadavateli a vizualizace 10 · přehlednost a reprodukovatelnost notebooku 5 · ústní obhajoba (🚫) 10. Deliverable `projekt/projekt.ipynb` with optional helper/data; notebook AI log.
 
-## 7. Dependency map v2
+**Teacher decisions (flag):** (T1) resolved in v2.1 – no checkpoints, DU 50 / project 50; (T2) DU5 and project M2 are both due Sunday W12 (spread if needed, e.g. DU5 → Sun W11, which then collides with M1); (T3) defences in W13 for everyone ready vs all in the exam period; (T4) participation weight for in-class tasks (design: none); **(T5, new)** a minimum per part (e.g. ≥ 20 b from DU, ≥ 25 b from the project) – not set; the pass rule is only ≥ 51 b + defended project.
+
+## 7. Dependency map v2.2
 
 | Block | Introduces | Relied on by |
 |---|---|---|
-| B01 | terminal + git (init/add/commit/diff/log/branch/merge/restore), VS Code/Jupyter, `uv run`, running pytest, Copilot Free setup + modes + quota habits, tutor agent, first Python (`print`, variables, `import math`, `def`) | all |
+| B01 | terminal + git (init/add/commit/diff/log/branch/merge/restore), VS Code/Jupyter, notebook execution and short checks, Copilot Free setup + modes + quota habits, tutor agent, first Python (`print`, variables, `import math`, `def`) | all |
 | B02 | names/objects/aliasing, mutable/immutable, containers, slicing, `+=`, int/float/IEEE 754, `isclose`, cancellation, `if/for/while`, functions (defaults, `*args`), tracebacks, debugger | B03 (exceptions, comprehension), B04 (scope), B05 (dtype/float), DU1 |
-| B03 | iterators/generators, comprehensions, `enumerate`/`zip(strict=True)`, `sorted(key=)`, exceptions (`try/except/else/finally`, `raise from`, custom), `assert`, oracles (reference, identity, special values, **finite differences**), pytest as a user, own modules, `%timeit` | DU1 (module + tests), B04, B07 (convergence plot), B08 (toolkit), B10 (authoring tests) |
-| B04 | LEGB, closures, late binding, mutable default, classes (`__init__`, `__repr__`, property, arithmetic/container dunders, `NotImplemented`, inheritance, `@dataclass`), **SymPy as oracle** (`symbols`, `diff`, `integrate`, `lambdify`, `.equals`) | DU2, B05 (ufunc notion), B08 (symbolic derivative as oracle), B10 (dataclasses in packages) |
-| B05 | ndarray memory model (buffer/shape/strides/dtype), `finfo/iinfo`, NEP 50, overflow, `isclose/allclose` semantics, creation, `meshgrid(indexing=)`, `default_rng`, indexing/masks/`where`, view vs copy, in-place vs rebind | B06+, DU3, CP2, B07 (grids), B09 (sparse assembly indices) |
+| B03 | iterators/generators, comprehensions, `enumerate`/`zip(strict=True)`, `sorted(key=)`, exceptions (`try/except/else/finally`, `raise from`, custom), `assert`, oracles (reference, identity, special values, **finite differences**), notebook self-checks, own modules, `%timeit` | DU1 (notebook), B04, B07 (convergence plot), B08 (toolkit), B10 (reliable functions) |
+| B04 | LEGB, closures, late binding, mutable default, classes (`__init__`, `__repr__`, property, arithmetic/container dunders, `NotImplemented`, inheritance, `@dataclass`), **SymPy as oracle** (`symbols`, `diff`, `integrate`, `lambdify`, `.equals`) | DU2, B05 (ufunc notion), B08 (symbolic derivative as oracle), B10 (functions and modules) |
+| B05 | ndarray memory model (buffer/shape/strides/dtype), `finfo/iinfo`, NEP 50, overflow, `isclose/allclose` semantics, creation, `meshgrid(indexing=)`, `default_rng`, indexing/masks/`where`, view vs copy, in-place vs rebind | B06+, DU3, B07 (grids), B09 (sparse assembly indices) |
 | B06 | broadcasting rules, outer/pairwise patterns, ufunc (`out=`, `reduce`, `at`), reductions `axis/keepdims`, `bincount`, `np.trapezoid`, `solve`/`lstsq`/`norm`/`cond`/`eigh`/`svd(Vh)`, residual check, Hilbert conditioning | DU3, DU5, B08 (Vandermonde), B09, B11 (vectorisation) |
-| B07 | Matplotlib OO API, log-log convergence plot with reference slopes, errorbar, pcolormesh/imshow(origin, extent), contour, colormaps, figure checklist, **spec → generate → review → compare** with Copilot, `check_figure` | B08+ plots, DU4, DU5, project report |
-| B08 | verification toolkit (`observed_order`, `assert_order`, oracles, tolerances, Richardson), `quad`/`trapezoid`/`simpson` orders, `solve_ivp` (tolerances, events, stiffness), own Euler/RK4 + order, interpolation vs fitting (`CubicSpline`, Runge), `curve_fit` + uncertainties + error propagation, `root_scalar` with bracket, sycophancy lesson | DU4, B09 (manufactured solutions), B10 (order tests), project |
-| B09 | sparse array API, `diags_array`, `kron` Laplacian, `spsolve`/`splu`/`cg`, `eigsh(sigma=)`, explicit-diffusion stability, `scipy.fft` (`rfft/rfftfreq`, aliasing, spectral derivative) | DU5, project (A, E) |
-| B10 | pytest authoring (approx, allclose, raises, parametrize, fixtures), numerical test types, mutation by hand, `uv` project workflow, `pyproject.toml`, src layout, CI, **agent protocol**, `AGENTS.md`, planted-patch review, AI log | project, B11 agent task |
-| B11 | benchmarking (`vvp.bench`), scaling exponent, `cProfile`/`line_profiler`, cost model (boxing, temporaries, bandwidth, cache), hierarchy of fixes, `@njit`, `fastmath` tolerance, Amdahl, GIL in 2026, `prange` + race test | project performance part |
+| B07 | Matplotlib OO API, log-log convergence plot with reference slopes, errorbar, pcolormesh/imshow(origin, extent), contour, colormaps, figure checklist, **spec → generate → review → compare** with Copilot, `check_figure` | B08+ plots, DU4, DU5, project notebook |
+| B08 | independent known-solution checks, tolerances, observed order; `quad`, own short quadrature, practical `solve_ivp` (state vector, tolerance, event), short Euler/RK4, one observation of stiffness without theory; `CubicSpline`, fitting and one bracketed root; sycophancy lesson | DU4, B09, project |
+| B09 | sparse array formats, matrix from neighbours, `@`, `spsolve`, residual and known-solution checks; at most one short practical FFT section (dominant frequency), no spectral derivative or Fourier theory | DU5, project |
+| B10 | reliable functions, import from a `.py` module, notebook checks as contract, common environment + brief pip/venv idea, git workflow, agent protocol, `AGENTS.md`, planted-patch diff review, notebook AI log | project, B11 agent task |
+| B11 | benchmarking (`vvp.bench`), scaling exponent, `cProfile`/`line_profiler`, cost model (boxing, temporaries, bandwidth, cache), hierarchy of fixes, `@njit`, `fastmath` tolerance, **JAX** (`jax.numpy`, `jit`, `vmap`, `grad`, float32 default / `jax_enable_x64`, immutable arrays `x.at[i].set`); parallelism (Amdahl, GIL, `prange` + race) in `11z` | optional performance extension of the project |
+| B12 | gmsh mesh → DOLFINx 0.10 library solve → `tripcolor` → known-solution check; weak form only short intuition, outdated-API trap; Firedrake optional in `12x` | relies on B08 verification and B09 matrices; no PDE theory prerequisite |
 
-Rule: never use a concept before its block (no NumPy before B05 except the one-cell teaser in B01 and the version check in `01_ukoly` task 7 (Navíc); no Matplotlib before B07 – DU3's plotting cells are due after B07; no pytest authoring before B10 – only running given tests; `@dataclass` not before B04). `match` is taught only in the supplement `04x` §1 (used by B04 Navíc/Výzva tasks 7 and 10), not in a core notebook.
+Rule: never use a concept before its block (no NumPy before B05 except the one-cell teaser in B01 and the version check in `01_ukoly` task 7 (Navíc); no Matplotlib before B07 – DU3's plotting cells are due after B07; `@dataclass` not before B04). `match` is taught only in the supplement `04x` §1 (used by B04 Navíc/Výzva tasks 7 and 10), not in a core notebook.
 
 ---
 
-## 8. Work packages for parallel implementation
+## 8. Work packages v2.2
 
-Each WP is self-contained given this file + its outlines. WP0 first (others import its docs only by name). All WPs: write masters in `_solutions/Week_XX/`, generate public copies, run both, run `ruff check`, delete the listed v1 files, update `README.md` block row only if WP0 has not already.
+Závazný rozsah je v `ZMENA_v2.2.md`; balíky jsou oddělené a navazují na necommitnutý stav v2.1.
 
-| WP | Scope | Creates | Reuses (v1) | Deletes |
-|---|---|---|---|---|
-| **WP0 Infra+docs** | §5.4 | `README.md`, `AGENTS.md` (≤ 3 KB), `.github/agents/tutor.agent.md`, `.vscode/settings.json`, `docs/{pravidla_AI, nastaveni_AI, ai_tahak, odevzdavani, tutor_prompt}.md` (rewrites), `tools/README.md` (one paragraph), `student_template/{README.md, AGENTS.md, .github/agents/tutor.agent.md, .vscode/settings.json}`, `projekt/zadani.md` §5–6 (harmonogram, defence), `Week_12/README.md`, `Week_13/README.md`, CI matrix | v1 docs, `06_copilot_free.md` | `student_template/AI_LOG.md` |
-| **WP1 B01–B02** | `outlines/block_01.md`, `block_02.md` | `Week_01/{01_git_ai_python, 01_ukoly}`, `Week_02/{02_jadro_pythonu, 02_ukoly, 02x_doplnek_cisla}` + masters | 01a/01b/01c/01_cviceni, 02a–02d/02_cviceni, `priklad_testu/`, `tests_01/` | all v1 notebooks in Week_01, Week_02 |
-| **WP2 B03–B04** | `block_03.md`, `block_04.md` | `Week_03/{03_iterace_vyjimky_overovani, 03_ukoly, 03x_doplnek_soubory}`, `Week_04/{04_funkce_a_tridy, 04_ukoly, 04x_doplnek_tridy_sympy}` + masters; DU1, DU2 header/text adaptations | 03a–03c/03_cviceni, 04a–04b/04_cviceni, 11a–11c (SymPy), DU1, DU2 | v1 notebooks in Week_03, Week_04 |
-| **WP3 B05–B06** | `block_05.md`, `block_06.md` | `Week_05/{05_numpy_pole, 05_ukoly, 05x_doplnek_dtype}`, `Week_06/{06_numpy_broadcasting_linalg, 06_ukoly, 06x_doplnek_linalg}` + masters; CP1 sample header; DU3 adaptations | 05a–05d/05_cviceni, 06a–06c/06_cviceni, DU3, CP1 | v1 notebooks in Week_05, Week_06 |
-| **WP4 B07–B08** | `block_07.md`, `block_08.md` | `Week_07/{07_grafy, 07_ukoly, 07x_doplnek_grafy}`, `Week_08/{08_scipy_integrace_ode_fit, 08_ukoly, 08x_doplnek_optimalizace}` + masters; CP2 sample header; DU4 adaptations | 07a–07c/07_cviceni, 08a–08d/08_cviceni, 11c §6, DU4, CP2, `data/kmity.csv` | v1 notebooks in Week_07, Week_08 |
-| **WP5 B09 + B11** | `block_09.md`, `block_11.md` | `Week_09/{09_ridke_matice_fft, 09_ukoly}`, `Week_11/{11_vykon_a_paralelismus, 11_ukoly, workload.py, c/, tests_11/}` + masters; DU5 adaptations (due W12) | 09a–09b/09_cviceni, 12a–12c, 12e, 13a–13b, 12_cviceni, 13_cviceni, DU5, `butterfly_noise.wav` | v1 notebooks in Week_09; **all** of Week_12 and Week_13 except files moved |
-| **WP6 B10 + project** | `block_10.md`, `project_weeks.md` | `Week_10/{10_testy_balicky_agent, 10_ukoly}` + masters; `projekt/*` text review | 10a–10d/10_cviceni, numkit, statistiky, messy, numkit_patch | v1 notebooks in Week_10 |
-| **WP7 Supplements** | §1 "Suppl." column + outlines' "Doplněk" sections | `02x…11y` supplements listed in §1 (except those WP1–WP5 create inline – see each outline's "Doplněk" section: WP7 creates **07x, 08x, 09x, 10x, 11x, 11y**; WP1 creates 02x, WP2 03x/04x, WP3 05x/06x) | 07b §7–9, 08c/08d, 11d + `Week_11/data`, 10b, 12d, 13c, 13d | – |
+| Balík | Rozsah |
+|---|---|
+| P0 | infra, dokumentace, projekt, studentská šablona, Week_13 README a tento dokument; přesný seznam v závazné změně |
+| P1 | Week_01–Week_04 a mastery, DU1–DU2 v noteboocích |
+| P2 | Week_05–Week_07 a mastery, DU3 v notebooku |
+| P3 | Week_08–Week_09 a mastery, DU4–DU5 v noteboocích, zjednodušení ODR/FFT |
+| P4 | Week_10–Week_11 a mastery, spolehlivý kód a agent, kontrolní buňky místo pytest sad |
+| P5 | Week_12 a mastery, zjednodušený postup MKP ve společném kontejneru |
 
-Integration checklist (after all WPs): `uv sync`; `uv run ruff check .`; `uv run pytest tests`; `uv run python tools/run_notebooks.py Week_* _solutions/Week_* --check-clean -j 4`; `strip_solutions.py --check` for every week; emoji audit (grep markdown for any emoji outside the §4.1 set); forbidden-API grep (`np.random.rand|np.random.seed|fftpack|csr_matrix|odeint|interp1d|np.trapz|polyfit|setup.py|Axes3D|cmap="jet"|get_cmap|todense|nopython=True`) outside 🪤/⚠️ boxes; no `Týden`/`přednáška`/`cvičení`-week-line leftovers; README block table matches folders; `testing_plan.md` executed.
+Každý obsahový balík zachová id buněk, řešení upraví v masterech, vygeneruje veřejné kopie,
+ověří obě verze i doplňky a odstraní své běhové `tmp/` složky. Kód běží v dodané replice Pythonu 3.12.

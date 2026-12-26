@@ -18,7 +18,7 @@ význam potvrdí vyučující. Sloupce typů C a D mají prázdná pole (článe
 ## `senzory.csv`
 
 Syntetická data, která vyrábí `generate_senzory.py` (seed 2027, deterministicky; spuštění:
-`uv run python Week_09/data/generate_senzory.py`). Tři senzory (`S1`, `S2`, `S3`) měří
+`python Week_09/data/generate_senzory.py`). Tři senzory (`S1`, `S2`, `S3`) měří
 po 5 minutách 10 dní od 2026-03-01 00:00; dlouhý formát, jeden řádek = jedno měření.
 
 | Sloupec | Význam |

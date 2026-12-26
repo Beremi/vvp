@@ -3,7 +3,7 @@
 You are a senior reviewer of **version 2** of the course "Vědecké výpočty v Pythonu" (VŠB-TUO, applied-math bachelors, LS 2026/27) in `/home/michal/repos/vvp` (branch `rework-LS2627`). v2 was built because the teacher found v1 "sloppy, too many emoticons, broken to go through with students consistently". Your job: make your blocks **polished, consistent and really teachable in one 180-min block**, and **correct**. Fix problems directly.
 
 ## Read first
-- `_rework/v2/curriculum_v2.md` (binding: §2 time plan, §3 AI policy — AI always allowed as explainer in exposition; modes only on tasks/DU/checkpoints; §4 emoji & formatting — strict; §5 master/public workflow; §7 dependency map).
+- `_rework/v2/curriculum_v2.md` (binding: §2 time plan, §3 AI policy — AI always allowed as explainer in exposition; modes only on tasks/DU/defences; §4 emoji & formatting — strict; §5 master/public workflow; §7 dependency map).
 - Your block outlines in `_rework/v2/outlines/` and the implementers' notes (if any) about deliberate deviations — accept deviations that are correct and improve teaching.
 - `_rework/06_copilot_free.md` (Copilot Free: Auto model, credits, agent backends) for 💬 demos and 🤝/🤖 tasks.
 - `tools/README.md`. Neighbouring blocks' main notebooks (headings, Shrnutí) to check prerequisites and references.

@@ -3,10 +3,10 @@
 
 Použití (z kořene repozitáře)::
 
-    uv run python tools/run_notebooks.py Week_03                 # všechny notebooky v týdnu
-    uv run python tools/run_notebooks.py Week_03/03a_*.ipynb     # vybrané notebooky
-    uv run python tools/run_notebooks.py _solutions/Week_03 --save-executed tmp/executed
-    uv run python tools/run_notebooks.py Week_* --check-clean -j 2
+    python tools/run_notebooks.py Week_03                 # všechny notebooky v týdnu
+    python tools/run_notebooks.py Week_03/03_ukoly.ipynb   # vybraný notebook
+    python tools/run_notebooks.py _solutions/Week_03 --save-executed tmp/executed
+    python tools/run_notebooks.py Week_* --check-clean -j 2
 
 Pravidla (konvence kurzu, §7.6):
 
@@ -18,11 +18,9 @@ Pravidla (konvence kurzu, §7.6):
 - ``needs-solution`` se v master verzi spouští normálně (ve veřejné verzi ho
   ``strip_solutions.py`` změní na ``skip-execution``).
 
-Engine je stejný jako u ``pytest --nbmake`` (nbclient). ``nbmake`` tagy
-``raises-exception`` i ``skip-execution`` respektuje také, ale nekontroluje, že
-buňka s ``raises-exception`` opravdu selže, a ``pytest`` při spuštění na
-adresáři sbírá i ``test_*.py`` (např. testy ke kostrám DU, které ve veřejné
-verzi selhávají). Proto kurz používá tento skript.
+Notebooky spouští knihovna ``nbclient``. Skript navíc ověřuje, že buňka
+s tagem ``raises-exception`` opravdu skončí výjimkou, a volitelně kontroluje
+čistotu uložených notebooků.
 
 Návratový kód: 0 = všechny notebooky prošly, 1 = některý selhal, 2 = chybné použití.
 """
@@ -40,7 +38,7 @@ from pathlib import Path
 TAG_SKIP = "skip-execution"
 TAG_RAISES = "raises-exception"
 EXPECTED_METADATA = {
-    "kernelspec": {"name": "python3", "display_name": "Python (vvp .venv)", "language": "python"},
+    "kernelspec": {"name": "python3", "display_name": "Python (vvp)", "language": "python"},
     "language_info": {"name": "python"},
 }
 # při procházení adresářů se tyto složky přeskakují (explicitně zadanou cestu lze spustit vždy)

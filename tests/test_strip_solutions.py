@@ -55,7 +55,7 @@ def _master_notebook() -> nbformat.NotebookNode:
             "display_name": "Python 3 (něco jiného)",
             "language": "python",
         },
-        "language_info": {"name": "python", "version": "3.14.7", "mimetype": "text/x-python"},
+        "language_info": {"name": "python", "version": "3.12.7", "mimetype": "text/x-python"},
         "widgets": {"state": {}},
     }
     md = nbformat.v4.new_markdown_cell("# 03 · Cvičení\n\nZadání úkolu.")
@@ -104,7 +104,7 @@ def master(tmp_path: Path) -> Path:
     (root / "data" / "mereni.csv").write_bytes(b"t,x\r\n0,1\r\n")
     (root / "data" / "signal.wav").write_bytes(bytes(range(256)))
     (root / "tmp" / "vystup.png").write_bytes(b"png")
-    (root / "__pycache__" / "x.cpython-314.pyc").write_bytes(b"\0")
+    (root / "__pycache__" / "x.cpython-312.pyc").write_bytes(b"\0")
     (root / "kontrolni_test_ukazka.md").write_text("# Ukázka\n", encoding="utf-8")
     return root
 
@@ -156,7 +156,7 @@ def test_notebook_is_stripped(master: Path, tmp_path: Path):
     assert nb.metadata == {
         "kernelspec": {
             "name": "python3",
-            "display_name": "Python (vvp .venv)",
+            "display_name": "Python (vvp)",
             "language": "python",
         },
         "language_info": {"name": "python"},

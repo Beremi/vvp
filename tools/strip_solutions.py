@@ -3,8 +3,8 @@
 
 Použití::
 
-    uv run python tools/strip_solutions.py _solutions/Week_03 --out Week_03
-    uv run python tools/strip_solutions.py _solutions/Week_03 --out Week_03 --check
+    python tools/strip_solutions.py _solutions/Week_03 --out Week_03
+    python tools/strip_solutions.py _solutions/Week_03 --out Week_03 --check
 
 Skript projde adresář s master verzemi rekurzivně a do ``--out`` zapíše
 veřejné verze se stejnými relativními cestami:
@@ -18,7 +18,7 @@ veřejné verze se stejnými relativními cestami:
     - smaže výstupy a ``execution_count``, z metadat buněk ponechá jen
       ``tags``, ``editable``, ``deletable``, ``jupyter``, ``slideshow``, ``vscode``,
     - metadata notebooku nastaví přesně podle konvence kurzu (kernel
-      ``python3`` / "Python (vvp .venv)", ``language_info = {"name": "python"}``),
+      ``python3`` / "Python (vvp)", ``language_info = {"name": "python"}``),
     - zapíše nbformat 4.5 s id buněk (existující id zachová, chybějící nebo
       neplatná doplní deterministicky).
 
@@ -71,7 +71,7 @@ TAG_SKIP_EXECUTION = "skip-execution"
 NOTEBOOK_METADATA = {
     "kernelspec": {
         "name": "python3",
-        "display_name": "Python (vvp .venv)",
+        "display_name": "Python (vvp)",
         "language": "python",
     },
     "language_info": {"name": "python"},

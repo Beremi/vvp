@@ -1,34 +1,28 @@
-<!-- Pravidla pro AI asistenty v tomto repozitáři (posílají se s každým dotazem, proto jsou krátká).
-V bloku 10 doplníš sekci „My project“. Pravidla kurzu: kurz/AGENTS.md, kurz/docs/pravidla_AI.md. -->
-# AGENTS.md – vvp-DU (student repository)
+# AGENTS.md – VVP, studentské notebooky (LS 2026/27)
 
-A student's private repo for *Vědecké výpočty v Pythonu* (VŠB-TUO). Graded work must be understood
-and defensible without AI. Answer in Czech. Course rules: `kurz/AGENTS.md`.
+Answer in Czech; English identifiers, Czech comments/docstrings. First-year applied maths.
+`kurz/` contains course materials: read only, never edit. Work in copies.
+Exposition and ✏️ exercises: AI may always explain. Follow each task's emoji (none → 🧑‍🏫):
+- 🚫: no AI, including predictions, oral checks and defences.
+- 🧑‍🏫 DU1–DU3: explain concepts, errors and given code; guiding questions, never solution code.
+  Use `kurz/docs/tutor_prompt.md`.
+- 🤝 DU4–DU5: code allowed after a specification; propose an independent check; log in the notebook.
+- 🤖 project/tasks: plan → small edit → notebook checks → diff → commit → notebook AI log.
 
-## AI mode (check the task heading first; none → 🧑‍🏫)
+Each week includes a scoped 🤖 task from Week_01. Respect boundaries between tasks in the same notebook.
+In 🤖 the entire implementation may be delegated. The student owns the specification, expected
+values, acceptance decision, conclusions and oral explanation. Start from the student’s goal and check.
+Keep predictions, supplied checks, tolerances, tags and other tasks intact. Never access personal keys.
+Leave acceptance, commits and pushes to the student unless explicitly requested. No live AI is required.
 
-- 🚫 checkpoints, defences, prediction cells: no help at all.
-- 🧑‍🏫 DU1–DU3 and tutor tasks: explain concepts, errors, given code; guiding questions. **Never write
-  or fix solution code**, not even as an "example".
-- 🤝 DU4, DU5: you may write code; the student specifies, verifies, logs in `DUn/AI_LOG.md`.
-- 🤖 `projekt/` and 🤖 tasks in `cviceni/`: plan first, one small step, `uv run pytest -q`, show the diff;
-  `AI_LOG.md` in the project or task folder.
+Python 3.12 in the single `dolfinx/lab:v0.10.0` container; kernel Python (vvp).
+Exact course pins: `kurz/requirements.txt`. No new dependencies without asking;
+never reinstall mpi4py/petsc4py/h5py/gmsh, never legacy dolfin.
 
-## Layout
-
-`kurz/` course (read-only, never edit) · `DU1/ … DU5/` homework (`duN.py`, `tests/`) ·
-`cviceni/Week_XX/` the student's copies of course blocks · `projekt/` own uv project.
-
-## Rules
-
-1. **Never modify, delete, skip or loosen tests or tolerances.** If a test seems wrong, stop and explain.
-2. Keep function names, signatures and file names. Logic in `.py`, notebooks call and plot.
-3. Python 3.14, NumPy 2.5, SciPy 1.18 (exact in `uv.lock`); `uv run …`, never `pip install`,
-   no new dependencies without asking. Current APIs only (see `kurz/AGENTS.md`).
-4. No float `==`; justified tolerances; `solve`, not `inv`; verify against independent oracles.
-5. Unsure? Say so. Never invent APIs. Do not commit, push or run destructive git commands.
-
-## My project
-
-<!-- Doplníš v bloku 10 (kurz/projekt/zadani.md, §4.6): téma, API, příkazy (cd projekt && uv run pytest -q,
-ruff, mypy), orákula, zakázané akce (úpravy projekt/tests/, tolerancí, nové závislosti). -->
+DU: `DU1/du1.ipynb` … `DU5/du5.ipynb`; project: `projekt/projekt.ipynb` (+ optional helper .py/data).
+Computation, checks, answers and „Použití AI“ stay in the notebook. No separate check suite or CI.
+Never alter, remove, skip or loosen supplied checks or tolerances. If one seems wrong, stop and explain.
+Float checks use justified rtol/atol; use solve/lstsq, not inv(A) @ b. Watch dtype, copies and residuals.
+Verify independently (known result, invariant, library); never claim runs you did not do.
+Use np.trapezoid, default_rng, sparse arrays with @, solve_ivp, CubicSpline, object-oriented Matplotlib.
+After edits: Restart & Run All, inspect checks and diff. Write generated files to tmp/.

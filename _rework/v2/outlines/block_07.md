@@ -1,24 +1,23 @@
-# Block 07 – Grafy a první párová práce s AI (+ Kontrolní test 2)
+# Block 07 – Grafy a první párová práce s AI
 
-**WP:** WP4. **Files:** `Week_07/07_grafy.ipynb` (main; master), `Week_07/07_ukoly.ipynb` (tasks; master), `Week_07/07x_doplnek_grafy.ipynb` (supplement, created by WP7), `Week_07/kontrolni_test_2_ukazka.md` (keep; `🚫`, 15 min). **Homework:** DU3 in progress (due W8). **Credits:** ≈ 8 (first 🤝 block).
+**WP:** WP4. **Files:** `Week_07/07_grafy.ipynb` (main; master), `Week_07/07_ukoly.ipynb` (tasks; master), `Week_07/07x_doplnek_grafy.ipynb` (supplement, created by WP7). **Homework:** DU3 in progress (due W8). **Credits:** ≈ 8 (first 🤝 block).
 
 ## Learning goals
 - Build figures with the OO API (`fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")`), label with units, choose scales; draw the **log-log convergence plot with reference slopes** and read the order.
 - Use layouts (`subplots` sharing, `subplot_mosaic`), `errorbar`, `hist(density=True)`, `fill_between`, `pcolormesh`/`imshow(origin, extent)`, `contour`, colormaps (sequential/diverging; no `jet`); `rc_context`, `savefig`, figures as functions.
 - Work with Copilot in 🤝 mode: specify a figure (Kontext · Úkol · Omezení · Ověření), generate, review with `docs/checklist_grafu.md`, compare a constrained vs unconstrained prompt, verify with `vvp.figcheck.check_figure`, write the one-line log; toggle completions on/off deliberately.
 
-## Time plan (checkpoint block)
+## Time plan (v2.1)
 | min | segment |
 |---|---|
-| 0–5 | Úvod. |
-| 5–20 | **Kontrolní test 2** (paper, 🚫, 15 min; B05–B06). |
-| 20–45 | §1 Anatomie grafu a konvergenční graf (+ ✏️ 1). |
-| 45–60 | §2 Rozložení a typy grafů (part 1). |
-| 60–70 | Přestávka. |
-| 70–85 | §2 (part 2: fields, colormaps) (+ ✏️ 2). |
-| 85–110 | §3 Graf s asistentem: zadej, zkontroluj, porovnej (💬 demo 1, 💬 demo 2, ✏️ 3). Shrnutí. |
-| 110–170 | Samostatné úlohy (3 DU defences). |
-| 170–180 | Závěr: two students' figures from task 5 on the projector with the checklist; DU3 due Sunday of W8. |
+| 0–5 | Úvod; připomenutí DU a ústních kontrol. |
+| 5–55 | §1 s ✏️ (≈ 30 min), §2.1–2.2 (≈ 18 min); 2 min rezerva pro diskusi. |
+| 55–65 | Přestávka. |
+| 65–110 | §2.3 s ✏️ (≈ 12 min), §3 se dvěma 💬 a ✏️ (≈ 25 min), Shrnutí (≈ 5 min); 3 min rezerva. |
+| 110–170 | Samostatné úlohy; ústní kontroly a nejvýš tři obhajoby DU po 5 min. |
+| 170–180 | Závěr, kontrola úloh a připomenutí termínů. |
+
+Main-notebook allocation: 95 min including the reserve; unused reserve goes to the tasks.
 
 ## Main notebook `07_grafy.ipynb` (≈ 80 min walkable; runtime < 30 s; ≈ 55 cells; figures saved to `tmp/`)
 
@@ -74,18 +73,18 @@ First cell: `import numpy as np; import matplotlib.pyplot as plt; from pathlib i
 "Co dál": DU3 due Sunday of W8 (its plots use `imshow(origin="lower", extent=…)` from today); next block releases DU4 (`curve_fit` on measured data + your convergence plot).
 
 ## Homework
-None released. Checkpoint 2: sample `kontrolni_test_2_ukazka.md` and banks unchanged (header `🚫`, 15 min).
+None released. Each student defends at least one DU orally (5 min, without AI); this is the fundamentals check.
 
 ## Doplněk `07x_doplnek_grafy.ipynb` (WP7; no master; runtime < 40 s; `%matplotlib widget` cell last, tagged `skip-execution`)
 07b §6 polar rose (negative r note), §7 3-D (`plot_surface` with correct `Z = f(X, Y)`, `rcount`, `view_init`, parametric curve), §8 `FuncAnimation` travelling wave via `to_jshtml()`, §9 interactive; 07b §1 inset axes and `twinx`; `boxplot`, `step`, `bar(yerr=)`; `plt.style.use` inside `rc_context`; `BoundaryNorm`, `LogNorm`.
 
 ## v1 → v2 mapping and deletions
-07a → §1; 07b §1–5 → §2 (insets/twinx/polar/3-D/animation → `07x`); 07c → §3. Lab: 0 → checkpoint; 1.1 → ✏️ 1; 2.1 → 1; 2.2 → 2; 2.3 → 9; 2.4 → ✏️ 2; 2.5 → 3; 2.6 → dropped (in `07x`); 2.7 → dropped; 2.8 → 8; 3.1 → 4; 3.2 → 6; 4.1 → 5; 4.2 → 7; 5.1 → 10; 5.2 → 11. Delete `07a…07c`, `07_cviceni` (+ master).
+07a → §1; 07b §1–5 → §2 (insets/twinx/polar/3-D/animation → `07x`); 07c → §3. Lab: 0 → oral-check practice; 1.1 → ✏️ 1; 2.1 → 1; 2.2 → 2; 2.3 → 9; 2.4 → ✏️ 2; 2.5 → 3; 2.6 → dropped (in `07x`); 2.7 → dropped; 2.8 → 8; 3.1 → 4; 3.2 → 6; 4.1 → 5; 4.2 → 7; 5.1 → 10; 5.2 → 11. Delete `07a…07c`, `07_cviceni` (+ master).
 
 ## Copilot credit estimate
 Teacher: 2 generation turns ≈ 4–6. Students: task 4 ≈ 3–4, task 2/3 optional generation ≈ 2, explanations ≈ 1 → ≈ 8 (≤ 15).
 
 ## Stav po implementaci (review v2, listopad 2026)
 
-- `subplot_mosaic`, direction fields (`quiver`/`streamplot`) and the 🔮 „log axis and negative data“ moved to `07x` §1–§3; the main notebook keeps one sentence with a reference. Main ≈ 80 min.
+- `subplot_mosaic`, direction fields (`quiver`/`streamplot`) and the 🔮 „log axis and negative data“ moved to `07x` §1–§3; the main notebook keeps one sentence with a reference. The v2.1 master teacher note allocates ≈ 90 min + 5 min reserve.
 - Task header states the budget (≈ 6 Ask turns ≈ 15 credits).

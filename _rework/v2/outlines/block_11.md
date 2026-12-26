@@ -1,5 +1,7 @@
 # Block 11 – Výkon a paralelismus: měření, model nákladů, Numba
 
+> **v2.1:** Tato osnova je podkladem pro §1–§4 hlavního notebooku: původní §1 se nově dělí na měření (§1) a profilování (§2), původní §2 odpovídá §3 a původní §3 odpovídá §4. Hlavní notebook je `11_vykon_numba_jax.ipynb` (§5 JAX: jit, x64, vmap, .at[]; §6 grad, Newton, úskalí jit, Numba vs JAX); paralelismus (dříve §4) je v `11z_doplnek_paralelismus.ipynb`; úlohy jsou přečíslované 1–12 (3 = grad, 4 = vmap/grad, 10–11 = 11z, 12 = 11x). Zdrojem obsahu pro §5–§6 a úlohy jsou mastery v `_solutions/Week_11/`.
+
 **WP:** WP5. **Files:** `Week_11/11_vykon_a_paralelismus.ipynb` (main; master), `Week_11/11_ukoly.ipynb` (tasks; master), `Week_11/workload.py` (moved from Week_12), `Week_11/c/{mat_vec.c, mat_vec.h, pruchod_grafem.c, pruchod_grafem.h, pruchod_grafem_cdef.h}` and `Week_11/tests_11/test_matvec.py` (moved from Week_13; used by `11x`), supplements `Week_11/11x_doplnek_cython_nativni.ipynb` and `Week_11/11y_doplnek_mpi.ipynb` (WP7). **Homework:** project M1 due Sunday W11; DU5 due Sunday W12. **Credits:** ≈ 15 (second agent week).
 
 Compression: v1 W12 (6 notebooks) + W13 (6 notebooks) → one main notebook. Kept in the main flow: honest measurement, scaling, profiling, cost model, hierarchy of fixes, `@njit` + verification, Amdahl + GIL in 2026 + `prange` with a race. Everything else → supplements.

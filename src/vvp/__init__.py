@@ -1,6 +1,7 @@
 """Pomocné nástroje kurzu Vědecké výpočty v Pythonu (LS 2026/27).
 
-Balík se do prostředí kurzu instaluje v editovatelném režimu příkazem ``uv sync``.
+Balík se do Pythonu společného kontejneru instaluje příkazem
+``python -m pip install -r requirements.txt -e .``.
 Moduly se importují samostatně, např.::
 
     from vvp.verify import observed_order, assert_order, assert_close

@@ -1,6 +1,6 @@
-# Block 05 – NumPy I: pole v paměti, indexování, view/copy (+ Kontrolní test 1)
+# Block 05 – NumPy I: pole v paměti, indexování, view/copy
 
-**WP:** WP3. **Files:** `Week_05/05_numpy_pole.ipynb` (main; master), `Week_05/05_ukoly.ipynb` (tasks; master), `Week_05/05x_doplnek_dtype.ipynb` (supplement), `Week_05/kontrolni_test_1_ukazka.md` (keep; header `🚫`, 15 min, 8 items). **Homework:** DU1 due Sunday; DU2 in progress. **Credits:** ≈ 3.
+**WP:** WP3. **Files:** `Week_05/05_numpy_pole.ipynb` (main; master), `Week_05/05_ukoly.ipynb` (tasks; master), `Week_05/05x_doplnek_dtype.ipynb` (supplement). **Homework:** DU1 due Sunday; DU2 in progress. **Credits:** ≈ 3.
 
 ## Learning goals
 - Describe an `ndarray` as buffer + shape + strides + dtype; compute `nbytes` before allocating; explain why `a.T` is free.
@@ -9,18 +9,17 @@
 - Index and slice, use fancy indexing and boolean masks (`& | ~`, precedence), `np.where`, assignment through masks, the chained-indexing pitfall.
 - Predict view vs copy (`base`, `shares_memory`), in-place vs rebinding, side effects through function arguments.
 
-## Time plan (checkpoint block)
+## Time plan (v2.1)
 | min | segment |
 |---|---|
-| 0–5 | Úvod. |
-| 5–20 | **Kontrolní test 1** (paper, 🚫, 15 min, 8 items; B02–B04). |
-| 20–45 | §1 Anatomie pole a dtype (+ ✏️ 1). |
-| 45–60 | §2 Vytváření polí a náhodná čísla. |
-| 60–70 | Přestávka. |
-| 70–90 | §3 Indexování a masky (+ ✏️ 2, 💬 demo). |
-| 90–110 | §4 Pohled, nebo kopie? (+ ✏️ 3 the signature table). Shrnutí. |
-| 110–170 | Samostatné úlohy (DU defences: 3 students × 5 min start today). |
-| 170–180 | Závěr (task 4 results on the projector; DU1 due Sunday). |
+| 0–5 | Úvod; připomenutí DU a ústních kontrol. |
+| 5–55 | §1 včetně ✏️ a 💬 (≈ 35 min), §2 (≈ 15 min). |
+| 55–65 | Přestávka. |
+| 65–110 | §3 s ✏️ (≈ 20 min), §4 s ✏️ a Shrnutí (≈ 22 min); 3 min rezerva pro tabulku pohledů a kopií. |
+| 110–170 | Samostatné úlohy; ústní kontroly a nejvýš tři obhajoby DU po 5 min. |
+| 170–180 | Závěr, kontrola úloh a připomenutí termínů. |
+
+Main-notebook allocation: 95 min including the reserve; unused reserve goes to the tasks.
 
 ## Main notebook `05_numpy_pole.ipynb` (≈ 80 min walkable; runtime < 5 s; ≈ 55 cells; ≤ 6 🔮)
 
@@ -57,7 +56,7 @@ First cell: `import math; import numpy as np; rng = np.random.default_rng(42)`.
 ### Shrnutí
 8 bullets. Last line: `Doplněk (nepovinné): 05x_doplnek_dtype.ipynb – strukturované dtype, datum a čas, 'S' vs 'U', astype vs view.`
 
-## Task notebook `05_ukoly.ipynb` (core ≈ 45 min – checkpoint block)
+## Task notebook `05_ukoly.ipynb` (core ≈ 45 min)
 
 | # | Mode | Task | Statement | Diff. | min | Self-check | Notes |
 |---|---|---|---|---|---|---|---|
@@ -75,21 +74,21 @@ First cell: `import math; import numpy as np; rng = np.random.default_rng(42)`.
 | **Výzva** | | | | | | | |
 | 11 | 🚫 | Sítová matice | Index matrix `np.arange(n*n).reshape(n, n)`; left/right neighbour index arrays for interior horizontal edges by slicing (prep for DU5). | medium | home | `assert_array_equal` for n=3 | v1 7 |
 
-"Co dál": DU1 due Sunday; DU2 in progress; next block broadcasting + linear algebra releases DU3; CP2 in B07 covers B05–B06.
+"Co dál": DU1 due Sunday; DU2 in progress; next block broadcasting + linear algebra releases DU3; DU3 and oral checks revisit B05–B06 fundamentals.
 
 ## Homework
-None released. Checkpoint 1: sample `kontrolni_test_1_ukazka.md` (reuse, already contains the cancellation item from the audit); banks `_solutions/kontrolni_testy/test1_{A,B,C}.md` unchanged (8 items; time 15 min – the items are short).
+None released. Each student defends at least one DU orally (5 min, without AI); this is the fundamentals check.
 
 ## Doplněk `05x_doplnek_dtype.ipynb` (WP3; no master)
 05a §7–§8: structured dtypes (`'U3'` truncation), `.view(np.int64)` bit reinterpretation vs `astype`, `'S'` vs `'U'` (⚠️ **Verze.** `np.string_` removed), `datetime64/timedelta64`; 05c §7: `np.isin`, `np.unique(return_counts=True)`, `np.searchsorted` (⚠️ **Verze.** `np.in1d` removed).
 
 ## v1 → v2 mapping and deletions
-05a §1–6 → §1; §7–8 → `05x`; 05b → §2; 05c §1–6 → §3; §7 → `05x`; 05d → §4. Lab: 0 → checkpoint; 1.1 → ✏️ 1; 1.2 → 1; 2.1 → 2; 2.2 → 10; 2.3 → 7; 3.1 → 3; 3.2 → ✏️ 2; 3.3 → 8; 4.1 → ✏️ 3; 4.2–4.3 → 4; 4.4 → 5; 4.5 → 9; 5.1 → 6; 6.1 → 💬 demo; 7 → 11. Delete `05a…05d`, `05_cviceni` (+ master).
+05a §1–6 → §1; §7–8 → `05x`; 05b → §2; 05c §1–6 → §3; §7 → `05x`; 05d → §4. Lab: 0 → oral-check practice; 1.1 → ✏️ 1; 1.2 → 1; 2.1 → 2; 2.2 → 10; 2.3 → 7; 3.1 → 3; 3.2 → ✏️ 2; 3.3 → 8; 4.1 → ✏️ 3; 4.2–4.3 → 4; 4.4 → 5; 4.5 → 9; 5.1 → 6; 6.1 → 💬 demo; 7 → 11. Delete `05a…05d`, `05_cviceni` (+ master).
 
 ## Copilot credit estimate
 Teacher: 1 turn ≈ 1–3. Students: task 5 ≈ 1, explanations ≈ 2 → ≈ 3.
 
 ## Stav po implementaci (review v2, listopad 2026)
 
-- 💬 demo (NEP 50) moved to the **end of §1**. Implemented time plan: KT1 5–20, §1 (+ 💬) 20–53, §2 53–60, break 60–70, §3 70–88, §4 + Shrnutí 88–110.
+- 💬 demo (NEP 50) moved to the **end of §1**. The v2.1 time plan is above; the master teacher note allocates ≈ 92 min + 3 min reserve.
 - Task core 44 min.

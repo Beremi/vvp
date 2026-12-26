@@ -1,0 +1,31 @@
+# Kurzové balíky pro Python 3.12 v dolfinx/lab:v0.10.0.
+# MPI/PETSc a gmsh poskytuje obraz. Chybějící h5py řeší .devcontainer/install.sh.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.1.1
+sympy==1.14.0
+numba==0.68.1
+jax==0.12.0.1
+numexpr==2.14.2
+networkx==3.7
+cython==3.3.1
+cffi==2.1.1
+line_profiler==5.1.0
+threadpoolctl==3.8.0
+setuptools==84.2.1
+meson==1.12.1
+ninja==1.13.2
+ipykernel==7.4.0
+ipywidgets==8.1.9
+ipympl==0.10.0
+nbclient==0.11.0
+nbformat==5.11.1
+nbconvert==7.17.2
+ruff==0.17.4
+
+# Pouze pro autory materiálů: testy src/vvp a tools/, lokální hooky.
+pytest==9.2.0
+pytest-timeout==2.4.0
+pre-commit==4.7.0
+nbstripout==0.9.1

@@ -5,14 +5,18 @@ Za odevzdaný kód odpovídáš ty ([pravidla AI](pravidla_AI.md), §7).
 
 **Postup.** (1) `git diff --stat` a `git diff`: co všechno se změnilo. (2) Přečti každý řádek a u
 nejasného si nech vysvětlit *proč*, ne *co*. (3) Před spuštěním si **odhadni** výsledek na malém
-vstupu, pak spusť. (4) Napiš aspoň jeden vlastní test s nezávislým orákulem
+vstupu, pak spusť. (4) Napiš aspoň jednu vlastní kontrolu s nezávislým orákulem
 ([ověřovací checklist](overovaci_checklist.md)). (5) Rozhodni: převzít / upravit / odmítnout,
 a zapiš to do AI logu.
 
+**Předání bez chatu.** Dokáže někdo druhý jen z notebooku najít vstup, změněnou funkci, důkaz správnosti a omezení závěru? Před spuštěním prohlédni i příkazy. Nepovoluj přístup ke klíčům, k originálu kurzu ani nevyžádanou instalaci.
+
 ## 1. Rozsah změny
 
+- [ ] Prošel/prošla jsem `git status --short`, nové soubory a po `git add` také `git diff --cached`.
+
 - [ ] Mění se jen to, co bylo v zadání? Žádné přejmenování, „úklid“ ani nové soubory navíc.
-- [ ] Nejsou změněné testy, tolerance, `pyproject.toml`, `uv.lock` nebo `.github/`, aniž bys o to žádal/a?
+- [ ] Zůstaly dodané kontroly, tagy, tolerance a zadání beze změny? Co se změnilo v prostředí?
 - [ ] Nepřibyla nová závislost? (A pokud ano, existuje opravdu na PyPI a je potřeba?)
 
 ## 2. Kontrakt funkce
@@ -47,7 +51,7 @@ a zapiš to do AI logu.
 - [ ] Polynom vysokého stupně přes Vandermondovu matici (špatná podmíněnost); interpolace vs. fitování.
 - [ ] Je uveden očekávaný řád konvergence a je ověřený?
 
-## 6. Aktuálnost API (Python 3.14, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, pandas 3.1)
+## 6. Aktuálnost API (Python 3.12, NumPy 2.5, SciPy 1.18, Matplotlib 3.11, pandas 3.1)
 
 - [ ] Žádné `np.trapz`, `np.in1d`, `np.row_stack`, `np.float_`, `np.NaN`, `np.Inf`, `np.random.seed`/`rand`.
 - [ ] Žádné `scipy.fftpack`, `csr_matrix` (→ `csr_array` a `@`), `odeint`, `interp1d`, `simps`, `cumtrapz`.
@@ -61,14 +65,12 @@ a zapiš to do AI logu.
 - [ ] Zachytává se konkrétní výjimka a jen tam, kde se s ní dá něco rozumného udělat.
 - [ ] Hlášky jsou česky a říkají, co je špatně a jaká hodnota byla čekána.
 
-## 8. Testy, které nic netestují
+## 8. Kontroly v notebooku
 
-- [ ] Má každý test `assert`? Netestuje jen tvar a typ?
-- [ ] Nejsou očekávané hodnoty opsané z výstupu testovaného kódu? (Orákulum musí být nezávislé.)
-- [ ] `pytest.raises(Exception)` je příliš obecné; čekej konkrétní typ a `match=`.
-- [ ] Žádné `skip`, `xfail`, zakomentované asserty, povolené tolerance.
-- [ ] Testy nezávisí na pořadí ani na sdíleném globálním stavu.
-- [ ] **Mutační zkouška:** úmyslně pokaz implementaci (`h/3` → `h/2`, `<` → `<=`). Selže aspoň jeden test?
+- [ ] Ověřuje kontrola i hodnotu, ne jen tvar a typ?
+- [ ] Je očekávaný výsledek nezávislý na výstupu ověřovaného kódu?
+- [ ] Jsou tolerance zdůvodněné a dodané kontroly beze změny?
+- [ ] Proběhnou buňky i po restartu jádra, ve správném pořadí?
 
 ## 9. Výkon
 
@@ -80,12 +82,12 @@ a zapiš to do AI logu.
 
 - [ ] Je řešení tak jednoduché, jak to jde? Žádné třídy, abstrakce a konfigurace navíc.
 - [ ] Pojmenování odpovídá významu; žádná magická čísla bez komentáře.
-- [ ] Logika je v modulu `.py`, notebook jen volá, kreslí a vysvětluje.
+- [ ] Notebook střídá stručný výklad, výpočet a ověření; delší pomocná funkce může být v `.py`.
 - [ ] Notebook projde **Restart & Run All**.
 
 ## 11. Hranice Python ↔ nativní kód (doplněk `11x_doplnek_cython_nativni.ipynb`: ctypes, cffi, Cython)
 
-Nech agenta napsat „lepidlo“ (glue code), ale **hranici zkontroluj sám/sama**:
+Při převzetí rozhraní zkontroluj, jak si Python a nativní kód předávají data.
 
 - [ ] **dtype a velikost prvku** sedí s typem v C: `double` ↔ `float64`, `float` ↔ `float32`,
   `int32_t` ↔ `int32`, `size_t` ↔ `c_size_t` (ne `c_int`, ne `long` naslepo). Nikde tichý převod.
@@ -98,5 +100,5 @@ Nech agenta napsat „lepidlo“ (glue code), ale **hranici zkontroluj sám/sama
 - [ ] **Chybové stavy:** návratové kódy z C se převádějí na výjimky v Pythonu, nikdy se neignorují.
 - [ ] **GIL a vlákna:** dlouhé volání může GIL uvolnit (Cython `with nogil`; `ctypes` ho uvolňuje sám),
   jen když nesahá na objekty Pythonu; funkce v C musí být bezpečná pro vlákna, pokud ji voláš z více vláken.
-- [ ] **Test hranice:** špatný dtype, nesouvislé pole, prázdné pole, nesouhlasné tvary → buď správný
+- [ ] **Kontrola hranice:** špatný dtype, nesouvislé pole, prázdné pole, nesouhlasné tvary → buď správný
   výsledek, nebo výjimka. Nikdy tichý nesmysl.
