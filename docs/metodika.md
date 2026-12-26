@@ -27,9 +27,15 @@ Tato volba obstojí i se silnějším agentem. Pokud správně vyřeší všechn
 
 Délky jsou vodítko při výběru ukázky. Zvlášť u MKP zkoušejte účinek parametrů, vstupy, výstupy a meze modelu. Odvození řešiče ani vnitřnosti knihovny sem nepatří.
 
+## Přechod od výkladu k práci
+
+Notebook otevřete k vysvětlení pojmu a ukázce. Při přechodu na úlohy ukažte vedle sebe `README.md`, upravovaný skript a terminál ve stejné složce. Student před spuštěním pojmenuje vstup, očekávaný výsledek a chybu, kterou by tímto vstupem odhalil. Nechte ho jednou změnit argument příkazu bez editace zdrojového kódu.
+
+V první dílně nechte dvojici ukázat rozdíl mezi výsledkem `python distance.py 36 5` a tím, co dokládá `python check.py`. U hotové práce má druhý člověk umět zopakovat běh podle `zapis.md` bez chatu a bez uložených výstupů.
+
 ## Režie cvičení
 
-- **01** · 0–5 otázka „Kolik metrů ujede za pět sekund?“, 5–20 editor a jádro, 20–55 Git včetně větve a konfliktu, 55–65 pauza, 65–80 pravidla a připojení, 80–110 Python a kontrola, 110–170 jádro úloh s dílnou, 170–180 ukázka přijaté změny z historie. Další ukázky v §3 jsou zásoba pro rychlejší skupinu. Pokud se přihlášení do pěti minut nepodaří, otevřete připravenou variantu.
+- **01** · 0–5 otázka „Kolik metrů ujede za pět sekund?“, 5–20 editor a terminál, 20–55 Git včetně větve a konfliktu, 55–65 pauza, 65–80 pravidla a připojení, 80–110 Python a kontrola, 110–170 úlohy s dílnou, 170–180 ukázka přijaté změny z historie. Další ukázky v §3 jsou zásoba pro rychlejší skupinu. Pokud se přihlášení do pěti minut nepodaří, otevřete připravenou variantu.
 - **02–06** · Během výkladu nahlas projděte jeden malý vstup. V hodině na úlohy využijte označenou úlohu 🤖 místo dosavadní implementace téže funkce. Nechte studenty na papíře připravit různé hraniční případy a až po úpravě je vzájemně vyměnit. Prvních pět minut patří vlastnímu úsudku.
 - **07–09** · U grafu, události a řídké matice předejte jen požadovaný výsledek a meze. Student sám vybere druhou kontrolu. U grafu ukažte zkreslení, které automatická kontrola nepozná. U DU4 dejte vybrat jinou délku kyvadla, u DU5 jinou polohu impulzu.
 - **10–12** · V 10 projděte cizí diff po částech, rozlište chybu metody a chybu implementace. V 11 požadujte stejné vstupy a přesnost před měřením. V 12 se ptejte, co lze slíbit zadavateli po zjemnění sítě. Nepovinná rozšíření nabídněte až po kontrole základního výsledku.

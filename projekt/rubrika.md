@@ -1,6 +1,6 @@
 # Projekt: rubrika (50 bodů)
 
-Hodnotí se [projekt.ipynb](projekt.ipynb), poslední commit pushnutý před termínem a ústní obhajoba.
+Hodnotí se [projekt](zadani.md), poslední commit pushnutý před termínem a ústní obhajoba.
 Hodnocení provádí vyučující bez AI. Rozsah odpovídá přibližně 10 hodinám práce.
 
 | Kritérium | Body | Co se hodnotí |
@@ -8,7 +8,7 @@ Hodnocení provádí vyučující bez AI. Rozsah odpovídá přibližně 10 hodi
 | **Zadání a model** | **10** | srozumitelná otázka zadavatele (3), vstupy a jednotky (3), předpoklady a meze modelu (4) |
 | **Ověření výsledků** | **15** | nezávislé očekávání, zdůvodněná tolerance a rozlišující případ (6), správné srovnání s knihovnou (4), vyhodnocení přesnosti a dvou rozhodnutí, u jednoho předpověď před výpočtem (5) |
 | **Odpověď zadavateli a vizualizace** | **10** | odpověď s číslem, jednotkou a doporučením (5), čitelné grafy a tabulky s popisky a závěrem (5) |
-| **Přehlednost a reprodukovatelnost notebooku** | **5** | Restart & Run All v prostředí kurzu a relativní cesty (2), přehledné buňky a vysvětlení (2), úplný záznam Použití AI (1) |
+| **Přehlednost a reprodukovatelnost výpočtu** | **5** | `python check.py` a `python main.py` v prostředí kurzu a relativní cesty (2), přehledné funkce a vysvětlení (2), úplný záznam Použití AI (1) |
 | **Ústní obhajoba (bez AI)** | **10** | vysvětlení vybraného kódu a numerických voleb (4), malá úprava (3), předpověď a interpretace účinku (2), zdůvodnění přijetí či odmítnutí návrhu, i vlastního (1) |
 
 U každé položky získáš plné body za správný, doložený a srozumitelný výsledek.

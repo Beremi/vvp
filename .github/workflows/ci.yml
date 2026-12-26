@@ -1,4 +1,4 @@
-# Pouze CI materiálů kurzu. Studentské DU a projekt se kontrolují v notebooku.
+# Pouze CI materiálů kurzu. Studenti spouštějí výpočet a kontroly v terminálu.
 name: ci
 
 on:
@@ -79,7 +79,7 @@ jobs:
           assert dolfinx.__version__.startswith("0.10."), dolfinx.__version__
           print(sys.executable, dolfinx.__version__, gmsh.__version__)
           PYTHON
-      - name: Spustit všechny notebooky bloku včetně DU
+      - name: Spustit výklad a doplňky bloku
         run: |
           python3 tools/run_notebooks.py "Week_${{ matrix.week }}" \
             --check-clean --max-seconds 600 -j 2
@@ -110,9 +110,9 @@ jobs:
           python3 -m ipykernel install --user --name python3 --display-name "Python (vvp)"
       - name: Spustit hlavní notebooky a doplňky všech bloků a převést do HTML
         run: |
-          shopt -s nullglob extglob
+          shopt -s nullglob
           nbs=()
-          for nb in Week_*/[0-9][0-9]_!(ukoly).ipynb Week_*/[0-9][0-9][a-z]_doplnek_*.ipynb; do
+          for nb in Week_*/*.ipynb; do
             nbs+=("$nb")
           done
           python3 tools/run_notebooks.py "${nbs[@]}" --save-executed tmp/executed -j 2
@@ -122,6 +122,9 @@ jobs:
             week="$(basename "$(dirname "$nb")")"
             python3 -m nbconvert --to html --output-dir "tmp/site/$week" "$nb"
             html="$week/$(basename "${nb%.ipynb}").html"
+            # Zadání a skripty jsou v repozitáři ve stejné verzi jako výklad.
+            assignment="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/$week/README.md"
+            sed -i "s|href=\"README.md\"|href=\"$assignment\"|g" "tmp/site/$html"
             echo "<li><a href=\"$html\">$html</a></li>" >> tmp/site/index.html
           done
           echo '</ul>' >> tmp/site/index.html

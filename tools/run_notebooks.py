@@ -4,7 +4,7 @@
 Použití (z kořene repozitáře)::
 
     python tools/run_notebooks.py Week_03                 # všechny notebooky v týdnu
-    python tools/run_notebooks.py Week_03/03_ukoly.ipynb   # vybraný notebook
+    python tools/run_notebooks.py Week_03/03_iterace_vyjimky_overovani.ipynb   # vybraný notebook
     python tools/run_notebooks.py _solutions/Week_03 --save-executed tmp/executed
     python tools/run_notebooks.py Week_* --check-clean -j 2
 

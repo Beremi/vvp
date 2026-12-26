@@ -23,4 +23,4 @@ if command -v npm >/dev/null 2>&1; then
     npm install -g @github/copilot >/dev/null 2>&1 \
         || echo "Copilot CLI se nepodařilo nainstalovat; můžeš použít Copilot Chat." >&2
 fi
-echo "Hotovo. V notebooku vyber jádro Python (vvp)."
+echo "Hotovo. Pro výklad vyber jádro Python (vvp). Skripty spouštěj v terminálu podle Week_01/README.md."

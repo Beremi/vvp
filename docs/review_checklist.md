@@ -9,14 +9,14 @@ vstupu, pak spusť. (4) Napiš aspoň jednu vlastní kontrolu s nezávislým or�
 ([ověřovací checklist](overovaci_checklist.md)). (5) Rozhodni: převzít / upravit / odmítnout,
 a zapiš to do AI logu.
 
-**Předání bez chatu.** Dokáže někdo druhý jen z notebooku najít vstup, změněnou funkci, důkaz správnosti a omezení závěru? Před spuštěním prohlédni i příkazy. Nepovoluj přístup ke klíčům, k originálu kurzu ani nevyžádanou instalaci.
+**Předání bez chatu.** Dokáže někdo druhý ze skriptů a zápisu najít vstup, změněnou funkci, důkaz správnosti a omezení závěru? Před spuštěním prohlédni i příkazy. Nepovoluj přístup ke klíčům, k originálu kurzu ani nevyžádanou instalaci.
 
 ## 1. Rozsah změny
 
 - [ ] Prošel/prošla jsem `git status --short`, nové soubory a po `git add` také `git diff --cached`.
 
 - [ ] Mění se jen to, co bylo v zadání? Žádné přejmenování, „úklid“ ani nové soubory navíc.
-- [ ] Zůstaly dodané kontroly, tagy, tolerance a zadání beze změny? Co se změnilo v prostředí?
+- [ ] Zůstaly dodané kontroly, tolerance a zadání beze změny? Co se změnilo v prostředí?
 - [ ] Nepřibyla nová závislost? (A pokud ano, existuje opravdu na PyPI a je potřeba?)
 
 ## 2. Kontrakt funkce
@@ -65,12 +65,12 @@ a zapiš to do AI logu.
 - [ ] Zachytává se konkrétní výjimka a jen tam, kde se s ní dá něco rozumného udělat.
 - [ ] Hlášky jsou česky a říkají, co je špatně a jaká hodnota byla čekána.
 
-## 8. Kontroly v notebooku
+## 8. Kontroly v terminálu
 
 - [ ] Ověřuje kontrola i hodnotu, ne jen tvar a typ?
 - [ ] Je očekávaný výsledek nezávislý na výstupu ověřovaného kódu?
 - [ ] Jsou tolerance zdůvodněné a dodané kontroly beze změny?
-- [ ] Proběhnou buňky i po restartu jádra, ve správném pořadí?
+- [ ] Projdou kontroly v samostatném procesu bez předchozích výsledků v `tmp/`?
 
 ## 9. Výkon
 
@@ -82,8 +82,8 @@ a zapiš to do AI logu.
 
 - [ ] Je řešení tak jednoduché, jak to jde? Žádné třídy, abstrakce a konfigurace navíc.
 - [ ] Pojmenování odpovídá významu; žádná magická čísla bez komentáře.
-- [ ] Notebook střídá stručný výklad, výpočet a ověření; delší pomocná funkce může být v `.py`.
-- [ ] Notebook projde **Restart & Run All**.
+- [ ] Příkazy, vstupy a závěry jsou v `zapis.md`. Z kódu jsou patrné kroky výpočtu.
+- [ ] Sám/sama jsem znovu spustil/a výpočet a kontroly v terminálu.
 
 ## 11. Hranice Python ↔ nativní kód (doplněk `11x_doplnek_cython_nativni.ipynb`: ctypes, cffi, Cython)
 

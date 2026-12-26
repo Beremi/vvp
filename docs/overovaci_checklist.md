@@ -11,7 +11,7 @@ Nástroje z kurzu: `from vvp.verify import observed_order, convergence_table, as
 
 1. Před kódem napiš očekávání a jeho zdroj. U numeriky navíc uveď, jak velký rozdíl je ještě přijatelný a proč.
 2. Vyber věrohodnou chybnou variantu. Doba jízdy 1 s skryje vynechaný čas, matice 3 × 3 může skrýt prohozené osy.
-3. Zvol případ, kde se návrhy rozcházejí. Spusť stejnou zkoušku na obou, případně v samostatné pokusné buňce. Zachovej dodané kontroly a tolerance.
+3. Zvol případ, kde se návrhy rozcházejí. Spusť stejnou zkoušku na obou, případně ve vlastním pokusném skriptu. Zachovej dodané kontroly a tolerance.
 4. Rozhodni, co se skutečně ověřilo. Shoda s knihovnou na stejné mřížce může potvrdit správný zápis metody a zároveň ponechat velkou chybu aproximace.
 
 V [bloku 03](../Week_03/03_iterace_vyjimky_overovani.ipynb) zkusíš záměrně vadnou variantu, v [bloku 10](../Week_10/10_testy_balicky_agent.ipynb) oddělíš chybu metody od chyby kódu.
@@ -30,7 +30,7 @@ V [bloku 03](../Week_03/03_iterace_vyjimky_overovani.ipynb) zkusíš záměrně 
 - [ ] Vykresli chybu v log-log grafu s referenčními přímkami `C·h^p` (→ 07 §1).
 - [ ] Nižší řád než očekávaný = chyba v kódu, nehladká úloha, nebo už vládne zaokrouhlovací chyba
   (příliš malé h). Zjisti, která možnost to je.
-- [ ] V notebooku: `assert_order(h, err, expected=4, tol=0.25)`. Případně spočítej lokální řád přímo: `np.log(err[:-1] / err[1:]) / np.log(h[:-1] / h[1:])`.
+- [ ] Ve skriptu použij `assert_order(h, err, expected=4, tol=0.25)`. Případně spočítej lokální řád přímo: `np.log(err[:-1] / err[1:]) / np.log(h[:-1] / h[1:])`.
 
 ## 3. Invarianty a zákony zachování
 
@@ -91,5 +91,5 @@ V [bloku 03](../Week_03/03_iterace_vyjimky_overovani.ipynb) zkusíš záměrně 
 ## 10. Reprodukovatelnost
 
 - [ ] Náhodná čísla: `rng = np.random.default_rng(42)`; výsledek se při opakování nemění.
-- [ ] Notebook projde **Restart & Run All** v jádru Python (vvp), včetně kontrolních buněk.
+- [ ] Výpočet a kontroly projdou po spuštění příkazů z pracovní složky v nových procesech.
 - [ ] Výsledky, které zmiňuješ v textu, vznikly v posledním běhu, ne v nějakém dřívějším.

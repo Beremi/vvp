@@ -11,7 +11,7 @@ ale za tebe nezkontroluje.
 - [ ] Žádné globální změny stylu (`plt.rcParams.update`, `plt.style.use` mimo `with plt.rc_context(...)`).
 - [ ] Aktuální API: `matplotlib.colormaps["viridis"]` (ne `cm.get_cmap`), `layout="constrained"`
   (ne `tight_layout`), `projection="3d"` (ne `Axes3D`).
-- [ ] Buňka nekončí holým `fig` nebo `ax` (graf by se zobrazil dvakrát); `plt.show()` není potřeba.
+- [ ] Skript ukládá obrázek do `tmp/` přes `fig.savefig(...)`. Soubor otevři a zkontroluj i bez běžícího Pythonu.
 - [ ] Ukládání do `tmp/` (`fig.savefig(TMP / "graf.pdf")`), PNG s `dpi=200`, vektorově PDF/SVG.
 - [ ] V cyklu, který vytváří mnoho grafů, `plt.close(fig)`.
 
@@ -46,6 +46,6 @@ ale za tebe nezkontroluje.
 
 ## Poctivost
 
-- [ ] Graf ukazuje to, co tvrdí text, a z dat z posledního běhu (Restart & Run All).
+- [ ] Graf ukazuje to, co tvrdí text, a z dat z posledního běhu (spusť skript znovu).
 - [ ] Nic podstatného není schované mimo osy, za legendou ani v příliš hrubé mřížce.
 - [ ] Kdyby si graf přečetl někdo bez tvého komentáře, pochopí, co je na osách a co porovnáváš?

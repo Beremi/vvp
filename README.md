@@ -12,20 +12,38 @@ Termíny a organizační informace najdeš v [LMS](https://lms.vsb.cz).
 - Přeložíš otázku zadavatele do vstupů, jednotek, výstupu, požadované přesnosti a mezí platnosti.
 - Projdeš krátkou funkci na konkrétním vstupu. Vysvětlíš podmínku, cyklus, tvar pole, typ a případnou změnu původních dat.
 - Předem odvodíš očekávání a najdeš druhý případ, který odhalí věrohodnou chybu. Poznáš, kdy shoda s knihovnou nestačí.
-- Přečteš změnu v Gitu, upravíš několik řádků, zopakuješ běh v čistém jádře a obhájíš závěr i jeho omezení. Dokumentaci smíš použít.
+- Přečteš změnu v Gitu, upravíš několik řádků, zopakuješ běh v novém procesu Pythonu a obhájíš závěr i jeho omezení. Dokumentaci smíš použít.
 
 ## Rychlý start
 
 1. Podle [průvodce prostředím](docs/nastaveni_AI.md) vytvoř ze [šablony](https://github.com/Beremi/vvp-DU-template) soukromý repozitář `vvp-DU` a přidej vyučujícího `Beremi`.
 2. Spusť Codespace nebo ve VS Code otevři repozitář přes *Reopen in Container*. Příprava stáhne materiály do `kurz/`. V originálu nic neupravuj.
-3. V terminálu z kořene svého repozitáře spusť `test -e cviceni/Week_01 || cp -r kurz/Week_01 cviceni/`. V kopii otevři [první notebook](Week_01/01_git_ai_python.ipynb) a vyber jádro **Python (vvp)**.
-4. Pokračuj do [úloh](Week_01/01_ukoly.ipynb) a [první dílny](Week_01/01_agent.ipynb). Když není k dispozici živý agent, použij připravený návrh. Placený účet nepotřebuješ.
+3. Pro výklad otevři [první notebook](Week_01/01_git_ai_python.ipynb) s jádrem **Python (vvp)**. Všechny ukázky jsou připravené. Do notebooků nic nedoplňuješ.
+4. Pro práci otevři v kontejneru terminál. Z kořene `vvp-DU` připrav kopii, ověř prostředí a přečti si [zadání prvního týdne](Week_01/README.md).
+
+```bash
+test -e cviceni/Week_01 || cp -r kurz/Week_01 cviceni/
+cd cviceni/Week_01
+python u01.py
+python distance.py --help
+```
+
+V první dílně odhadneš dráhu, prověříš `python draft.py` a zadáš jednu změnu v [distance.py](Week_01/distance.py). Po uložení spusť `python distance.py 36 5` a `python check.py`. Projdi `git diff` a výsledek přijetí zapiš do `zapis.md`. K dispozici je i návrh pro práci bez připojení.
+
+| Co právě děláš | Kde pracuješ | Jak ověříš výsledek |
+|---|---|---|
+| Výklad a ukázky | `.ipynb` v Jupyteru | Porovnej průběh s odhadem |
+| Cvičení | `cviceni/Week_XX/README.md` a uvedený skript | Např. `python u02.py`, pro 🤖 vždy `python check.py` |
+| Domácí úkol | `DUn/duN.py` a `zapis.md` | Např. z `DU1/` spusť `python du1.py` a `python check.py` |
+| Projekt | `projekt/main.py`, `check.py` a `zapis.md` | Z `projekt/` spusť `python check.py` a `python main.py` |
+
+Příkazy spouštěj ze složky s daným skriptem. [Průvodce terminálem](docs/terminal.md) vysvětluje argumenty, chyby i kontrolu změn. Každý běh začíná v novém procesu. U úlohy s agentem si předem ulož výchozí stav a vlastní očekávání. Potom ověř i vstup, který jsi agentovi neukázal/a.
 
 Python 3.12 v obrazu `dolfinx/lab:v0.10.0` s gmsh a FEniCSx používáme celý semestr. Verze knihoven určuje [requirements.txt](requirements.txt).
 
 ## Jak blok probíhá
 
-Na 180 minut připadá úvod (5), první část (50), přestávka (10), druhá část (45), úlohy (60) a závěr (10). V prvním bloku je rozpis přímo v notebooku. ✏️ značí společné cvičení, 💬 ukázku vyučujícího. U 🔮 nejdřív odhadni výsledek bez AI. Doplňky jsou nepovinné.
+Na 180 minut připadá úvod (5), první část (50), přestávka (10), druhá část (45), úlohy (60) a závěr (10). V prvním bloku je rozpis přímo v notebooku. 💬 označuje ukázku vyučujícího. U 🔮 nejdřív odhadni výsledek bez AI. Doplňky jsou nepovinné.
 
 V každém bloku zkusíš jednu změnu s agentem nebo recenzi připraveného návrhu. Nejdřív si vyber vlastní kontrolní vstup. Ve dvojici se vystřídejte v zadávání a ověřování. Nakonec bez chatu ukažte jeden důvod, proč výpočet přijímáte nebo vracíte.
 
@@ -36,7 +54,7 @@ V každém bloku zkusíš jednu změnu s agentem nebo recenzi připraveného ná
 | 🚫 bez AI | Odhad, samostatná kontrola nebo obhajoba se zavřeným chatem a vypnutým doplňováním. |
 | 🧑‍🏫 tutor | Vysvětlení pojmu, chyby nebo zadaného kódu. Řešení píšeš sám/sama. |
 | 🤝 s ověřením | Po zadání smíš převzít návrh kódu. Ty ho vložíš, ověříš a popíšeš použití. |
-| 🤖 agentní práce | Povolíš jednu změnu po schválení plánu. Spustíš kontroly, přečteš diff, rozhodneš o přijetí a uložíš změnu i záznam v notebooku. |
+| 🤖 agentní práce | Povolíš jednu změnu po schválení plánu. Spustíš kontroly, přečteš diff, rozhodneš o přijetí a uložíš změnu i záznam v `zapis.md`. |
 
 Rozhoduje značka konkrétní úlohy. Bez značky platí 🧑‍🏫. Ve výkladu může AI vysvětlovat. Doplňování zapínej jen během 🤝 a 🤖. Nikdo nesmí měnit zadané kontroly ani tolerance. Na školním serveru začínáš s Haiku, pokud ho vyučující pro cvičení otevřel. [Jak začít s agentem](docs/nastaveni_AI.md) · [Pravidla](docs/pravidla_AI.md) · [Odevzdání](docs/odevzdavani.md)
 
@@ -48,28 +66,26 @@ Rozhoduje značka konkrétní úlohy. Bez značky platí 🧑‍🏫. Ve výklad
 | Projekt s obhajobou | **50** | zadání B10, M1 neděle T11, M2 neděle T12, obhajoba T13 nebo zkouškové | 🤖, obhajoba 🚫 |
 
 **K absolvování potřebuješ aspoň 51 bodů a obhájený projekt.** Každý obhajuje i aspoň jeden DU (5 min, bez AI).
-DU je jeden `duN.ipynb`: zadání, výpočet, kontroly, odpovědi a Použití AI. Rubrika za 10 b:
-**správnost výsledků 5 · ověření a komentáře 4 · přehlednost notebooku a Použití AI 1** (+2 b bonus).
-Vyučující ověří i další případy. [Projekt](projekt/zadani.md) je `projekt/projekt.ipynb` (≈ 10 h):
-**zadání a model 10 · ověření výsledků 15 · odpověď zadavateli a vizualizace 10 · přehlednost a reprodukovatelnost notebooku 5 · obhajoba 10**.
-Před odevzdáním dej Restart & Run All, vymaž uložené výstupy, ulož, commitni a pushni.
+Každý DU má vlastní složku. Za správnost získáš 5 bodů, za ověření a komentáře 4 a za přehlednost a Použití AI 1 bod. Bonus může přidat 2 body do společného stropu.
+
+[Projekt](projekt/zadani.md) zabere přibližně 10 hodin. Zadání a model mají 10 bodů, ověření 15, odpověď zadavateli a vizualizace 10, přehlednost a reprodukovatelnost 5 a obhajoba 10. Před odevzdáním znovu spusť výpočet a kontroly, zkontroluj změny v Gitu, commitni je a odešli.
 
 ## Bloky
 
 | Týden | Výklad | Úlohy a otázka pro převzetí | Termíny |
 |---|---|---|---|
-| 01 | [VS Code, Git, agent a první Python](Week_01/01_git_ai_python.ipynb) | [Úlohy](Week_01/01_ukoly.ipynb) · [Dráha za pět sekund](Week_01/01_agent.ipynb) · změna, návrat, push | Připrav si repozitář |
-| 02 | [Objekty, čísla, funkce, ladění](Week_02/02_jadro_pythonu.ipynb) | [Úlohy](Week_02/02_ukoly.ipynb) · Kdy se rekurze zastaví? Ukaž stav v debuggeru. | — |
-| 03 | [Iterace, výjimky, kontroly a moduly](Week_03/03_iterace_vyjimky_overovani.ipynb) | [Úlohy](Week_03/03_ukoly.ipynb) · Odhalí zkouška chybný návrh? Zachytíš varování? | [DU1](Week_03/DU1/du1.ipynb) zadán |
-| 04 | [Funkce, uzávěry, třídy a SymPy](Week_04/04_funkce_a_tridy.ipynb) | [Úlohy](Week_04/04_ukoly.ipynb) · Rotace zachovává délku. Sedí i směr? | [DU2](Week_04/DU2/du2.ipynb) zadán |
-| 05 | [NumPy I · paměť, indexování, pohledy a kopie](Week_05/05_numpy_pole.ipynb) | [Úlohy](Week_05/05_ukoly.ipynb) · Změnila normalizace původní měření? | Odevzdej DU1 |
-| 06 | [NumPy II · broadcasting, redukce a lineární algebra](Week_06/06_numpy_broadcasting_linalg.ipynb) | [Úlohy](Week_06/06_ukoly.ipynb) · Rozliš osy na obdélníkové tabulce. Prověř reziduum. | [DU3](Week_06/DU3/du3.ipynb) zadán, odevzdej DU2 |
-| 07 | [Matplotlib a vizuální argument](Week_07/07_grafy.ipynb) | [Úlohy](Week_07/07_ukoly.ipynb) · Ověř polohu nul nezávisle na hustotě čáry. | — |
-| 08 | [SciPy I · integrace, ODR, interpolace a fit](Week_08/08_scipy_integrace_ode_fit.ipynb) | [Úlohy](Week_08/08_ukoly.ipynb) · Odliš událost od vzorku, otestuj jinou délku kyvadla. | [DU4](Week_08/DU4/du4.ipynb) zadán, odevzdej DU3 |
-| 09 | [SciPy II · řídké matice a FFT](Week_09/09_ridke_matice_fft.ipynb) | [Úlohy](Week_09/09_ukoly.ipynb) · Rozliš řetězec od prstence a ověř jednotky frekvence. | [DU5](Week_09/DU5/du5.ipynb) zadán |
-| 10 | [Spolehlivý kód, Git a převzetí projektu](Week_10/10_testy_balicky_agent.ipynb) | [Úlohy](Week_10/10_ukoly.ipynb) · [Průběžný integrál](Week_10/agent_task.ipynb) · zkontroluj cizí změny. | [Projekt](projekt/zadani.md) zadán, odevzdej DU4 |
-| 11 | [Měření výkonu, Numba a JAX](Week_11/11_vykon_numba_jax.ipynb) | [Úlohy](Week_11/11_ukoly.ipynb) · Rozhodni o optimalizaci podle času, paměti i chyby. | Projekt M1 |
-| 12 | [Metoda konečných prvků · gmsh a FEniCSx](Week_12/12_mkp_gmsh_fenicsx.ipynb) | [Úlohy](Week_12/12_ukoly.ipynb) · Prověř geometrii, oteplení a meze závěru ze sítě. | Odevzdej DU5 a M2 |
+| 01 | [VS Code, Git, agent a první Python](Week_01/01_git_ai_python.ipynb) | [Úlohy](Week_01/README.md) · [Dráha za pět sekund](Week_01/distance.py) · změna, návrat, push | Připrav si repozitář |
+| 02 | [Objekty, čísla, funkce, ladění](Week_02/02_jadro_pythonu.ipynb) | [Úlohy](Week_02/README.md) · Kdy se rekurze zastaví? Ukaž stav v debuggeru. | — |
+| 03 | [Iterace, výjimky, kontroly a moduly](Week_03/03_iterace_vyjimky_overovani.ipynb) | [Úlohy](Week_03/README.md) · Odhalí zkouška chybný návrh? Zachytíš varování? | [DU1](Week_03/DU1/README.md) zadán |
+| 04 | [Funkce, uzávěry, třídy a SymPy](Week_04/04_funkce_a_tridy.ipynb) | [Úlohy](Week_04/README.md) · Rotace zachovává délku. Sedí i směr? | [DU2](Week_04/DU2/README.md) zadán |
+| 05 | [NumPy I · paměť, indexování, pohledy a kopie](Week_05/05_numpy_pole.ipynb) | [Úlohy](Week_05/README.md) · Změnila normalizace původní měření? | Odevzdej DU1 |
+| 06 | [NumPy II · broadcasting, redukce a lineární algebra](Week_06/06_numpy_broadcasting_linalg.ipynb) | [Úlohy](Week_06/README.md) · Rozliš osy na obdélníkové tabulce. Prověř reziduum. | [DU3](Week_06/DU3/README.md) zadán, odevzdej DU2 |
+| 07 | [Matplotlib a vizuální argument](Week_07/07_grafy.ipynb) | [Úlohy](Week_07/README.md) · Ověř polohu nul nezávisle na hustotě čáry. | — |
+| 08 | [SciPy I · integrace, ODR, interpolace a fit](Week_08/08_scipy_integrace_ode_fit.ipynb) | [Úlohy](Week_08/README.md) · Odliš událost od vzorku, otestuj jinou délku kyvadla. | [DU4](Week_08/DU4/README.md) zadán, odevzdej DU3 |
+| 09 | [SciPy II · řídké matice a FFT](Week_09/09_ridke_matice_fft.ipynb) | [Úlohy](Week_09/README.md) · Rozliš řetězec od prstence a ověř jednotky frekvence. | [DU5](Week_09/DU5/README.md) zadán |
+| 10 | [Spolehlivý kód, Git a převzetí projektu](Week_10/10_testy_balicky_agent.ipynb) | [Úlohy](Week_10/README.md) · [Průběžný integrál](Week_10/integral.py) · zkontroluj cizí změny. | [Projekt](projekt/zadani.md) zadán, odevzdej DU4 |
+| 11 | [Měření výkonu, Numba a JAX](Week_11/11_vykon_numba_jax.ipynb) | [Úlohy](Week_11/README.md) · Rozhodni o optimalizaci podle času, paměti i chyby. | Projekt M1 |
+| 12 | [Metoda konečných prvků · gmsh a FEniCSx](Week_12/12_mkp_gmsh_fenicsx.ipynb) | [Úlohy](Week_12/README.md) · Prověř geometrii, oteplení a meze závěru ze sítě. | Odevzdej DU5 a M2 |
 | 13 | [Obhajoby a konzultace](Week_13/README.md) | Vysvětli předpověď, proveď změnu a posuď výsledek bez AI. | Také ve zkouškovém |
 
 <details><summary>Nepovinné doplňky podle témat</summary>
@@ -96,7 +112,7 @@ Před odevzdáním dej Restart & Run All, vymaž uložené výstupy, ulož, comm
 - [Ověření výsledku](docs/overovaci_checklist.md), [čtení diffu](docs/review_checklist.md), [grafy](docs/checklist_grafu.md).
 - [Odevzdávání DU](docs/odevzdavani.md), [Použití AI – šablona](docs/AI_LOG_sablona.md).
 - Projekt: [zadání](projekt/zadani.md), [rubrika](projekt/rubrika.md), [20 témat](projekt/temata_navrh_1rocnik.md),
-  [vlastní téma](projekt/temata.md), [kostra notebooku](projekt/projekt.ipynb).
+  [vlastní téma](projekt/temata.md), [skript](projekt/main.py), [kontroly](projekt/check.py), [zápis](projekt/zapis.md).
 - Pravidla pro asistenty: [AGENTS.md](AGENTS.md). Pomůcky: `from vvp.verify import observed_order`.
 
 ## Pro vyučující a autory materiálů
@@ -105,7 +121,7 @@ Před odevzdáním dej Restart & Run All, vymaž uložené výstupy, ulož, comm
 
 Příprava ve společném kontejneru: `bash .devcontainer/setup.sh`. [Podklady k obrazu](.devcontainer/README.md).
 CI používá tentýž obraz pro všechny bloky 01–12, lint a testy pomocných nástrojů.
-Studentská šablona vlastní CI nemá; DU a projekt se ověřují v notebooku.
+Studentská šablona vlastní CI nemá; DU a projekt se ověřují příkazy z jejich složek.
 
 ```bash
 python -m pytest tests -q
@@ -114,7 +130,7 @@ python tools/run_notebooks.py Week_03 --check-clean
 ```
 
 Hlavní notebooky, úlohy a DU vznikají z masterů v `_solutions/` pomocí `tools/strip_solutions.py`;
-dodatečné kontroly DU jsou buňky `solution-note`, které se z veřejné kopie odstraní.
+doplňkové kontroly vyučujícího v souborech `reseni_*.py` se do veřejné kopie nepřenášejí.
 Doplňky master nemají. Postup: [tools/README.md](tools/README.md), [studentská šablona](student_template/README.md).
 
 ## Poděkování a inspirace

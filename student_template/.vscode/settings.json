@@ -6,7 +6,7 @@
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.formatOnSave": true
   },
-  // buňky notebooku formátuješ sám (Format Cell), viz blok 01
+  // výkladové notebooky ponech při ukládání beze změny
   "notebook.formatOnSave.enabled": false,
   "notebook.lineNumbers": "on",
   "jupyter.askForKernelRestart": false,

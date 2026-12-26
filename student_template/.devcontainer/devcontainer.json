@@ -1,5 +1,5 @@
 {
-  "name": "VVP – tvoje notebooky (Python 3.12 + FEniCSx)",
+  "name": "VVP – cvičení a projekt (Python 3.12 + FEniCSx)",
   "build": {
     "dockerfile": "Dockerfile"
   },

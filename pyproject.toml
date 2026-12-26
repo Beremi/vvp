@@ -26,12 +26,14 @@ ignore = ["E501"]           # long lines in notebooks are tolerated
 [tool.ruff.lint.per-file-ignores]
 # imports mid-notebook, expression statements, `a; b` (first-cell TMP idiom) and trailing `;`
 "*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703"]
-# veřejné notebooky bloků a zadání DU: kontrolní buňky používají jména, která definuje až řešení studenta
-"Week_*/*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
-"Week_*/DU*/du*.ipynb" = ["E402", "F401", "F811", "B018", "E702", "E703", "F821"]
+# V kostrách úloh student teprve doplní použití importů a jména pro dodané kontroly.
+"Week_*/u[0-9][0-9].py" = ["F401", "F821"]
+"Week_*/DU*/du[1-5].py" = ["F401"]
+"Week_03/DU1/du1.py" = ["F401", "F821"]
+"Week_*/{safe_log,reductions,oscillation,decay,chain,integral,moments,temperature}.py" = ["F401"]
 
 [tool.pytest.ini_options]
-# Jen testy pomocných nástrojů pro vyučujícího; studenti používají kontrolní buňky.
+# Jen testy pomocných nástrojů pro vyučujícího; studenti spouštějí kontrolní skripty.
 testpaths = ["tests"]
 norecursedirs = [".*", "_solutions", "tmp", "student_template"]
 timeout = 120

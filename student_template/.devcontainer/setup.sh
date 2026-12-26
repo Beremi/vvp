@@ -30,4 +30,4 @@ if [[ "${1:-}" != "--start" ]] && command -v npm >/dev/null 2>&1; then
     npm install -g @github/copilot >/dev/null 2>&1 \
         || echo "Copilot CLI není dostupný; můžeš použít Copilot Chat." >&2
 fi
-echo "Hotovo. Otevři kopii notebooku a vyber Python (vvp)."
+echo "Hotovo. Začni v README.md. Pro výklad zvol Python (vvp), pro úlohy otevři terminál."

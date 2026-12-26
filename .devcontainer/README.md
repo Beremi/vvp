@@ -1,6 +1,6 @@
 # Společné prostředí kurzu
 
-Všechny bloky, DU a projekt používají `dolfinx/lab:v0.10.0` a jádro **Python (vvp)**.
+Všechny bloky, DU a projekt používají `dolfinx/lab:v0.10.0` a příkazy v terminálu. Pro výklad zvol jádro **Python (vvp)**.
 Při vytvoření kontejneru `setup.sh` zavolá [společný instalátor](install.sh) pro
 `requirements.txt` a pomocný balík `vvp`. Stejný postup používá šablona i CI.
 Při změně pinů spusť `bash .devcontainer/setup.sh` znovu.
@@ -35,7 +35,7 @@ konfigurace a schvalování operací. Přihlašovací údaje nepatří do obrazu
 Z kontejneru ověř dostupnost adresy z LMS, přihlášení, vytvoření i zrušení studentského
 klíče a jeden krok v povoleném okně. Zkontroluj, že se zobrazila spotřeba a že příkaz
 jde odmítnout. Nikdy nedávej celé učebně jeden klíč. Pokud server není připravený,
-[první dílna](../Week_01/01_agent.ipynb) má kompletní variantu bez něj.
+[první dílna](../Week_01/README.md) má kompletní variantu bez něj.
 
 ## Pořadí vydání
 

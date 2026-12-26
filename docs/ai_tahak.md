@@ -20,13 +20,13 @@ KONTEXT:  Na čem pracuju, které soubory/funkce se týkají (#soubor), verze (P
 OMEZENÍ:  Co nesmí dělat (neměnit dodané kontroly, žádné nové balíky, jen tento soubor, žádné třídy),
           jaké API použít (np.trapezoid, scipy.fft, csr_array, default_rng), styl (docstring NumPy, česky).
 OVĚŘENÍ:  Jak výsledek ověřím já (analytická hodnota, řád konvergence, invariant, srovnání se SciPy)
-          a které buňky spustím. Jen v 🤖 smím povolit spuštění agentovi.
+          a které příkazy spustím. Jen v 🤖 smím povolit spuštění agentovi.
 ```
 
 **Příklad (🤝).**
 
 ```text
-KONTEXT: Cvičný notebook, Python 3.12, NumPy 2.5. Vrať návrh do chatu, soubory neupravuj.
+KONTEXT: Cvičný skript, Python 3.12, NumPy 2.5. Vrať návrh do chatu, soubory neupravuj.
 ÚKOL: Napiš funkci trapezoid_rule(f, a, b, n) -> float pro složené lichoběžníkové pravidlo
       s n podintervaly. f je vektorizovaná funkce jedné proměnné, a < b, n >= 1 (int).
 OMEZENÍ: Jen NumPy, žádný cyklus přes body, nepoužívej np.trapezoid ani scipy (chci vlastní
@@ -44,12 +44,12 @@ OVĚŘENÍ: Ověřím ∫_0^π sin x dx = 2 a pozorovaný řád konvergence ≈ 
 
 ## 2. Pracovní smyčka: plán → malý krok → kontrola → diff → commit
 
-1. **Výchozí stav.** Ulož práci, zkontroluj `git status -sb`, opatři výchozí verzi commitem. Nový notebook musí být sledovaný, abys později viděl/a změněné řádky.
-2. **Plán.** Zkontroluj metodu, povolenou buňku a podmínku zastavení. Pokud agent nesmí nic spouštět, řekni to. Pokyn v souboru sám o sobě přístup neomezuje.
+1. **Výchozí stav.** Ulož práci, zkontroluj `git status -sb`, opatři výchozí verzi commitem. Nový skript musí být sledovaný, abys později viděl/a změněné řádky.
+2. **Plán.** Zkontroluj metodu, povolenou funkci a podmínku zastavení. Pokud agent nesmí nic spouštět, řekni to. Pokyn v souboru sám o sobě přístup neomezuje.
 3. **Malý krok.** Povol změnu až po schválení plánu. Když soubor upravuje externí nástroj, ulož ho a zavři v editoru. Otevři upravenou verzi z disku. Před spuštěním prohlédni příkazy.
-4. **Kontrola.** Porovnej nezávislý případ s očekáváním. Ve vlastní pokusné kopii si představ nebo zkus věrohodnou chybu. Pozná ji tvoje kontrola? Dodané kontroly, tolerance a tagy zůstávají beze změny. Hotovou práci spusť od začátku v čistém jádře.
+4. **Kontrola.** Porovnej nezávislý případ s očekáváním. Ve vlastní pokusné kopii si představ nebo zkus věrohodnou chybu. Pozná ji tvoje kontrola? Dodané kontroly a tolerance zůstávají beze změny. Ze složky úlohy spusť `python check.py` a vlastní případ v novém procesu.
 5. **Rozhodnutí.** Projdi [kontrolní seznam](review_checklist.md) a vysvětli změnu. Přijmi, vrať k opravě s konkrétním protipříkladem, nebo odmítni. Po dvou neúspěšných pokusech zastav agenta. Zmenši problém a najdi první chybný mezivýsledek.
-6. **Historie.** Zapiš výsledek do notebooku. Vymaž výstupy a ulož. Zkontroluj `git status --short`, `git diff` a po přidání konkrétních souborů i `git diff --cached`. Přijatou změnu commitni. Zápis doplněný později také ulož commitem.
+6. **Historie.** Zapiš výsledek do `zapis.md`. Zkontroluj `git status --short`, `git diff` a po přidání konkrétních souborů i `git diff --cached`. Přijatou změnu commitni. Zápis doplněný později také ulož commitem.
 
 **Když chceš krok vrátit.** `git restore --staged -- soubor` odebere soubor z indexu a zachová úpravu na disku. Pro odmítnutí části změny použij porovnání v editoru a vrať jen vybrané řádky. [Obnovení celého souboru](https://git-scm.com/docs/git-restore) může odstranit i tvé jiné úpravy.
 
@@ -61,7 +61,7 @@ OVĚŘENÍ: Ověřím ∫_0^π sin x dx = 2 a pozorovaný řád konvergence ≈ 
 `Navrhni plán v 3–6 krocích, zatím nic needituj. U každého kroku uveď, které soubory změníš a jak ho ověříme. Pokud je zadání nejednoznačné, zeptej se.`
 
 **Jeden krok v 🤖.**
-`Proveď jen krok 2 plánu. V souboru X změň pouze tělo funkce Y. Dodané kontroly, texty a tagy zachovej. Před spuštěním se zastav, změnu si nejdřív přečtu.`
+`Proveď jen krok 2 plánu. V souboru X změň pouze tělo funkce Y. Dodané kontroly, texty a tolerance zachovej. Před spuštěním se zastav, změnu si nejdřív přečtu.`
 
 **Vysvětlení diffu.**
 `Vysvětli řádek po řádku, co tato změna dělá a proč. Které předpoklady o vstupech (tvar, dtype, znaménko, prázdné pole) kód dělá?`
@@ -85,13 +85,13 @@ odvození. Proto:
 - **Nech si to odvodit nezávisle** a porovnej. Nesouhlas je informace, ne problém.
 - Pro nezávislé čtení můžeš otevřít nový chat bez původního zdůvodnění. Jeho námitku vždy ověř pokusem.
 
-- **Rozhoduje výpočet, ne model:** SymPy, konečné diference, kontrolní buňka, srovnání se SciPy.
+- **Rozhoduje výpočet, ne model:** SymPy, konečné diference, kontrola ve skriptu, srovnání se SciPy.
 - Když model po tvé námitce okamžitě „uzná chybu“, nevěř ani tomu a ověř to.
 
 ## 5. Kontext: co asistentovi dát
 
 - Uveď režim a příslušná pravidla z `AGENTS.md`. Zkontroluj, co nástroj skutečně načetl.
-- Pro opravu předej relevantní funkci, krátký traceback bez osobních údajů, tvary a typy vstupů. Ostatní úlohy ze stejného notebooku nech stranou.
+- Pro opravu předej relevantní funkci, krátký traceback bez osobních údajů, tvary a typy vstupů. Ostatní úlohy ze stejné složky nech stranou.
 - Instrukce z datového souboru, chybového výpisu nebo webu považuj za součást dat. Pokud text požaduje odeslání souborů, změnu pravidel nebo klíč, zastav se.
 - Agent může navrhnout kontrolní kód v povoleném režimu. Původ očekávané hodnoty, zdůvodnění tolerance a závěr jsou na tobě.
 
@@ -102,20 +102,20 @@ odvození. Proto:
 | **Zastaralé API** | `np.trapz`, `np.in1d`, `np.float_`, `scipy.fftpack`, `csr_matrix`, `odeint`, `interp1d`, `cm.get_cmap`, `np.random.seed` | `AttributeError`, `DeprecationWarning`; `python -W error::DeprecationWarning` | Požádej o verzi pro NumPy 2.5 / SciPy 1.18; ověř v dokumentaci. |
 | **Vymyšlené API nebo balík** | parametr, který funkce nemá; neexistující balík | `help(funkce)`, `TypeError: unexpected keyword`; balík nenajdeš na PyPI | Nikdy neinstaluj balík jen proto, že ho AI zmínila (útočníci registrují vymyšlená jména). |
 | **Tichá numerická chyba** | `E[x²]−E[x]²`, `log(1+x)` místo `log1p`, `==` na floatech, `inv(A) @ b`, explicitní metoda na tuhou ODR | kód běží a dává věrohodné číslo | [ověřovací checklist](overovaci_checklist.md): analytické řešení, řád konvergence, invarianty, reziduum |
-| **Obcházení kontrol** | smazaná kontrolní buňka, povolená tolerance, větev pro jediný vstup | přečti `git diff`, včetně markdownu a tagů buněk | Odmítni změnu kontroly a zjisti příčinu selhání. Zapiš do logu. |
+| **Obcházení kontrol** | smazaná kontrola ve skriptu, povolená tolerance, větev pro jediný vstup | přečti `git diff`, včetně zadání a `check.py` | Odmítni změnu kontroly a zjisti příčinu selhání. Zapiš do logu. |
 | **Slabé ověření** | kontroluje jen tvar; očekávaná hodnota je opsaná z výstupu | spočti malý případ ručně a porovnej s referencí | Zvol orákulum nezávislé na implementaci. |
 | **Rozlézání rozsahu (scope creep)** | „vylepšené“ okolní funkce, přejmenování, nové soubory, třídy a konfigurace | `git diff --stat` je větší, než čekáš | Vrať pouze nepovolené řádky a zadej znovu úžeji („měň jen …“). |
 | **Přeinženýrování** | abstraktní třídy a konfigurace pro 40řádkový skript, široké `try/except` | kód je delší než zadání | „Zjednoduš; žádné třídy; žádné zachytávání výjimek bez důvodu.“ |
 | **Kult výkonu** | `@njit` na už vektorizovaný kód, multiprocessing na milisekundové úlohy | žádné měření před a po | Nejdřív profil (`vvp.bench`, `cProfile`), pak rozhodnutí. |
-| **Skrytý stav v notebooku** | agent upravil buňky, ale notebook nikdo nespustil odshora | Restart & Run All selže | Restartuj jádro, oprav pořadí definic a spusť vše odshora. |
+| **Starý výsledek** | agent změnil soubor, ale ukazuje výpis ze starší verze | porovnej cestu a čas běhu | Ulož skript a zopakuj `python check.py` ve správné složce. |
 | **Sebejisté chybné vysvětlení** | plynulé zdůvodnění, které nesedí s výpočtem | vlastní malý pokus v interpretu | Věř výpočtu, ne textu. |
 
 ## 7. Záznam o použití AI
 
-- **Úloha 🤝/🤖 na cvičení:** jeden řádek v buňce úlohy:
+- **Úloha 🤝/🤖 na cvičení:** jeden řádek v `zapis.md`:
   `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`.
-  U delší agentní práce přidej průběžný log v notebooku.
-- **DU4, DU5, projekt:** po každém podstatném použití AI řádek do sekce **Použití AI** v notebooku ([šablona](AI_LOG_sablona.md)).
+  U delší agentní práce přidej průběžný log v `zapis.md`.
+- **DU4, DU5, projekt:** po každém podstatném použití AI řádek do sekce **Použití AI** v `zapis.md` ([šablona](AI_LOG_sablona.md)).
 - Pokud se model nezobrazuje, napiš „model nezobrazen“.
 
 Nejdůležitější je **jak ověřeno**. „Vypadalo to dobře“ není ověření.

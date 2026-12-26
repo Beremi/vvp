@@ -20,7 +20,7 @@ Přihlásí-li se málo studentů, zbytek bloku slouží jako konzultace.
 
 ## Obhajoba (8 min, 🚫 bez AI)
 
-Notebook `projekt/projekt.ipynb` máš otevřený ve VS Code, **chat zavřený, agent zastavený a doplňování kódu vypnuté** (vidět ve stavovém řádku).
+Složku `projekt/` se skripty a zápisem máš otevřenou ve VS Code, **chat zavřený, agent zastavený a doplňování kódu vypnuté** (vidět ve stavovém řádku).
 Vyučující tě může požádat, abys otevřel/a přehled stavu Copilotu. Editor, terminál a dokumentace
 NumPy/SciPy jsou povolené.
 
@@ -35,16 +35,16 @@ K přípravě si ve dvojici vyzkoušejte [živou změnu pro své téma](../docs/
 
 ## Kdo dnes neobhajuje
 
-- Pracuj podle zpětné vazby k milníkům v notebooku a podle kontrolního seznamu
+- Pracuj podle zpětné vazby k milníkům v `zapis.md` a podle kontrolního seznamu
   v [zadání, §7](../projekt/zadani.md#7-odevzdání-a-kontrola).
-- Na konzultaci si připrav konkrétní buňku a její nezávislou kontrolu; řekni, co tě blokuje.
-- Mimo obhajobu používej [postup pro práci s agentem](../docs/ai_tahak.md). K přípravě stačí také tvůj notebook, jeho historie a dokumentace.
+- Na konzultaci si připrav konkrétní funkci a její nezávislou kontrolu; řekni, co tě blokuje.
+- Mimo obhajobu používej [postup pro práci s agentem](../docs/ai_tahak.md). K přípravě stačí také tvůj projekt, jeho historie a dokumentace.
 
 ## Co tě čeká dál
 
 - **Odevzdání** projektu (kdo neobhajuje v týdnu 13): poslední commit před termínem v LMS
   (ve zkouškovém období, neděle před obhajobou). Po termínu vyučující spustí
-  notebook odshora a přečte ověření i závěry (§7 zadání).
+  z `projekt/` příkazy `python check.py` a `python main.py` a přečte ověření i závěry (§7 zadání).
 - **Obhajoby ve zkouškovém období** mají stejný formát (8 min, 🚫); termín si zapíšeš v LMS.
 - **Výsledná známka:** DU 50 b (5 × 10 b) + projekt 50 b; k absolvování aspoň 51 bodů celkem
   a obhájený projekt (viz [README kurzu](../README.md#hodnocení)).

@@ -10,13 +10,13 @@ akademické integrity a disciplinární řád platí vždy.
 
 ## Za co ručíš
 
-Dokážeš vysvětlit, co se počítá a pro jaké vstupy, přečíst každý převzatý řádek a určit jeho účinek. Na malém příkladu předem určíš očekávaný výsledek, drobnou změnu zvládneš s dokumentací a ověříš ji v čistém jádře. U cizí knihovny vysvětlíš použité rozhraní a předpoklady metody. Nepožadujeme reprodukci dlouhých programů zpaměti.
+Dokážeš vysvětlit, co se počítá a pro jaké vstupy, přečíst každý převzatý řádek a určit jeho účinek. Na malém příkladu předem určíš očekávaný výsledek, drobnou změnu zvládneš s dokumentací a ověříš ji v novém procesu Pythonu. U cizí knihovny vysvětlíš použité rozhraní a předpoklady metody. Nepožadujeme reprodukci dlouhých programů zpaměti.
 
 Příklad z první dílny ukazuje, proč procvičujeme i samostatné čtení. Funkce může zanedbat dobu jízdy a přesto projít kontrolou pro jednu sekundu. Člověk vybírá druhý případ a rozhoduje, co bude ochoten převzít.
 
 ## 1. Dvě vrstvy
 
-1. **Výklad a společná cvičení (hlavní notebook bloku, cvičení ✏️): AI je vždy dovolená jako vysvětlovač.**
+1. **Výklad a ukázky v Jupyteru: AI je vždy dovolená jako vysvětlovač.**
    Kdykoli se můžeš Copilota (nebo jiného asistenta) zeptat, co dělá buňka, co znamená chyba nebo pojem.
    U ukázek 💬 může vyučující použít živého asistenta nebo připravenou odpověď. Ptej se na konkrétní místo a výsledek si ověř. Vlastní předpovědi dělej vždy bez AI.
 2. **Úlohy, DU a obhajoby: každá položka má režim.** Je vyznačený jedním emoji
@@ -29,9 +29,9 @@ Příklad z první dílny ukazuje, proč procvičujeme i samostatné čtení. Fu
 | 🚫 bez AI | Chat, agent i doplňování vypnuté. Patří sem všechny předpovědi, ústní kontroly a obhajoby. |
 | 🧑‍🏫 tutor | Smíš žádat vysvětlení pojmu, chyby a zadaného kódu. Žádné generování řešení ani jeho částí. Použij `tutor` nebo [tutorský pokyn](tutor_prompt.md). |
 | 🤝 s ověřením | Po specifikaci může asistent navrhovat kód. Vložíš ho ty, samostatně zkontroluješ a zapíšeš použití. |
-| 🤖 agentní práce | Povolíš zásah do vymezené části pracovní kopie. Nejdřív plán, pak jeden krok, ověření, diff, rozhodnutí a commit. V notebooku vedeš záznam. |
+| 🤖 agentní práce | Povolíš zásah do vymezené části pracovní kopie. Nejdřív plán, pak jeden krok, ověření, diff, rozhodnutí a commit. V `zapis.md` vedeš záznam. |
 
-Režim platí jen uvnitř označené úlohy. Pokud dvě úlohy v jednom notebooku mají jiný režim, agent nesmí řešit tu druhou. V 🤖 při nejistotě předej pouze příslušnou buňku bez ostatních úloh. Zadání a nezávislé očekávání stanovíš předem. Výsledky vysvětluješ vlastními slovy.
+Režim platí jen uvnitř označené úlohy. Pokud dvě úlohy v jedné složce mají jiný režim, agent nesmí řešit tu druhou. V 🤖 při nejistotě předej pouze příslušnou funkci bez ostatních úloh. Zadání a nezávislé očekávání stanovíš předem. Výsledky vysvětluješ vlastními slovy.
 
 - Každá úloha má svůj režim. Kdyby přesto někde chyběl, platí 🧑‍🏫.
 - Úlohy „Odhadni, pak spusť“ jsou **vždy 🚫**.
@@ -67,7 +67,7 @@ probíhají bez jakékoli AI. Používat AI během ověřování znalostí je ne
 
 ## 6. Záznam o použití AI
 
-Použití AI přiznáváš v sekci **Použití AI** přímo v notebooku (čl. 4 odst. 2).
+Použití AI přiznáváš v sekci **Použití AI** přímo v `zapis.md` (čl. 4 odst. 2).
 
 - U menší úlohy stačí řádek: `Použití AI: <nástroj/model> · <k čemu> · <převzato/upraveno/odmítnuto> · <jak ověřeno>`.
 - DU1–DU3: napiš, co jsi řešil/a s tutorem; kód píšeš sám/sama.
@@ -92,7 +92,7 @@ Když kód nevysvětlíš nebo neupravíš, může být hodnocení sníženo bez
 
 - Numerické výsledky ověřuješ **nezávisle na AI**: analytické řešení, řád konvergence, invarianty
   a zákony zachování, srovnání s referenční knihovnou, vyrobené řešení. Návod: [ověřovací checklist](overovaci_checklist.md).
-- Od DU4 má notebook úkolu sekci **„Ověření“** s výčtem použitých kontrol a zdůvodněním, proč jsou nezávislé.
+- Od DU4 má `zapis.md` sekci **„Ověření“** s výčtem použitých kontrol a zdůvodněním, proč jsou nezávislé.
 - AI **nesmí** upravovat, mazat ani přeskakovat dodané kontroly ani povolovat tolerance, aby kontrola „prošla“.
   Vlastní kontroly projektu volíš a zdůvodňuješ ty; očekávané výsledky musí být nezávislé na implementaci.
 - Otázka „Je to správně?“ je návodná. Ptej se „Najdi chybu“ nebo „Uveď tři způsoby, jak to může
@@ -112,7 +112,7 @@ Všechny úlohy lze splnit bez placeného nástroje a také zcela bez AI. Pokud 
 ## 11. Vyučující
 
 Vyučující nepoužívají AI k hodnocení tvých prací ani k opravě testů (čl. 5 odst. 4 pravidel VŠB-TUO).
-Kontrolní buňky jsou deterministické programy, nejde o AI. Detektory „textu psaného AI“
+Kontrolní skripty jsou deterministické programy, nejde o AI. Detektory „textu psaného AI“
 se nepoužívají (jsou nespolehlivé).
 
 ## 12. Porušení pravidel
@@ -136,7 +136,7 @@ ne o opravený kód. Opravu napíšeš sám/sama.
 s [tutorským promptem](tutor_prompt.md)). U 🤝/🤖 použij záložní možnosti z [nastavení AI](nastaveni_AI.md)
 nebo pracuj ve dvojici se spolužákem (jeden řídí, druhý ověřuje; oba zapíšou).
 
-**Smím si nechat od AI opravit češtinu v odpovědích v notebooku?** Ano (jazykové úpravy povoluje
+**Smím si nechat od AI opravit češtinu v odpovědích v `zapis.md`?** Ano (jazykové úpravy povoluje
 i čl. 5 odst. 1 pravidel VŠB-TUO). Uveď to jednou větou v záznamu o použití AI.
 
 **Smím se v režimu 🤝 zeptat dvakrát a vybrat lepší výsledek?** Ano. Zapiš obě odpovědi

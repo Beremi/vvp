@@ -12,7 +12,7 @@ Modul je napsaný schválně „neoptimálně“, aby každý profiler měl co u
    (čas i paměť stojí kopírování dat).
 
 Funkce ``slow_moments`` je výchozí (pomalá, ale zjevně správná) verze pro úlohu 1
-v ``11_ukoly.ipynb``; slouží jako reference pro jeho kontrolní buňky.
+v ``README.md``; slouží jako reference pro kontroly v ``check.py``.
 
 Spuštění z terminálu (profil celého programu)::
 

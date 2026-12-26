@@ -1,6 +1,6 @@
-# Použití AI – šablona do notebooku
+# Použití AI – šablona do `zapis.md`
 
-Záznam piš přímo do markdownové sekce **Použití AI** v `duN.ipynb` nebo `projekt.ipynb`.
+Záznam patří do sekce **Použití AI** v `zapis.md` ve složce cvičení, DU nebo projektu.
 DU1–DU3: stačí stručně napsat, na co ses ptal/a tutora; řešení píšeš sám/sama.
 DU4–DU5 a projekt: průběžně doplň tabulku níže a na konci stručnou reflexi.
 Stejnou tabulku můžeš použít v agentní úloze na cvičení. U menší úlohy stačí jeden řádek:
@@ -35,4 +35,4 @@ Při práci bez AI napiš **„Nepoužil/a jsem AI.“**
 U DU1–DU3 může záznam vypadat takto:
 
 > V režimu tutora jsem se ptal/a na rozdíl mezi pohledem a kopií. Kód jsem napsal/a sám/sama
-> a vysvětlení ověřil/a vlastním pokusem v notebooku.
+> a vysvětlení ověřil/a vlastním pokusem v terminálu.

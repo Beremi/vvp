@@ -2,7 +2,7 @@
 
 Vyber si z [20 témat navázaných na první ročník](temata_navrh_1rocnik.md).
 Každé má stejný rámec přibližně 8–10 hodin: model, jeden vlastní výpočet, srovnání s knihovnou,
-kontroly v notebooku, dvě rozhodnutí a odpověď zadavateli.
+kontroly v `check.py`, dvě rozhodnutí a odpověď zadavateli.
 [Zadání](zadani.md) a [rubrika](rubrika.md) platí pro všechna témata.
 
 ## Vlastní téma
@@ -12,7 +12,7 @@ Stručně uveď:
 
 - otázku zadavatele a model v rozsahu matematiky prvního ročníku;
 - jeden vlastní algoritmus a referenční funkci knihovny;
-- nezávislé kontroly v notebooku (známý případ, vlastnost nebo invariant, srovnání);
+- nezávislé kontroly v `check.py` (známý případ, vlastnost nebo invariant, srovnání);
 - dvě rozhodnutí a tři výstupy k prezentaci;
 - plán práce odpovídající přibližně 10 hodinám.
 
@@ -21,4 +21,4 @@ praktické porovnání kvadratur nebo práce s geometrickými daty.
 Teorii ODR, PDE ani Fourierovy analýzy nepředpokládáme. Pokud ji téma potřebuje,
 zúžíš ho s vyučujícím na konkrétní výpočet s hotovým modelem.
 
-Výsledkem je `projekt/projekt.ipynb` podle společného zadání.
+Výsledkem je složka `projekt/` se skripty a zápisem podle společného zadání.

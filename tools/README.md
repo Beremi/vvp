@@ -1,7 +1,7 @@
 # Nástroje pro autory materiálů
 
 Tyto příkazy jsou pro vyučujícího. Spouštěj je z kořene repozitáře ve společném
-kontejneru po `bash .devcontainer/setup.sh`. Studenti pracují s kontrolními buňkami v notebooku.
+kontejneru po `bash .devcontainer/setup.sh`. Studenti pracují v terminálu se skripty `.py`.
 
 | Skript | Účel |
 |---|---|
@@ -10,44 +10,34 @@ kontejneru po `bash .devcontainer/setup.sh`. Studenti pracují s kontrolními bu
 
 ## Master a veřejná kopie
 
-Master má hlavní notebook, notebook s úlohami i DU:
+Výklad v hlavním notebooku obsahuje hotové příklady. Doplňky jsou přímo ve veřejném repozitáři. Praktická úloha obsahuje zadání, skript a zápis. V agentní úloze i DU jsou dodané kontroly v samostatném `check.py`. Další kontroly vyučujícího a poznámky mají předponu `reseni_` a zůstávají v soukromých masterech.
 
 ```text
-_solutions/Week_03/03_iterace_vyjimky_overovani.ipynb
-_solutions/Week_03/03_ukoly.ipynb
-_solutions/Week_03/DU1/du1.ipynb
+_solutions/Week_03/
+├── 03_iterace_vyjimky_overovani.ipynb
+├── README.md
+├── u01.py …
+├── safe_log.py
+├── check.py
+├── zapis.md
+└── DU1/
+    ├── README.md
+    ├── du1.py
+    ├── check.py
+    ├── reseni_check.py
+    └── zapis.md
 ```
 
-Doplňky jsou přímo ve `Week_XX/` a master nemají. `_solutions/` patří do soukromého
-repozitáře `vvp-solutions`, veřejné kopie se commitují do tohoto repozitáře.
+V `.py` obal část určenou studentům k doplnění značkami `# --- ŘEŠENÍ ---` a `# --- KONEC ŘEŠENÍ ---` na vlastních řádcích se stejným odsazením. Veřejná verze je nahradí `raise NotImplementedError("TODO")`. Nápověda, importy a kontroly musí být mimo tyto bloky. Do Markdownu řešení nevkládej, kopíruje se beze změny. V notebooku se poznámky `solution-note` nezveřejní. Nový výklad nesmí vyžadovat doplňování.
 
 ```bash
-python tools/run_notebooks.py _solutions/Week_03
-python tools/strip_solutions.py _solutions/Week_03 --out Week_03
-python tools/strip_solutions.py _solutions/Week_03 --out Week_03 --check
-python tools/run_notebooks.py Week_03 --check-clean
+python tools/strip_solutions.py _solutions --out .
+python tools/strip_solutions.py _solutions --out . --check
+(cd _solutions/Week_03 && python check.py && python reseni_check.py)
+(cd _solutions/Week_03/DU1 && python du1.py --bonus && python check.py && python reseni_check.py)
 ```
 
-V masteru vyznač řešení mezi `# --- ŘEŠENÍ ---` a `# --- KONEC ŘEŠENÍ ---`.
-V notebooku je skript nahradí `...  # TODO: doplň`. Neuzavřená, vnořená nebo osiřelá značka je chyba.
-Id existujících buněk zachovej. Veřejné soubory neupravuj ručně.
-
-| Tag | Master | Veřejná kopie |
-|---|---|---|
-| `needs-solution` | kontrola řešení se spustí | změní se na `skip-execution` |
-| `solution-note` | poznámka nebo dodatečná kontrola vyučujícího | celá buňka se odstraní |
-| `skip-execution` | přeskočí se | přeskočí se |
-| `raises-exception` | musí skončit výjimkou | musí skončit výjimkou |
-
-Dodatečné kontroly DU převeď z původních skrytých sad do kódových buněk `solution-note`
-v masteru `duN.ipynb`; zachovej jejich matematická orákula. AI log je sekce v témže notebooku.
-Dodané veřejné kontrolní buňky mají jen několik asercí s českými zprávami.
-
-Proměnné vytvořené jen v `needs-solution` nebo `solution-note` nesmí být potřeba pro zbytek veřejné kopie.
-Proto spouštěj **master i veřejný notebook**, každý odshora v novém jádře.
-Skript odstraní výstupy a počítadla spuštění, zachová id buněk a normalizuje metadata.
-Jiné soubory s předlohou zkopíruje, složky `hidden_tests/`, `tmp/` a produkty překladu vynechá.
-Soubory bez předlohy nemaže; při migraci DU proto odstraň staré moduly a složky výslovně.
+Spouštěj každou úlohu v samostatném procesu ze složky zadání. Zkontroluj také veřejnou kostru. Nedokončený výpočet má zastavit kontrolu na `NotImplementedError`. Nástroj nepřepisuje soubory beze změny a nemaže soubory bez předlohy. Při přejmenování zkontroluj i starou cestu. Šablony projektu v `projekt/` a `student_template/projekt/` udržuj shodné.
 
 **Metadata v2.2:** `kernelspec` python3 / „Python (vvp)“, `language_info = {"name": "python"}`,
 nbformat 4.5, žádné uložené výstupy. Oba nástroje i jejich testy používají stejnou konvenci;
